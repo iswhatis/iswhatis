@@ -1,10 +1,13 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { BenchmarkExplorer } from "@/components/BenchmarkExplorer";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { getEntries, seedFallbackEntries } from "@/lib/data";
+import { WhoBeatsWho } from "@/components/WhoBeatsWho";
+import { getEntries, getMatchups, seedFallbackEntries, seedFallbackMatchups } from "@/lib/data";
 
 export default function HomePage() {
   const fallbackEntries = seedFallbackEntries();
+  const fallbackMatchups = seedFallbackMatchups();
   return (
     <>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 px-4 py-5">
@@ -17,10 +20,23 @@ export default function HomePage() {
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">
             Sourced tok/s for models under 10B on phones, laptops, mini PCs, and a
-            Raspberry Pi. Filter by the machine you actually own.
+            Raspberry Pi. Filter by the machine you actually own, or by stock,
+            barebones, abliterated, Heretic, and uncensored variants.
+          </p>
+          <p className="mt-3 text-sm">
+            <Link href="/matchups" className="underline underline-offset-4">
+              Who Beats Who matchups
+            </Link>
           </p>
         </section>
-        <Suspense fallback={<BenchmarkExplorer entries={fallbackEntries} />}>
+        <Suspense
+          fallback={
+            <>
+              <WhoBeatsWho matchups={fallbackMatchups} entries={fallbackEntries} />
+              <BenchmarkExplorer entries={fallbackEntries} />
+            </>
+          }
+        >
           <LiveExplorer />
         </Suspense>
         <NewsletterSignup />
@@ -30,6 +46,11 @@ export default function HomePage() {
 }
 
 async function LiveExplorer() {
-  const entries = await getEntries();
-  return <BenchmarkExplorer entries={entries} />;
+  const [entries, matchups] = await Promise.all([getEntries(), getMatchups()]);
+  return (
+    <>
+      <WhoBeatsWho matchups={matchups} entries={entries} />
+      <BenchmarkExplorer entries={entries} />
+    </>
+  );
 }

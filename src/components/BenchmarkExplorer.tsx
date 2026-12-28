@@ -2,7 +2,8 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { BenchmarkCard } from "@/components/BenchmarkCard";
-import type { Entry, SortKey } from "@/lib/types";
+import { VARIANT_FILTERS, type Entry, type SortKey, type VariantFilter } from "@/lib/types";
+import { variantFilterToType, variantLabel } from "@/lib/variants";
 
 const PILLS = [
   "All",
@@ -16,6 +17,7 @@ const PILLS = [
 
 export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
   const [device, setDevice] = useState<(typeof PILLS)[number]>("All");
+  const [variant, setVariant] = useState<VariantFilter>("All");
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [runtime, setRuntime] = useState("All");
@@ -35,6 +37,8 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
     const needle = (submittedQuery || query).trim().toLowerCase();
     const next = entries.filter((entry) => {
       if (device !== "All" && entry.device_category !== device) return false;
+      const variantType = variantFilterToType(variant);
+      if (variantType && entry.variant_type !== variantType) return false;
       if (runtime !== "All" && entry.runtime !== runtime) return false;
       if (useCase !== "All" && entry.use_case !== useCase) return false;
       if (!needle) return true;
@@ -46,6 +50,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
         entry.use_case,
         entry.notes ?? "",
         entry.quantization,
+        entry.variant_type,
       ]
         .join(" ")
         .toLowerCase();
@@ -57,7 +62,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
       return b.tokens_per_sec - a.tokens_per_sec;
     });
     return next;
-  }, [entries, device, runtime, useCase, query, submittedQuery, sort]);
+  }, [entries, device, variant, runtime, useCase, query, submittedQuery, sort]);
 
   async function onSearch(event: FormEvent) {
     event.preventDefault();
@@ -66,6 +71,8 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
     const needle = nextQuery.toLowerCase();
     const matches = entries.filter((entry) => {
       if (device !== "All" && entry.device_category !== device) return false;
+      const variantType = variantFilterToType(variant);
+      if (variantType && entry.variant_type !== variantType) return false;
       if (runtime !== "All" && entry.runtime !== runtime) return false;
       if (useCase !== "All" && entry.use_case !== useCase) return false;
       if (!needle) return true;
@@ -77,6 +84,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
         entry.use_case,
         entry.notes ?? "",
         entry.quantization,
+        entry.variant_type,
       ]
         .join(" ")
         .toLowerCase();
@@ -99,8 +107,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
 
   return (
     <div className="space-y-4">
-      <div className="-mx-4 overflow-x-auto px-4">
-        <div className="flex w-max gap-2 pb-1">
+      <div className="flex flex-wrap gap-2">
           {PILLS.map((pill) => {
             const active = device === pill;
             return (
@@ -116,7 +123,24 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
               </button>
             );
           })}
-        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+          {VARIANT_FILTERS.map((pill) => {
+            const active = variant === pill;
+            return (
+              <button
+                key={pill}
+                type="button"
+                onClick={() => setVariant(pill)}
+                className={`border px-3 py-1.5 text-sm ${
+                  active ? "border-ink bg-ink text-paper-2" : "border-line bg-paper-2 text-ink"
+                }`}
+              >
+                {pill}
+              </button>
+            );
+          })}
       </div>
 
       <form onSubmit={onSearch} className="grid gap-2 sm:grid-cols-[1fr_auto]">
@@ -183,7 +207,9 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
 
       {filtered.length === 0 ? (
         <div className="border border-line bg-paper-2 p-4 text-sm text-muted">
-          No matching runs. Try another device, runtime, or search.
+          {variant === "All"
+            ? "No matching runs. Try another device, runtime, variant, or search."
+            : `No ${variantLabel(variantFilterToType(variant) ?? "stock")} runs match these filters. Try All or another device.`}
         </div>
       ) : (
         <div className="grid gap-3">

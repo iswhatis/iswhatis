@@ -1,10 +1,11 @@
 import { connection } from "next/server";
-import seedEntries from "@/data/seed-entries.json";
 import { ensureDatabase } from "@/db/init";
 import { getPool } from "@/db/pool";
 import { logError } from "@/lib/errors";
 import { memoryStore } from "@/lib/memory";
-import type { ActiveSponsor, Entry, PublicStats } from "@/lib/types";
+import { loadEvalModels, loadSeedEntries, loadSeedMatchups } from "@/lib/seed";
+import type { ActiveSponsor, Entry, EvalModel, MatchupRecord, PublicStats } from "@/lib/types";
+import { normalizeVariantType } from "@/lib/variants";
 
 function mapEntry(row: Record<string, unknown>): Entry {
   return {
@@ -24,11 +25,20 @@ function mapEntry(row: Record<string, unknown>): Entry {
     source_url: String(row.source_url),
     source_label: String(row.source_label),
     notes: row.notes == null ? null : String(row.notes),
+    variant_type: normalizeVariantType(row.variant_type),
   };
 }
 
 export function seedFallbackEntries(): Entry[] {
-  return (seedEntries as Entry[]).map((entry) => ({ ...entry }));
+  return loadSeedEntries().map((entry) => ({ ...entry }));
+}
+
+export function seedFallbackMatchups(): MatchupRecord[] {
+  return loadSeedMatchups().map((matchup) => ({ ...matchup, metrics: { ...matchup.metrics } }));
+}
+
+export function seedFallbackEvalModels(): EvalModel[] {
+  return loadEvalModels().map((row) => ({ ...row }));
 }
 
 export async function getEntries(): Promise<Entry[]> {
@@ -40,7 +50,7 @@ export async function getEntries(): Promise<Entry[]> {
     const result = await pool.query(
       `SELECT id, model_name, params_b, quantization, device_category, device_name,
               ram_gb, runtime, tokens_per_sec, peak_ram_gb, heat_notes, use_case,
-              setup_command, source_url, source_label, notes
+              setup_command, source_url, source_label, notes, variant_type
        FROM entries
        ORDER BY tokens_per_sec DESC`,
     );
@@ -49,6 +59,38 @@ export async function getEntries(): Promise<Entry[]> {
   } catch (error) {
     await logError("getEntries", error);
     return seedFallbackEntries();
+  }
+}
+
+export async function getMatchups(): Promise<MatchupRecord[]> {
+  await connection();
+  try {
+    const ready = await ensureDatabase();
+    const pool = getPool();
+    if (!ready || !pool) return seedFallbackMatchups();
+    const result = await pool.query(
+      `SELECT id, slug, title, category, subtitle, winner_summary, metrics, source_url, created_at
+       FROM matchups
+       ORDER BY created_at ASC, title ASC`,
+    );
+    if (result.rows.length === 0) return seedFallbackMatchups();
+    return result.rows.map((row) => ({
+      id: String(row.id),
+      slug: String(row.slug),
+      title: String(row.title),
+      category: String(row.category),
+      subtitle: row.subtitle == null ? null : String(row.subtitle),
+      winner_summary: row.winner_summary == null ? null : String(row.winner_summary),
+      metrics:
+        row.metrics && typeof row.metrics === "object"
+          ? (row.metrics as Record<string, unknown>)
+          : {},
+      source_url: row.source_url == null ? null : String(row.source_url),
+      created_at: row.created_at == null ? undefined : String(row.created_at),
+    }));
+  } catch (error) {
+    await logError("getMatchups", error);
+    return seedFallbackMatchups();
   }
 }
 

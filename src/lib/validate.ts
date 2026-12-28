@@ -1,4 +1,5 @@
 import { DEVICE_CATEGORIES } from "@/lib/types";
+import { isVariantType } from "@/lib/variants";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -61,6 +62,10 @@ export function isHttpUrl(value: string): boolean {
 
 export function isDeviceCategory(value: string): boolean {
   return (DEVICE_CATEGORIES as string[]).includes(value);
+}
+
+export function isAllowedVariantType(value: string): boolean {
+  return isVariantType(value);
 }
 
 export function slugify(value: string): string {

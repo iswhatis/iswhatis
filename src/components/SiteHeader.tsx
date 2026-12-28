@@ -9,6 +9,9 @@ export function SiteHeader() {
           <div className="text-2xl font-semibold tracking-tight">IsWhatIs</div>
         </Link>
         <nav className="flex items-center gap-4 text-sm">
+          <Link href="/matchups" className="underline-offset-4 hover:underline">
+            Matchups
+          </Link>
           <Link href="/submit" className="underline-offset-4 hover:underline">
             Submit
           </Link>

@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { DEVICE_CATEGORIES } from "@/lib/types";
+import { DEVICE_CATEGORIES, VARIANT_TYPES } from "@/lib/types";
+import { variantLabel } from "@/lib/variants";
 
 const initial = {
   model_name: "",
@@ -18,6 +19,7 @@ const initial = {
   setup_command: "",
   source_url: "",
   submitter_email: "",
+  variant_type: "stock",
 };
 
 export function SubmitForm() {
@@ -62,6 +64,20 @@ export function SubmitForm() {
   return (
     <form onSubmit={onSubmit} className="grid gap-3">
       <Field label="Model name" value={form.model_name} onChange={(v) => set("model_name", v)} required />
+      <label className="text-sm">
+        Variant type
+        <select
+          value={form.variant_type}
+          onChange={(event) => set("variant_type", event.target.value)}
+          className="mt-1 w-full border border-line bg-paper-2 px-3 py-2"
+        >
+          {VARIANT_TYPES.map((variant) => (
+            <option key={variant} value={variant}>
+              {variantLabel(variant)}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field
           label="Parameters (billions, under 10)"

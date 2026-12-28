@@ -1,5 +1,6 @@
 import { CopyButton } from "@/components/CopyButton";
 import type { Entry } from "@/lib/types";
+import { variantLabel } from "@/lib/variants";
 
 function formatNum(value: number, digits = 1): string {
   return Number.isInteger(value) ? String(value) : value.toFixed(digits).replace(/0+$/, "").replace(/\.$/, "");
@@ -10,7 +11,12 @@ export function BenchmarkCard({ entry }: { entry: Entry }) {
     <article className="border border-line bg-paper-2 p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold leading-tight tracking-tight">{entry.model_name}</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-lg font-semibold leading-tight tracking-tight">{entry.model_name}</h2>
+            <span className="border border-line px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted">
+              {variantLabel(entry.variant_type)}
+            </span>
+          </div>
           <p className="mt-1 text-sm text-muted">{entry.device_name}</p>
         </div>
         <div className="shrink-0 text-right">
