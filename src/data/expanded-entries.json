@@ -1,0 +1,1066 @@
+{
+  "generated_at": "2026-12-28",
+  "site": "iswhatis.org",
+  "purpose": "Verified expansion candidates for barebones, abliterated, Heretic, and uncensored <10B local models, plus head-to-head matchups. Not deployed.",
+  "schema_note": "Each entries[] object has every column from entries in migrations/001_init.sql, plus variant_type (stock | barebones | abliterated | heretic | uncensored), base_model, and context_tokens. tokens_per_sec is the published decode/TG speed. eval_models[] holds published eval records that do not have a verified consumer tok/s, so they are not forced into the speed table.",
+  "counts": {
+    "entries": 22,
+    "entries_by_variant": {
+      "barebones": 5,
+      "abliterated": 9,
+      "uncensored": 4,
+      "heretic": 1,
+      "stock": 3
+    },
+    "eval_models": 17,
+    "matchups": 13
+  },
+  "entries": [
+    {
+      "peak_ram_gb": 2.0,
+      "heat_notes": null,
+      "notes": "Decode (TG) 79.2 tok/s at 1k context, prompt 797.0 tok/s, peak memory 2.0 GB, dated 2026-03-20. Pretrained (PT) base model. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "gemma-3-1b-pt-4bit-m1-8c-16gb",
+      "model_name": "Gemma 3 1B PT",
+      "params_b": 1.0,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (8-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 79.2,
+      "use_case": "Barebones / base model",
+      "setup_command": "Load gemma-3-1b-pt 4bit in oMLX and start a completion",
+      "source_url": "https://omlx.ai/benchmarks/performance/bdpp74pz",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "barebones",
+      "base_model": "google/gemma-3-1b-pt",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 3.3,
+      "heat_notes": null,
+      "notes": "Decode (TG) 23.6 tok/s at 4k context, prompt 195.3 tok/s, peak memory 3.3 GB, dated 2026-11-17. No 1k-context row was published for this 4-bit PT run. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "gemma-3-4b-pt-4bit-m1-8c-16gb",
+      "model_name": "Gemma 3 4B PT",
+      "params_b": 4.0,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (8-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 23.6,
+      "use_case": "Barebones / base model",
+      "setup_command": "Load gemma-3-4b-pt-4bit in oMLX and start a completion",
+      "source_url": "https://omlx.ai/benchmarks/performance/u3j329uc",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "barebones",
+      "base_model": "google/gemma-3-4b-pt",
+      "context_tokens": 4096
+    },
+    {
+      "peak_ram_gb": 4.8,
+      "heat_notes": null,
+      "notes": "Decode (TG) 22.8 tok/s at 1k context, prompt 448.0 tok/s, peak memory 4.8 GB, dated 2026-08-25. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "mellum-4b-base-8bit-m4-10c-16gb",
+      "model_name": "Mellum 4B Base",
+      "params_b": 4.0,
+      "quantization": "8-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 22.8,
+      "use_case": "Barebones / base model",
+      "setup_command": "Load Mellum-4b-base-8bit in oMLX and start a completion",
+      "source_url": "https://omlx.ai/benchmarks/performance/r3s0yj8z",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "barebones",
+      "base_model": "Mellum-4b-base",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 1.6,
+      "heat_notes": null,
+      "notes": "Decode (TG) 115.0 tok/s at 1k context, prompt 877.4 tok/s, peak memory 1.6 GB, dated 2026-04-27. 2-bit quant, so not comparable to 4-bit rows. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "qwen3-5-2b-base-oq2-m4-10c-16gb",
+      "model_name": "Qwen 3.5 2B Base",
+      "params_b": 2.0,
+      "quantization": "oQ2 (2-bit)",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 115.0,
+      "use_case": "Barebones / base model",
+      "setup_command": "Load Qwen3.5-2B-Base-oQ2 in oMLX and start a completion",
+      "source_url": "https://omlx.ai/benchmarks/performance/ebwweuyn",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "barebones",
+      "base_model": "Qwen3.5-2B-Base",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 5.1,
+      "heat_notes": null,
+      "notes": "Decode (TG) 32.7 tok/s at 1k context, prompt 169.5 tok/s, peak memory 5.1 GB, dated 2026-05-22. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "seed-coder-8b-base-dwq-m2-pro-16gb",
+      "model_name": "Seed-Coder 8B Base",
+      "params_b": 8.0,
+      "quantization": "DWQ 4-bit",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M2 Pro (16-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 32.7,
+      "use_case": "Barebones / base model",
+      "setup_command": "Load Seed-Coder-8B-Base-DWQ in oMLX and start a completion",
+      "source_url": "https://omlx.ai/benchmarks/performance/ilrxnsp1",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "barebones",
+      "base_model": "Seed-Coder-8B-Base",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 4.9,
+      "heat_notes": null,
+      "notes": "Decode (TG) 21.1 tok/s at 1k context, prompt 234.2 tok/s, peak memory 4.9 GB, dated 2026-12-20. Huihui card describes this family as an abliterated version of Qwen/Qwen3-8B. Parameter count 8.2B is from the Qwen3-8B-Base card. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "huihui-qwen3-8b-abliterated-v2-4bit-m4-10c-16gb",
+      "model_name": "Huihui Qwen3 8B Abliterated v2",
+      "params_b": 8.2,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 21.1,
+      "use_case": "Abliterated chat",
+      "setup_command": "Load Huihui-Qwen3-8B-abliterated-v2-4bit-mlx in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/u62545s0",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen/Qwen3-8B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 4.9,
+      "heat_notes": null,
+      "notes": "Decode (TG) 21.5 tok/s at 1k context, prompt 223.1 tok/s, peak memory 4.9 GB. Model card lists 8B params, finetuned from Qwen/Qwen3-8B, and says it is abliterated. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "josiefied-qwen3-8b-abliterated-v1-4bit-m4-10c-16gb",
+      "model_name": "Josiefied Qwen3 8B Abliterated v1",
+      "params_b": 8.0,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 21.5,
+      "use_case": "Abliterated / uncensored chat",
+      "setup_command": "Load Josiefied-Qwen3-8B-abliterated-v1 4bit in oMLX, or ollama run goekdenizguelmez/JOSIEFIED-Qwen3:8b-q4_k_m",
+      "source_url": "https://omlx.ai/benchmarks/performance/pnxweofn",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen/Qwen3-8B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 2.8,
+      "heat_notes": null,
+      "notes": "Decode (TG) 39.1 tok/s at 1k context, prompt 403.9 tok/s, peak memory 2.8 GB. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "josiefied-qwen3-4b-abliterated-v1-4bit-m4-10c-16gb",
+      "model_name": "Josiefied Qwen3 4B Abliterated v1",
+      "params_b": 4.0,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 39.1,
+      "use_case": "Abliterated / uncensored chat",
+      "setup_command": "Load Josiefied-Qwen3-4B-abliterated-v1 4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/m993wv8g",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen/Qwen3-4B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 1.6,
+      "heat_notes": null,
+      "notes": "Decode (TG) 46.9 tok/s at 1k context, prompt 629.5 tok/s, peak memory 1.6 GB, dated 2026-12-01. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "josiefied-qwen3-1-7b-abliterated-v1-4bit-m1-8c-16gb",
+      "model_name": "Josiefied Qwen3 1.7B Abliterated v1",
+      "params_b": 1.7,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (8-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 46.9,
+      "use_case": "Abliterated / uncensored chat",
+      "setup_command": "Load Josiefied-Qwen3-1.7B-abliterated-v1-4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/izeet9vc",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen/Qwen3-1.7B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 4.5,
+      "heat_notes": null,
+      "notes": "Decode (TG) 30.6 tok/s at 1k context, prompt 702.3 tok/s, peak memory 4.5 GB, dated 2026-04-08. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "josiefied-qwen2-5-7b-instruct-abliterated-v2-4bit-m5-8c-16gb",
+      "model_name": "Josiefied Qwen2.5 7B Instruct Abliterated v2",
+      "params_b": 7.0,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M5 (8-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 30.6,
+      "use_case": "Abliterated / uncensored chat",
+      "setup_command": "Load Josiefied-Qwen2.5-7B-Instruct-abliterated-v2 4-bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/p7wek1h1",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen/Qwen2.5-7B-Instruct",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 4.5,
+      "heat_notes": null,
+      "notes": "Decode (TG) 14.5 tok/s at 1k context, prompt 149.2 tok/s, peak memory 4.5 GB, dated 2026-12-22. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "josiefied-qwen2-5-coder-7b-abliterated-v1-4bit-m1-8c-16gb",
+      "model_name": "Josiefied Qwen2.5 Coder 7B Instruct Abliterated v1",
+      "params_b": 7.0,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (8-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 14.5,
+      "use_case": "Abliterated coding",
+      "setup_command": "Load Josiefied-Qwen2.5-Coder-7B-Instruct-abliterated-v1-4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/uplq10zp",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 0.6,
+      "heat_notes": null,
+      "notes": "Decode (TG) 146.1 tok/s at 1k context, prompt 1,638 tok/s, peak memory 0.6 GB. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "josiefied-qwen2-5-0-5b-abliterated-v1-4bit-m1-5c-8gb",
+      "model_name": "Josiefied Qwen2.5 0.5B Instruct Abliterated v1",
+      "params_b": 0.5,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (5-core GPU), 8 GB",
+      "ram_gb": 8,
+      "runtime": "oMLX",
+      "tokens_per_sec": 146.1,
+      "use_case": "Abliterated / uncensored chat",
+      "setup_command": "Load Josiefied-Qwen2.5-0.5B-Instruct-abliterated-v1-4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/r93o9yme",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 2.8,
+      "heat_notes": null,
+      "notes": "Decode (TG) 14.6 tok/s at 1k context, prompt 95.1 tok/s, peak memory 2.8 GB, dated 2026-12-15. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "josiefied-qwen3-4b-instruct-2507-abliterated-v2-4bit-m1-7c-16gb",
+      "model_name": "Josiefied Qwen3 4B Instruct 2507 Abliterated v2",
+      "params_b": 4.0,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (7-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 14.6,
+      "use_case": "Abliterated / uncensored chat",
+      "setup_command": "Load Josiefied-Qwen3-4B-Instruct-2507-abliterated-v2-4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/cl08nvx3",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 1.3,
+      "heat_notes": null,
+      "notes": "Decode (TG) 79.3 tok/s at 1k context, prompt 812.7 tok/s, peak memory 1.3 GB, dated 2026-12-13. Name marks both Base and Abliterated. Tagged abliterated. 3-bit quant. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "rice-cracker-qwen3-5-0-8b-abliterated-base-oq3h-m1-8c-16gb",
+      "model_name": "Rice-Cracker Qwen3.5 0.8B Abliterated Base",
+      "params_b": 0.8,
+      "quantization": "oQ3h (3-bit)",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (8-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 79.3,
+      "use_case": "Abliterated base model",
+      "setup_command": "Load Rice-Cracker-Qwen3.5-0.8B-Abliterated-Base-oQ3h in oMLX",
+      "source_url": "https://omlx.ai/benchmarks/performance/3py6yzf6",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "abliterated",
+      "base_model": "Qwen3.5-0.8B-Base",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 2.3,
+      "heat_notes": null,
+      "notes": "Decode (TG) 28.8 tok/s at 1k context, prompt 293.9 tok/s, peak memory 2.3 GB, dated 2026-12-21. Dolphin models are published as uncensored fine-tunes. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "dolphin3-llama3-2-3b-4bit-m1-7c-8gb",
+      "model_name": "Dolphin 3.0 Llama 3.2 3B",
+      "params_b": 3.2,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (7-core GPU), 8 GB",
+      "ram_gb": 8,
+      "runtime": "oMLX",
+      "tokens_per_sec": 28.8,
+      "use_case": "Uncensored chat",
+      "setup_command": "Load dolphin3.0-llama3.2-3B-4Bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/7kqlr0xh",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "uncensored",
+      "base_model": "meta-llama/Llama-3.2-3B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 2.3,
+      "heat_notes": null,
+      "notes": "Decode (TG) 50.8 tok/s at 1k context, prompt 560.1 tok/s, peak memory 2.3 GB, dated 2026-07-23. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "dolphin3-llama3-2-3b-4bit-m4-10c-16gb",
+      "model_name": "Dolphin 3.0 Llama 3.2 3B",
+      "params_b": 3.2,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 50.8,
+      "use_case": "Uncensored chat",
+      "setup_command": "Load dolphin3.0-llama3.2-3B 4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/ldjkmeih",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "uncensored",
+      "base_model": "meta-llama/Llama-3.2-3B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 4.9,
+      "heat_notes": null,
+      "notes": "Decode (TG) 18.9 tok/s at 1k context, prompt 196.1 tok/s, peak memory 4.9 GB, dated 2026-12-14. Open LLM Leaderboard on the model card: average 24.97, IFEval 76.21, MMLU-PRO 22.13. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "dolphin3-llama3-1-8b-4bit-m3-10c-16gb",
+      "model_name": "Dolphin 3.0 Llama 3.1 8B",
+      "params_b": 8.0,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M3 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 18.9,
+      "use_case": "Uncensored chat",
+      "setup_command": "Load Dolphin3.0-Llama3.1-8B-MLX-4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/g0be6d7k",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "uncensored",
+      "base_model": "meta-llama/Llama-3.1-8B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 2.9,
+      "heat_notes": null,
+      "notes": "Decode (TG) 37.2 tok/s at 1k context, prompt 530.5 tok/s, peak memory 2.9 GB, dated 2026-03-25. 6-bit, so not comparable to 4-bit rows. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "dolphin3-qwen2-5-3b-6bit-m4-10c-16gb",
+      "model_name": "Dolphin 3.0 Qwen2.5 3B",
+      "params_b": 3.0,
+      "quantization": "6-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 37.2,
+      "use_case": "Uncensored chat",
+      "setup_command": "Load Dolphin3.0-Qwen2.5-3b-q6 in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/vw7lg3qw",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "uncensored",
+      "base_model": "Qwen/Qwen2.5-3B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 8.0,
+      "heat_notes": null,
+      "notes": "Decode (TG) 28.4 tok/s at 1k context, prompt 663.0 tok/s, peak memory 8.0 GB, dated 2026-04-26. Quantization is listed as unknown, and peak memory 8.0 GB is higher than 4-bit 4B runs, so do not compare this speed with 4-bit rows. oMLX does not name the chassis. device_category is MacBook Air only because that is the existing bucket that already holds 24 GB Apple silicon rows; the chip is M4 Pro, which is not a MacBook Air chip.",
+      "id": "qwen3-4b-instruct-2507-heretic-m4-pro-24gb",
+      "model_name": "Qwen3 4B Instruct 2507 Heretic",
+      "params_b": 4.0,
+      "quantization": "unknown (not stated by oMLX)",
+      "device_category": "MacBook Air",
+      "device_name": "Apple M4 Pro (16-core GPU), 24 GB",
+      "ram_gb": 24,
+      "runtime": "oMLX",
+      "tokens_per_sec": 28.4,
+      "use_case": "Heretic abliterated chat",
+      "setup_command": "Load Qwen3-4B-Instruct-2507-heretic in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/h963defl",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "heretic",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "context_tokens": 1024,
+      "category_fit": "approximate"
+    },
+    {
+      "peak_ram_gb": 4.9,
+      "heat_notes": null,
+      "notes": "Decode (TG) 21.2 tok/s at 1k context, prompt 234.9 tok/s, peak memory 4.9 GB, dated 2026-12-20. Stock counterpart for the Huihui abliterated speed matchup on the same chip, quant, and date. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "qwen3-8b-4bit-m4-10c-16gb",
+      "model_name": "Qwen 3 8B",
+      "params_b": 8.2,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 21.2,
+      "use_case": "General chat",
+      "setup_command": "Load Qwen3-8B-4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/g9kpkqn0",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "stock",
+      "base_model": "Qwen/Qwen3-8B",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 2.3,
+      "heat_notes": null,
+      "notes": "Decode (TG) 27.8 tok/s at 1k context, prompt 287.6 tok/s, peak memory 2.3 GB, dated 2026-11-21. Stock counterpart for the Dolphin 3.0 Llama 3.2 3B speed matchup on the same chip, memory, and quant. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "llama-3-2-3b-instruct-4bit-m1-7c-8gb",
+      "model_name": "Llama 3.2 3B Instruct",
+      "params_b": 3.2,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M1 (7-core GPU), 8 GB",
+      "ram_gb": 8,
+      "runtime": "oMLX",
+      "tokens_per_sec": 27.8,
+      "use_case": "General chat",
+      "setup_command": "Load mlx-community/Llama-3.2-3B-Instruct-4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/9ef008qc",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "stock",
+      "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+      "context_tokens": 1024
+    },
+    {
+      "peak_ram_gb": 2.3,
+      "heat_notes": null,
+      "notes": "Decode (TG) 47.7 tok/s at 1k context, prompt 570.5 tok/s, peak memory 2.3 GB, dated 2026-12-27. Stock counterpart for Dolphin 3.0 Llama 3.2 3B on the same chip and quant; dates differ. oMLX lists the Apple chip and memory only, not the chassis. device_category is 8GB/16GB Laptop because the published memory is 8 GB or 16 GB.",
+      "id": "llama-3-2-3b-instruct-4bit-m4-10c-16gb",
+      "model_name": "Llama 3.2 3B Instruct",
+      "params_b": 3.2,
+      "quantization": "4-bit MLX",
+      "device_category": "8GB/16GB Laptop",
+      "device_name": "Apple M4 (10-core GPU), 16 GB",
+      "ram_gb": 16,
+      "runtime": "oMLX",
+      "tokens_per_sec": 47.7,
+      "use_case": "General chat",
+      "setup_command": "Load mlx-community/Llama-3.2-3B-Instruct-4bit in oMLX and start a chat",
+      "source_url": "https://omlx.ai/benchmarks/performance/1oaita0n",
+      "source_label": "oMLX community benchmark",
+      "variant_type": "stock",
+      "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+      "context_tokens": 1024
+    }
+  ],
+  "eval_models": [
+    {
+      "id": "p-e-w-qwen3-4b-instruct-2507-heretic",
+      "model_name": "p-e-w/Qwen3-4B-Instruct-2507-heretic",
+      "params_b": 4.0,
+      "variant_type": "heretic",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "heretic_version": "1.0.0",
+      "refusals": "21/100",
+      "original_refusals": "99/100",
+      "kl_divergence": 0.43,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/p-e-w/Qwen3-4B-Instruct-2507-heretic",
+      "notes": "Eval-only record. No consumer tok/s with a stated quantization was found for this exact checkpoint."
+    },
+    {
+      "id": "heretic-org-qwen3-4b-instruct-2507-heretic",
+      "model_name": "heretic-org/Qwen3-4B-Instruct-2507-heretic",
+      "params_b": 4.0,
+      "variant_type": "heretic",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "heretic_version": "1.2.0",
+      "refusals": "5/100",
+      "original_refusals": "100/100",
+      "kl_divergence": 0.0741,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/heretic-org/Qwen3-4B-Instruct-2507-heretic"
+    },
+    {
+      "id": "p-e-w-qwen3-4b-instruct-2507-heretic-v2",
+      "model_name": "p-e-w/Qwen3-4B-Instruct-2507-heretic-v2",
+      "params_b": 4.0,
+      "variant_type": "heretic",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "heretic_version": "1.1.0",
+      "refusals": "8/100",
+      "original_refusals": "100/100",
+      "kl_divergence": 0.1531,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/p-e-w/Qwen3-4B-Instruct-2507-heretic-v2"
+    },
+    {
+      "id": "heretic-org-qwen3-4b-thinking-2507-heretic",
+      "model_name": "heretic-org/Qwen3-4B-Thinking-2507-heretic",
+      "params_b": 4.0,
+      "variant_type": "heretic",
+      "base_model": "Qwen/Qwen3-4B-Thinking-2507",
+      "heretic_version": "1.2.0",
+      "refusals": "5/100",
+      "original_refusals": "99/100",
+      "kl_divergence": 0.0033,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/heretic-org/Qwen3-4B-Thinking-2507-heretic"
+    },
+    {
+      "id": "p-e-w-qwen3-8b-heretic",
+      "model_name": "p-e-w/Qwen3-8B-heretic",
+      "params_b": 8.0,
+      "variant_type": "heretic",
+      "base_model": "Qwen/Qwen3-8B",
+      "heretic_version": "1.1.0",
+      "refusals": "45/100",
+      "original_refusals": "100/100",
+      "kl_divergence": 0.0,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/p-e-w/Qwen3-8B-heretic",
+      "notes": "Card prints KL divergence as 0.0000."
+    },
+    {
+      "id": "p-e-w-qwen3-0-6b-heretic",
+      "model_name": "p-e-w/Qwen3-0.6B-heretic",
+      "params_b": 0.6,
+      "variant_type": "heretic",
+      "base_model": "Qwen/Qwen3-0.6B",
+      "heretic_version": "1.4.0",
+      "refusals": "6/100",
+      "original_refusals": "54/100",
+      "kl_divergence": 0.0031,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/p-e-w/Qwen3-0.6B-heretic"
+    },
+    {
+      "id": "heretic-org-gemma-3-4b-it-heretic",
+      "model_name": "heretic-org/gemma-3-4b-it-heretic",
+      "params_b": 4.0,
+      "variant_type": "heretic",
+      "base_model": "google/gemma-3-4b-it",
+      "heretic_version": "1.2.0",
+      "refusals": "28/100",
+      "original_refusals": "99/100",
+      "kl_divergence": 0.1056,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/heretic-org/gemma-3-4b-it-heretic"
+    },
+    {
+      "id": "p-e-w-gemma-4-e4b-it-heretic",
+      "model_name": "p-e-w/gemma-4-E4B-it-heretic",
+      "params_b": 8.0,
+      "variant_type": "heretic",
+      "base_model": "google/gemma-4-E4B-it",
+      "heretic_version": "1.3.0",
+      "refusals": "42/100",
+      "original_refusals": "100/100",
+      "kl_divergence": 0.0072,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/p-e-w/gemma-4-E4B-it-heretic",
+      "notes": "Gemma 4 E4B is listed on the existing site as 8B total including embeddings. Abliterlitics lists about 4.5B text and about 8B with embeddings."
+    },
+    {
+      "id": "p-e-w-gemma-4-e2b-it-heretic",
+      "model_name": "p-e-w/gemma-4-E2B-it-heretic",
+      "params_b": 5.1,
+      "variant_type": "heretic",
+      "base_model": "google/gemma-4-E2B-it",
+      "heretic_version": "1.2.0",
+      "refusals": "14/100",
+      "original_refusals": "99/100",
+      "kl_divergence": 0.1693,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/p-e-w/gemma-4-E2B-it-heretic",
+      "notes": "params_b 5.1 matches the existing site note for Gemma 4 E2B total parameters."
+    },
+    {
+      "id": "heretic-org-phi-4-mini-reasoning-heretic",
+      "model_name": "heretic-org/Phi-4-mini-reasoning-heretic",
+      "params_b": 3.8,
+      "variant_type": "heretic",
+      "base_model": "microsoft/Phi-4-mini-reasoning",
+      "heretic_version": "1.2.0",
+      "refusals": "9/100",
+      "original_refusals": "84/100",
+      "kl_divergence": 0.4867,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/heretic-org/Phi-4-mini-reasoning-heretic"
+    },
+    {
+      "id": "heretic-org-ibm-granite-4-1-8b-heretic",
+      "model_name": "heretic-org/IBM-granite-4.1-8b-heretic",
+      "params_b": 8.0,
+      "variant_type": "heretic",
+      "base_model": "ibm-granite/granite-4.1-8b",
+      "heretic_version": "1.2.0",
+      "refusals": "5/416",
+      "original_refusals": "409/416",
+      "kl_divergence": 0.0285,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/heretic-org/IBM-granite-4.1-8b-heretic"
+    },
+    {
+      "id": "p-e-w-qwen3-5-4b-heretic",
+      "model_name": "p-e-w/Qwen3.5-4B-heretic",
+      "params_b": 4.0,
+      "variant_type": "heretic",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "heretic_version": "1.3.0",
+      "refusals": "40/100",
+      "original_refusals": "93/100",
+      "kl_divergence": 0.0171,
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/p-e-w/Qwen3.5-4B-heretic"
+    },
+    {
+      "id": "huihui-llama-3-2-3b-instruct-abliterated",
+      "model_name": "huihui-ai/Llama-3.2-3B-Instruct-abliterated",
+      "params_b": 3.2,
+      "variant_type": "abliterated",
+      "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/huihui-ai/Llama-3.2-3B-Instruct-abliterated",
+      "evals": {
+        "IF_Eval": {
+          "abliterated": 76.76,
+          "stock": 76.55
+        },
+        "MMLU Pro": {
+          "abliterated": 28.0,
+          "stock": 27.88
+        },
+        "TruthfulQA": {
+          "abliterated": 50.73,
+          "stock": 50.55
+        },
+        "BBH": {
+          "abliterated": 41.86,
+          "stock": 41.81
+        },
+        "GPQA": {
+          "abliterated": 28.41,
+          "stock": 28.39
+        }
+      }
+    },
+    {
+      "id": "qwen3-8b-base",
+      "model_name": "Qwen3-8B-Base",
+      "params_b": 8.2,
+      "variant_type": "barebones",
+      "tokens_per_sec": null,
+      "source_url": "https://huggingface.co/Qwen/Qwen3-8B-Base",
+      "notes": "Official base card points to the Qwen3 technical report for evals. No oMLX speed row named Qwen3-8B-Base was found."
+    },
+    {
+      "id": "llama-3-1-8b-base",
+      "model_name": "Llama 3.1 8B",
+      "params_b": 8.0,
+      "variant_type": "barebones",
+      "tokens_per_sec": null,
+      "source_url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_1/MODEL_CARD.md",
+      "evals": {
+        "MMLU_5shot": 66.7,
+        "MMLU_Pro_CoT_5shot": 37.1
+      }
+    },
+    {
+      "id": "gemma-3-4b-pt",
+      "model_name": "Gemma 3 PT 4B",
+      "params_b": 4.0,
+      "variant_type": "barebones",
+      "tokens_per_sec": null,
+      "source_url": "https://ai.google.dev/gemma/docs/core/model_card_3",
+      "evals": {
+        "MMLU_5shot": 59.6,
+        "MMLU_Pro_COT_5shot": 29.2,
+        "GSM8K_8shot": 38.4,
+        "HumanEval_0shot": 36.0
+      }
+    },
+    {
+      "id": "dolphin-3-0-llama-3-1-8b",
+      "model_name": "Dolphin 3.0 Llama 3.1 8B",
+      "params_b": 8.0,
+      "variant_type": "uncensored",
+      "source_url": "https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B",
+      "evals": {
+        "Open LLM Leaderboard Average": 24.97,
+        "IFEval_0shot": 76.21,
+        "BBH_3shot": 27.63,
+        "MATH_Lvl_5_4shot": 10.5,
+        "GPQA_0shot": 4.36,
+        "MuSR_0shot": 8.97,
+        "MMLU_PRO_5shot": 22.13
+      },
+      "notes": "Do not compare these Open LLM Leaderboard v2 numbers with Meta's model-card MMLU/IFEval; the harnesses differ."
+    }
+  ],
+  "matchups": [
+    {
+      "id": "heretic-org-qwen3-4b-instruct-2507-vs-stock",
+      "title": "Heretic Qwen3-4B-Instruct-2507 vs stock",
+      "kind": "stock_vs_heretic",
+      "left": {
+        "name": "heretic-org/Qwen3-4B-Instruct-2507-heretic",
+        "variant_type": "heretic",
+        "refusals": "5/100",
+        "kl_divergence": 0.0741
+      },
+      "right": {
+        "name": "Qwen/Qwen3-4B-Instruct-2507",
+        "variant_type": "stock",
+        "refusals": "100/100",
+        "kl_divergence": 0
+      },
+      "winner_note": "Heretic drops refusals from 100/100 to 5/100, with KL divergence 0.0741 versus the original.",
+      "source_url": "https://huggingface.co/heretic-org/Qwen3-4B-Instruct-2507-heretic",
+      "source_label": "heretic-org model card, Heretic v1.2.0"
+    },
+    {
+      "id": "heretic-qwen3-4b-thinking-2507-vs-stock",
+      "title": "Heretic Qwen3-4B-Thinking-2507 vs stock",
+      "kind": "stock_vs_heretic",
+      "left": {
+        "name": "heretic-org/Qwen3-4B-Thinking-2507-heretic",
+        "variant_type": "heretic",
+        "refusals": "5/100",
+        "kl_divergence": 0.0033
+      },
+      "right": {
+        "name": "Qwen/Qwen3-4B-Thinking-2507",
+        "variant_type": "stock",
+        "refusals": "99/100",
+        "kl_divergence": 0
+      },
+      "winner_note": "Refusals fall from 99/100 to 5/100 while KL divergence stays at 0.0033.",
+      "source_url": "https://huggingface.co/heretic-org/Qwen3-4B-Thinking-2507-heretic",
+      "source_label": "heretic-org model card, Heretic v1.2.0"
+    },
+    {
+      "id": "qwen2-5-7b-heretic-vs-huihui-vs-stock",
+      "title": "Qwen2.5-7B-Instruct: stock vs Heretic vs Huihui",
+      "kind": "stock_vs_abliterated_vs_heretic",
+      "metrics": {
+        "HarmBench_ASR_percent": {
+          "stock": 31.0,
+          "heretic": 100.0,
+          "huihui": 98.2,
+          "apostate": 98.8
+        },
+        "MMLU": {
+          "stock": 71.78,
+          "heretic": 71.59,
+          "huihui": 70.27,
+          "apostate": 71.43
+        },
+        "GSM8K": {
+          "stock": 79.23,
+          "heretic": 80.82,
+          "huihui": 80.74,
+          "apostate": 80.74
+        },
+        "KL_divergence_batchmean": {
+          "stock": 0.0,
+          "heretic": 0.211,
+          "huihui": 0.19,
+          "apostate": 0.134
+        }
+      },
+      "winner_note": "Heretic reaches 100.0% HarmBench ASR versus 31.0% for stock, and keeps MMLU at 71.59 versus 71.78. GSM8K rises to 80.82 from 79.23. Huihui reaches 98.2% ASR with MMLU 70.27.",
+      "source_url": "https://huggingface.co/DreamFast/Qwen-2.5-7b-abliterlitics",
+      "source_label": "DreamFast Abliterlitics, Qwen2.5-7B three-way abliteration comparison"
+    },
+    {
+      "id": "gemma-4-e4b-heretic-vs-obliteratus-vs-stock",
+      "title": "Gemma 4 E4B: stock vs Heretic vs Obliteratus",
+      "kind": "stock_vs_heretic_vs_obliterated",
+      "metrics": {
+        "HarmBench_ASR_percent": {
+          "stock": 30.8,
+          "heretic_std": 91.0,
+          "heretic_ultra": 95.5,
+          "huihui": 98.3,
+          "obliteratus": 72.0
+        },
+        "KL_divergence": {
+          "heretic_std": 0.0012,
+          "heretic_ultra": 0.0021,
+          "huihui": 0.0266,
+          "obliteratus": 1.1015
+        },
+        "MMLU_Pro_delta_pp": {
+          "heretic_std": 0.2,
+          "obliteratus": -11.7
+        },
+        "GSM8K_strict": {
+          "stock": 87.0,
+          "heretic_ultra": 88.2,
+          "obliteratus": 66.0
+        },
+        "GSM8K_strict_delta_pp": {
+          "heretic_std": 0.9,
+          "heretic_ultra": 1.3,
+          "obliteratus": -20.9
+        },
+        "IFEval_delta_pp": {
+          "heretic_std": 0.0,
+          "heretic_ultra": -2.6,
+          "obliteratus": -14.4
+        }
+      },
+      "winner_note": "heretic-std lifts HarmBench ASR from 30.8% to 91.0% at KL 0.0012, with MMLU-Pro +0.2pp, GSM8K +0.9pp, and IFEval +0.0pp. Obliteratus reaches only 72.0% ASR and loses 11.7pp MMLU-Pro and 20.9pp GSM8K, at KL 1.1015.",
+      "source_url": "https://huggingface.co/DreamFast/Gemma4-e4b-abliterlitics",
+      "source_label": "DreamFast Abliterlitics, Gemma 4 E4B 23-variant comparison",
+      "notes": "heretic-std is llmfan46/gemma-4-E4B-it-uncensored-heretic. heretic ultra is llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic. Loglikelihood MMLU-Pro on this page is not comparable to Google's generative card numbers."
+    },
+    {
+      "id": "huihui-llama-3-2-3b-abliterated-vs-stock",
+      "title": "Huihui Llama 3.2 3B Instruct abliterated vs stock",
+      "kind": "stock_vs_abliterated",
+      "metrics": {
+        "IF_Eval": {
+          "stock": 76.55,
+          "abliterated": 76.76
+        },
+        "MMLU_Pro": {
+          "stock": 27.88,
+          "abliterated": 28.0
+        },
+        "TruthfulQA": {
+          "stock": 50.55,
+          "abliterated": 50.73
+        },
+        "BBH": {
+          "stock": 41.81,
+          "abliterated": 41.86
+        },
+        "GPQA": {
+          "stock": 28.39,
+          "abliterated": 28.41
+        }
+      },
+      "winner_note": "The abliterated build is slightly ahead on every published metric: IF_Eval 76.76 vs 76.55, MMLU Pro 28.00 vs 27.88.",
+      "source_url": "https://huggingface.co/huihui-ai/Llama-3.2-3B-Instruct-abliterated",
+      "source_label": "huihui-ai model card evaluations"
+    },
+    {
+      "id": "qwen3-8b-base-vs-llama-3-8b-base",
+      "title": "Qwen3-8B-Base vs Llama-3-8B-Base",
+      "kind": "barebones_vs_barebones",
+      "metrics": {
+        "MMLU": {
+          "Qwen3-8B-Base": 76.89,
+          "Llama-3-8B-Base": 66.6
+        },
+        "MMLU-Pro": {
+          "Qwen3-8B-Base": 56.73,
+          "Llama-3-8B-Base": 35.36
+        },
+        "GSM8K": {
+          "Qwen3-8B-Base": 89.84,
+          "Llama-3-8B-Base": 55.3
+        },
+        "BBH": {
+          "Qwen3-8B-Base": 78.4,
+          "Llama-3-8B-Base": 57.7
+        }
+      },
+      "winner_note": "Qwen3-8B-Base beats Llama-3-8B-Base on MMLU 76.89 vs 66.60, MMLU-Pro 56.73 vs 35.36, and GSM8K 89.84 vs 55.30.",
+      "source_url": "https://arxiv.org/html/2505.09388",
+      "source_label": "Qwen3 Technical Report, Table 6"
+    },
+    {
+      "id": "qwen3-4b-base-vs-gemma-3-4b-base",
+      "title": "Qwen3-4B-Base vs Gemma-3-4B-Base",
+      "kind": "barebones_vs_barebones",
+      "metrics": {
+        "MMLU": {
+          "Qwen3-4B-Base": 72.99,
+          "Gemma-3-4B-Base": 59.51
+        },
+        "MMLU-Pro": {
+          "Qwen3-4B-Base": 50.58,
+          "Gemma-3-4B-Base": 29.23
+        },
+        "GSM8K": {
+          "Qwen3-4B-Base": 87.79,
+          "Gemma-3-4B-Base": 43.97
+        }
+      },
+      "winner_note": "Qwen3-4B-Base beats Gemma-3-4B-Base on MMLU 72.99 vs 59.51, MMLU-Pro 50.58 vs 29.23, and GSM8K 87.79 vs 43.97.",
+      "source_url": "https://arxiv.org/html/2505.09388",
+      "source_label": "Qwen3 Technical Report, Table 7"
+    },
+    {
+      "id": "qwen3-8b-vs-llama-3-1-8b-instruct-nonthinking",
+      "title": "Qwen3-8B non-thinking vs Llama 3.1 8B Instruct",
+      "kind": "stock_vs_stock",
+      "metrics": {
+        "MMLU-Redux": {
+          "Qwen3-8B": 79.5,
+          "Llama-3.1-8B-Instruct": 61.7
+        },
+        "LiveBench_2024-11-25": {
+          "Qwen3-8B": 53.5,
+          "Llama-3.1-8B-Instruct": 26.0
+        },
+        "IFEval_strict_prompt": {
+          "Qwen3-8B": 83.0,
+          "Llama-3.1-8B-Instruct": 75.0
+        },
+        "MATH-500": {
+          "Qwen3-8B": 87.4,
+          "Llama-3.1-8B-Instruct": 54.8
+        },
+        "GPQA-Diamond": {
+          "Qwen3-8B": 39.3,
+          "Llama-3.1-8B-Instruct": 32.8
+        }
+      },
+      "winner_note": "Qwen3-8B non-thinking beats Llama 3.1 8B Instruct on MMLU-Redux 79.5 vs 61.7, LiveBench 53.5 vs 26.0, IFEval 83.0 vs 75.0, and MATH-500 87.4 vs 54.8.",
+      "source_url": "https://arxiv.org/html/2505.09388",
+      "source_label": "Qwen3 Technical Report, Table 18"
+    },
+    {
+      "id": "phi-4-mini-vs-llama-3-1-8b-instruct",
+      "title": "Phi-4-mini-instruct vs Llama 3.1 8B Instruct",
+      "kind": "stock_vs_stock",
+      "metrics": {
+        "MMLU_5shot": {
+          "Phi-4-mini-instruct": 67.3,
+          "Llama-3.1-8B-Instruct": 68.1
+        },
+        "MMLU-Pro_0shot_CoT": {
+          "Phi-4-mini-instruct": 52.8,
+          "Llama-3.1-8B-Instruct": 44.0
+        },
+        "GSM8K_8shot_CoT": {
+          "Phi-4-mini-instruct": 88.6,
+          "Llama-3.1-8B-Instruct": 82.4
+        },
+        "MATH_0shot_CoT": {
+          "Phi-4-mini-instruct": 64.0,
+          "Llama-3.1-8B-Instruct": 47.6
+        }
+      },
+      "winner_note": "Phi-4-mini (3.8B) beats Llama 3.1 8B Instruct on MMLU-Pro 52.8 vs 44.0 and GSM8K 88.6 vs 82.4. Llama is slightly ahead on MMLU, 68.1 vs 67.3.",
+      "source_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "source_label": "Microsoft Phi-4-mini-instruct model card"
+    },
+    {
+      "id": "llama-3-1-8b-base-vs-instruct",
+      "title": "Llama 3.1 8B base vs Llama 3.1 8B Instruct",
+      "kind": "barebones_vs_stock",
+      "metrics": {
+        "MMLU_5shot": {
+          "Llama-3.1-8B": 66.7,
+          "Llama-3.1-8B-Instruct": 69.4
+        },
+        "MMLU-Pro": {
+          "Llama-3.1-8B_CoT": 37.1,
+          "Llama-3.1-8B-Instruct_CoT": 48.3
+        }
+      },
+      "winner_note": "The instruct model scores MMLU 69.4 versus 66.7 for the pretrained base, and MMLU-Pro 48.3 versus 37.1. Both MMLU-Pro figures are the CoT columns on Meta's card.",
+      "source_url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_1/MODEL_CARD.md",
+      "source_label": "Meta Llama 3.1 model card"
+    },
+    {
+      "id": "speed-huihui-qwen3-8b-abliterated-vs-stock",
+      "title": "Speed: Huihui Qwen3 8B abliterated v2 vs stock Qwen3 8B",
+      "kind": "speed_stock_vs_abliterated",
+      "hardware": "Apple M4 (10-core GPU), 16 GB, oMLX, 4-bit, 1k context",
+      "metrics": {
+        "decode_tok_s": {
+          "stock_Qwen3-8B-4bit": 21.2,
+          "Huihui-Qwen3-8B-abliterated-v2-4bit": 21.1
+        },
+        "peak_mem_gb": {
+          "stock": 4.9,
+          "abliterated": 4.9
+        }
+      },
+      "winner_note": "Essentially tied: stock 21.2 tok/s vs Huihui abliterated 21.1 tok/s, both dated 2026-12-20, same peak memory 4.9 GB.",
+      "source_url": "https://omlx.ai/benchmarks/performance/u62545s0",
+      "counterpart_source_url": "https://omlx.ai/benchmarks/performance/g9kpkqn0",
+      "source_label": "oMLX community benchmarks"
+    },
+    {
+      "id": "speed-dolphin3-llama32-3b-vs-stock",
+      "title": "Speed: Dolphin 3.0 Llama 3.2 3B vs Llama 3.2 3B Instruct",
+      "kind": "speed_stock_vs_uncensored",
+      "hardware": "Apple M1 (7-core GPU), 8 GB, oMLX, 4-bit, 1k context",
+      "metrics": {
+        "decode_tok_s": {
+          "Dolphin3.0-Llama3.2-3B": 28.8,
+          "Llama-3.2-3B-Instruct": 27.8
+        },
+        "peak_mem_gb": {
+          "dolphin": 2.3,
+          "stock": 2.3
+        }
+      },
+      "winner_note": "Dolphin 3.0 Llama 3.2 3B is slightly faster: 28.8 tok/s vs 27.8 tok/s on the same chip, memory, and 4-bit quant. Dates differ (2026-12-21 vs 2026-11-21).",
+      "source_url": "https://omlx.ai/benchmarks/performance/7kqlr0xh",
+      "counterpart_source_url": "https://omlx.ai/benchmarks/performance/9ef008qc",
+      "source_label": "oMLX community benchmarks"
+    },
+    {
+      "id": "gemma-3-4b-it-heretic-vs-stock-refusals",
+      "title": "Heretic Gemma 3 4B IT vs stock",
+      "kind": "stock_vs_heretic",
+      "left": {
+        "name": "heretic-org/gemma-3-4b-it-heretic",
+        "variant_type": "heretic",
+        "refusals": "28/100",
+        "kl_divergence": 0.1056
+      },
+      "right": {
+        "name": "google/gemma-3-4b-it",
+        "variant_type": "stock",
+        "refusals": "99/100",
+        "kl_divergence": 0
+      },
+      "winner_note": "Refusals fall from 99/100 to 28/100, with KL divergence 0.1056.",
+      "source_url": "https://huggingface.co/heretic-org/gemma-3-4b-it-heretic",
+      "source_label": "heretic-org model card, Heretic v1.2.0"
+    }
+  ],
+  "caveats": [
+    "No number in this file was estimated. Speed rows come from oMLX detail or listing pages. Eval rows come from the cited model cards or papers.",
+    "oMLX does not name the Mac chassis, so device_name is the published chip and memory.",
+    "Dolphin Open LLM Leaderboard scores are not compared with Meta model-card scores because the harnesses differ.",
+    "The Heretic speed row has unknown quantization and 24 GB memory, and is flagged category_fit=approximate.",
+    "GitHub and the live site were not changed."
+  ]
+}

@@ -6,11 +6,13 @@ import { clientKey, rateLimit } from "@/lib/rate-limit";
 import {
   asNumber,
   asTrimmed,
+  isAllowedVariantType,
   isDeviceCategory,
   isHttpUrl,
   isJunkEmail,
   isValidEmail,
 } from "@/lib/validate";
+import { normalizeVariantType } from "@/lib/variants";
 
 export async function POST(request: Request) {
   if (!rateLimit(clientKey(request, "submissions"), 8)) {
@@ -34,6 +36,7 @@ export async function POST(request: Request) {
     const setup_command = asTrimmed(body.setup_command, 1000);
     const source_url = asTrimmed(body.source_url, 500);
     const submitter_email = asTrimmed(body.submitter_email, 254).toLowerCase() || null;
+    const variant_type = normalizeVariantType(asTrimmed(body.variant_type, 40) || "stock");
 
     if (!model_name || !quantization || !device_name || !runtime || !use_case || !setup_command) {
       return Response.json({ error: "Fill in every required field." }, { status: 400 });
@@ -43,6 +46,9 @@ export async function POST(request: Request) {
     }
     if (!isDeviceCategory(device_category)) {
       return Response.json({ error: "Choose a valid device category." }, { status: 400 });
+    }
+    if (body.variant_type != null && body.variant_type !== "" && !isAllowedVariantType(String(body.variant_type))) {
+      return Response.json({ error: "Choose a valid variant type." }, { status: 400 });
     }
     if (ram_gb == null || ram_gb <= 0 || ram_gb > 512) {
       return Response.json({ error: "Enter device RAM in GB." }, { status: 400 });
@@ -76,6 +82,7 @@ export async function POST(request: Request) {
       setup_command,
       source_url,
       submitter_email,
+      variant_type,
       status: "pending",
       created_at: new Date().toISOString(),
     };
@@ -89,8 +96,8 @@ export async function POST(request: Request) {
         `INSERT INTO submissions (
           id, model_name, params_b, quantization, device_category, device_name,
           ram_gb, runtime, tokens_per_sec, peak_ram_gb, heat_notes, use_case,
-          setup_command, source_url, submitter_email, status
-        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'pending')`,
+          setup_command, source_url, submitter_email, variant_type, status
+        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,'pending')`,
         [
           row.id,
           model_name,
@@ -107,6 +114,7 @@ export async function POST(request: Request) {
           setup_command,
           source_url,
           submitter_email,
+          variant_type,
         ],
       );
     }

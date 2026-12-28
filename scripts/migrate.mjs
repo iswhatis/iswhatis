@@ -25,14 +25,14 @@ try {
   const done = new Set(
     (await client.query("select name from schema_migrations")).rows.map((r) => r.name),
   );
-  for (const file of files.filter((f) => !done.has(f))) {
+  for (const file of files) {
     await client.query("begin");
     try {
       const sql = await readFile(`migrations/${file}`, "utf8");
-      for (const statement of sql.split(";").map((part) => part.trim()).filter(Boolean)) {
-        await client.query(statement);
+      await client.query(sql);
+      if (!done.has(file)) {
+        await client.query("insert into schema_migrations (name) values ($1)", [file]);
       }
-      await client.query("insert into schema_migrations (name) values ($1)", [file]);
       await client.query("commit");
       console.log(`migrate: applied ${file}`);
     } catch (error) {

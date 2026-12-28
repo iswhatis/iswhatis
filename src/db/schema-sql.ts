@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS entries (
   source_url TEXT NOT NULL,
   source_label TEXT NOT NULL,
   notes TEXT,
+  variant_type TEXT NOT NULL DEFAULT 'stock',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -37,7 +38,20 @@ CREATE TABLE IF NOT EXISTS submissions (
   submitter_email TEXT,
   status TEXT NOT NULL DEFAULT 'pending',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  reviewed_at TIMESTAMPTZ
+  reviewed_at TIMESTAMPTZ,
+  variant_type TEXT NOT NULL DEFAULT 'stock'
+);
+
+CREATE TABLE IF NOT EXISTS matchups (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  category TEXT NOT NULL,
+  subtitle TEXT,
+  winner_summary TEXT,
+  metrics JSONB NOT NULL DEFAULT '{}'::jsonb,
+  source_url TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE IF NOT EXISTS signups (
@@ -96,8 +110,14 @@ CREATE TABLE IF NOT EXISTS errors (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+ALTER TABLE entries ADD COLUMN IF NOT EXISTS variant_type TEXT NOT NULL DEFAULT 'stock';
+
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS variant_type TEXT NOT NULL DEFAULT 'stock';
+
 CREATE INDEX IF NOT EXISTS entries_device_category_idx ON entries (device_category);
 CREATE INDEX IF NOT EXISTS entries_tokens_per_sec_idx ON entries (tokens_per_sec DESC);
+CREATE INDEX IF NOT EXISTS entries_variant_type_idx ON entries (variant_type);
+CREATE INDEX IF NOT EXISTS matchups_category_idx ON matchups (category);
 CREATE INDEX IF NOT EXISTS submissions_status_idx ON submissions (status);
 CREATE INDEX IF NOT EXISTS pageviews_created_at_idx ON pageviews (created_at DESC);
 CREATE INDEX IF NOT EXISTS sponsor_weeks_status_idx ON sponsor_weeks (status);

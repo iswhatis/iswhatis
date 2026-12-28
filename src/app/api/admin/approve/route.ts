@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { logError } from "@/lib/errors";
 import { memoryStore, newId } from "@/lib/memory";
 import { asTrimmed, slugify } from "@/lib/validate";
+import { normalizeVariantType } from "@/lib/variants";
 
 export async function POST(request: Request) {
   const denied = requireAdmin(request);
@@ -63,8 +64,8 @@ export async function POST(request: Request) {
         `INSERT INTO entries (
           id, model_name, params_b, quantization, device_category, device_name,
           ram_gb, runtime, tokens_per_sec, peak_ram_gb, heat_notes, use_case,
-          setup_command, source_url, source_label, notes
-        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+          setup_command, source_url, source_label, notes, variant_type
+        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
         ON CONFLICT (id) DO NOTHING`,
         [
           entryId,
@@ -85,6 +86,7 @@ export async function POST(request: Request) {
           submission.submitter_email
             ? `Submitted by ${submission.submitter_email}`
             : "Community submission",
+          normalizeVariantType(submission.variant_type),
         ],
       );
       await pool.query(
