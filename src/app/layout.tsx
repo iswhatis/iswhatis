@@ -18,8 +18,13 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const metadataBase =
+  process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+    ? new URL(`https://${process.env.VERCEL_URL}`)
+    : new URL("https://iswhatis.org");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://iswhatis.org"),
+  metadataBase,
   title: {
     default: "IsWhatIs — Real local LLM speeds on real hardware",
     template: "%s · IsWhatIs",
