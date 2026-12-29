@@ -4,6 +4,16 @@ import { FormEvent, useMemo, useState } from "react";
 import { BenchmarkCard } from "@/components/BenchmarkCard";
 import { MiniBar } from "@/components/MiniBar";
 import { VariantBadge } from "@/components/VariantBadge";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { formatNum } from "@/lib/format";
 import { OWNER_TEST_SOURCE_LABEL } from "@/lib/owner-tests";
 import { VARIANT_FILTERS, type Entry, type SortKey, type VariantFilter } from "@/lib/types";
@@ -117,7 +127,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
     <section id="matcher" className="space-y-4">
       <div>
         <p className="kicker">Device matcher</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight">Find a run for the machine you own</h2>
+        <h2 className="mt-2 section-title">Find a run for the machine you own</h2>
         <p className="lede mt-2">
           Filter by device, or by stock, barebones, abliterated, Heretic, and uncensored
           variants. These are sourced measurements, not guesses.
@@ -166,9 +176,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
           placeholder="Search model, device, runtime, use case, notes"
           className="input"
         />
-        <button type="submit" className="btn btn-primary">
-          Search
-        </button>
+        <Button type="submit">Search</Button>
       </form>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -215,49 +223,49 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
       ) : (
         <>
           <div className="table-wrap hidden md:block">
-            <table className="leaderboard">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Model</th>
-                  <th>Device</th>
-                  <th>tok/s</th>
-                  <th>Speed</th>
-                  <th>RAM</th>
-                  <th>Runtime</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>#</TableHead>
+                  <TableHead>Model</TableHead>
+                  <TableHead>Device</TableHead>
+                  <TableHead>tok/s</TableHead>
+                  <TableHead>Speed</TableHead>
+                  <TableHead>RAM</TableHead>
+                  <TableHead>Runtime</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {filtered.map((entry, index) => (
-                  <tr key={entry.id} className={index === 0 ? "is-winner" : undefined}>
-                    <td className="num">{index + 1}</td>
-                    <td>
+                  <TableRow key={entry.id} className={index === 0 ? "is-winner" : undefined}>
+                    <TableCell className="num">{index + 1}</TableCell>
+                    <TableCell>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold">{entry.model_name}</span>
                         <VariantBadge variant={entry.variant_type} />
                         {entry.source_label === OWNER_TEST_SOURCE_LABEL ? (
-                          <span className="badge badge-owner">{OWNER_TEST_SOURCE_LABEL}</span>
+                          <Badge className="border-accent bg-accent text-accent-ink">{OWNER_TEST_SOURCE_LABEL}</Badge>
                         ) : null}
                       </div>
                       <div className="mt-1 font-mono text-xs text-muted">
                         {formatNum(entry.params_b)}B · {entry.quantization}
                       </div>
-                    </td>
-                    <td className="text-sm text-text-secondary">{entry.device_name}</td>
-                    <td className="num text-accent">{formatNum(entry.tokens_per_sec)}</td>
-                    <td className="min-w-32">
+                    </TableCell>
+                    <TableCell className="text-base text-text-secondary">{entry.device_name}</TableCell>
+                    <TableCell className="num text-accent">{formatNum(entry.tokens_per_sec)}</TableCell>
+                    <TableCell className="min-w-32">
                       <MiniBar
                         value={entry.tokens_per_sec}
                         max={maxSpeed}
                         tone={index === 0 ? "win" : "runner"}
                       />
-                    </td>
-                    <td className="num">{formatNum(entry.ram_gb, 0)} GB</td>
-                    <td className="text-sm text-text-secondary">{entry.runtime}</td>
-                  </tr>
+                    </TableCell>
+                    <TableCell className="num">{formatNum(entry.ram_gb, 0)} GB</TableCell>
+                    <TableCell className="text-base text-text-secondary">{entry.runtime}</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
           <div className="grid gap-3 md:hidden">
             {filtered.map((entry, index) => (

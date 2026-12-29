@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { AboutNote } from "@/components/AboutNote";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { BenchmarkExplorer } from "@/components/BenchmarkExplorer";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { OwnerTestsFeature } from "@/components/OwnerTestsFeature";
@@ -12,11 +14,11 @@ export default function HomePage() {
   const fallbackEntries = seedFallbackEntries();
   const fallbackMatchups = seedFallbackMatchups();
   return (
-    <main id="main" className="wrap flex flex-1 flex-col gap-8 py-8">
+    <main id="main" className="wrap flex flex-1 flex-col gap-12 py-12">
       <section className="hero-grid">
         <div>
           <p className="kicker">A local LLM notebook</p>
-          <h1 className="mt-3 max-w-3xl text-[2.15rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl">
+          <h1 className="mt-3 max-w-3xl display">
             I test small local models on the hardware I actually own and share what works.
           </h1>
           <p className="lede mt-4">
@@ -24,29 +26,29 @@ export default function HomePage() {
             on phones, laptops, mini PCs, and a Raspberry Pi, this is the notebook I keep.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/andrews-tests/mac-mini-2018" className="btn btn-primary">
-              See my Mac mini tests
-            </Link>
-            <a href="#matcher" className="btn btn-secondary">
-              Find a run for my device
-            </a>
+            <Button asChild>
+              <Link href="/andrews-tests/mac-mini-2018">See my Mac mini tests</Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <a href="#matcher">Find a run for my device</a>
+            </Button>
           </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-          <div className="stat-tile">
-            <p className="font-mono text-3xl font-semibold tabular text-accent">
+          <Card className="stat-tile gap-1 py-4">
+            <p className="px-5 font-mono text-3xl font-semibold tabular text-accent">
               {fallbackEntries.length}
             </p>
-            <p className="mt-1 text-sm text-muted">Verified runs on the board</p>
-          </div>
-          <div className="stat-tile">
-            <p className="font-mono text-3xl font-semibold tabular">Under 10B</p>
-            <p className="mt-1 text-sm text-muted">The models I actually care about</p>
-          </div>
-          <div className="stat-tile">
-            <p className="font-mono text-3xl font-semibold tabular">Sourced</p>
-            <p className="mt-1 text-sm text-muted">Every number has a trail</p>
-          </div>
+            <p className="px-5 text-base text-muted">Verified runs on the board</p>
+          </Card>
+          <Card className="stat-tile gap-1 py-4">
+            <p className="px-5 font-mono text-3xl font-semibold tabular">Under 10B</p>
+            <p className="px-5 text-base text-muted">The models I actually care about</p>
+          </Card>
+          <Card className="stat-tile gap-1 py-4">
+            <p className="px-5 font-mono text-3xl font-semibold tabular">Sourced</p>
+            <p className="px-5 text-base text-muted">Every number has a trail</p>
+          </Card>
         </div>
       </section>
 

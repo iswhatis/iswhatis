@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { MiniBar } from "@/components/MiniBar";
 import { VariantBadge } from "@/components/VariantBadge";
+import { WinnerBadge } from "@/components/WinnerBadge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { formatNum } from "@/lib/format";
 import { loadOwnerTests } from "@/lib/owner-tests";
 
@@ -15,10 +18,10 @@ export function OwnerTestsFeature() {
   const maxQuality = 5;
 
   return (
-    <section className="card overflow-hidden">
+    <Card className="gap-0 overflow-hidden py-0">
       <div className="border-b border-line px-4 py-5 sm:px-6">
         <p className="kicker">Andrew&apos;s own tests</p>
-        <h2 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight">
+        <h2 className="mt-2 max-w-3xl section-title">
           The runs I did myself, on a machine I actually own.
         </h2>
         <p className="lede mt-3">
@@ -45,9 +48,9 @@ export function OwnerTestsFeature() {
             </div>
           ) : null}
           <p className="mt-5">
-            <Link href={`/andrews-tests/${test.slug}`} className="btn btn-primary">
-              Read the Mac mini write-up
-            </Link>
+            <Button asChild>
+              <Link href={`/andrews-tests/${test.slug}`}>Read the Mac mini write-up</Link>
+            </Button>
           </p>
         </div>
         <ol className="space-y-3">
@@ -57,7 +60,7 @@ export function OwnerTestsFeature() {
                 <p className="flex min-w-0 flex-wrap items-center gap-2 font-semibold">
                   <span className="font-mono text-sm text-muted">{index + 1}</span>
                   <span className="truncate">{run.model_name}</span>
-                  {index === 0 ? <span className="badge badge-win">Winner</span> : null}
+                  {index === 0 ? <WinnerBadge /> : null}
                   <VariantBadge variant={run.variant_type} />
                 </p>
                 <span className="font-mono text-sm tabular text-accent">
@@ -69,6 +72,6 @@ export function OwnerTestsFeature() {
           ))}
         </ol>
       </div>
-    </section>
+    </Card>
   );
 }

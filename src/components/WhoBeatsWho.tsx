@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { MiniBar } from "@/components/MiniBar";
+import { SourceLink } from "@/components/SourceLink";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { formatNum } from "@/lib/format";
 import { verdictForMatchup } from "@/lib/matchup-verdict";
 import type { Entry, MatchupRecord } from "@/lib/types";
@@ -22,25 +25,26 @@ export function WhoBeatsWho({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="kicker">Who Beats Who</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight">Verified head-to-heads</h2>
+          <h2 className="mt-2 section-title">Verified head-to-heads</h2>
           <p className="lede mt-2">
             I like seeing who beats who: surgical abliteration versus brute force, published
             evals, and same-hardware tok/s. Every number is sourced.
           </p>
         </div>
-        <Link href="/matchups" className="btn btn-primary">
-          Open all matchups
-        </Link>
+        <Button asChild>
+          <Link href="/matchups">Open all matchups</Link>
+        </Button>
       </div>
 
       <div className="grid gap-3">
         {featured.map((matchup) => {
           const verdict = verdictForMatchup(matchup);
           return (
-            <article key={matchup.id} className="card p-4 sm:p-5">
+            <Card key={matchup.id} className="gap-2 py-5">
+              <div className="px-5">
               <p className="kicker">{matchup.category.replaceAll("_", " ")}</p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight">{verdict.headline}</h3>
-              <p className="mt-1 text-sm text-muted">{matchup.title}</p>
+              <p className="mt-1 text-base text-muted">{matchup.title}</p>
               {verdict.winner && verdict.loser ? (
                 <div className="verdict mt-4">
                   <div className={`fighter ${verdict.tied ? "" : "is-winner"}`}>
@@ -57,15 +61,17 @@ export function WhoBeatsWho({
                 </div>
               ) : null}
               {matchup.winner_summary ? (
-                <p className="mt-4 text-sm leading-6 text-text-secondary">{matchup.winner_summary}</p>
+                <p className="mt-4 text-base leading-7 text-text-secondary">{matchup.winner_summary}</p>
               ) : null}
-            </article>
+              </div>
+            </Card>
           );
         })}
       </div>
 
       {laptop.length > 0 ? (
-        <div className="card p-4 sm:p-5">
+        <Card className="gap-3 py-5">
+          <div className="px-5">
           <h3 className="text-lg font-semibold tracking-tight">MacBook Air M1 8GB decode speed</h3>
           <p className="mt-1 font-mono text-xs uppercase tracking-wider text-muted">
             Same device, Ollama, verified seed runs
@@ -84,15 +90,11 @@ export function WhoBeatsWho({
               </div>
             ))}
           </div>
-          <a
-            href="https://github.com/mehmettdmr01/local-llm-8gb-m1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline"
-          >
+          <SourceLink href="https://github.com/mehmettdmr01/local-llm-8gb-m1">
             Source: mehmettdmr01/local-llm-8gb-m1
-          </a>
-        </div>
+          </SourceLink>
+          </div>
+        </Card>
       ) : null}
     </section>
   );

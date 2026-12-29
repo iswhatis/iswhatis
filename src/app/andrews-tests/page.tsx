@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { WinnerBadge } from "@/components/WinnerBadge";
+import { formatNum } from "@/lib/format";
 import { loadOwnerTests } from "@/lib/owner-tests";
 
 export const metadata: Metadata = {
@@ -12,10 +16,10 @@ export const metadata: Metadata = {
 export default function AndrewsTestsPage() {
   const tests = loadOwnerTests();
   return (
-    <main id="main" className="wrap flex flex-1 flex-col gap-6 py-8">
+    <main id="main" className="wrap flex flex-1 flex-col gap-12 py-12">
       <section>
         <p className="kicker">Andrew&apos;s own tests</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        <h1 className="mt-3 max-w-3xl display">
           These are the runs I did myself.
         </h1>
         <p className="lede mt-3">
@@ -24,21 +28,36 @@ export default function AndrewsTestsPage() {
           phones, can land here the same way.
         </p>
       </section>
-      <div className="grid gap-3">
-        {tests.map((test) => (
-          <article key={test.slug} className="card p-4 sm:p-5">
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">
-              {test.tested_on} · {test.runs.length} runs
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">{test.title}</h2>
-            <p className="mt-2 text-base leading-7 text-text-secondary">{test.summary}</p>
-            <p className="mt-4">
-              <Link href={`/andrews-tests/${test.slug}`} className="btn btn-primary">
-                Open the {test.hardware.device} write-up
-              </Link>
-            </p>
-          </article>
-        ))}
+      <div className="grid gap-4">
+        {tests.map((test) => {
+          const nine = test.runs.filter((run) => run.comparison_group === "original-nine");
+          const winner = [...nine].sort(
+            (a, b) => b.practical_score - a.practical_score || b.tokens_per_sec - a.tokens_per_sec,
+          )[0];
+          return (
+            <Card key={test.slug} className="gap-3 py-5">
+              <p className="px-5 font-mono text-xs uppercase tracking-wider text-muted">
+                {test.tested_on} · {test.runs.length} runs
+              </p>
+              <h2 className="px-5 section-title">{test.title}</h2>
+              <p className="px-5 text-base leading-7 text-text-secondary">{test.summary}</p>
+              {winner ? (
+                <p className="flex flex-wrap items-center gap-2 px-5 text-base text-text-secondary">
+                  <WinnerBadge />
+                  {winner.model_name} · {formatNum(winner.practical_score)}/5 practical ·{" "}
+                  {formatNum(winner.tokens_per_sec)} tok/s on {test.hardware.device}
+                </p>
+              ) : null}
+              <p className="px-5">
+                <Button asChild>
+                  <Link href={`/andrews-tests/${test.slug}`}>
+                    Open the {test.hardware.device} write-up
+                  </Link>
+                </Button>
+              </p>
+            </Card>
+          );
+        })}
       </div>
     </main>
   );

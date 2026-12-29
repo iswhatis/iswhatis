@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 export function CopyButton({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
 
   return (
-    <button
+    <Button
       type="button"
-      className="btn btn-secondary"
+      variant="secondary"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);
@@ -20,6 +21,6 @@ export function CopyButton({ value }: { value: string }) {
       }}
     >
       {copied ? "Copied" : "Copy setup"}
-    </button>
+    </Button>
   );
 }

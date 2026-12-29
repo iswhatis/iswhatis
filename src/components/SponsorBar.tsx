@@ -1,7 +1,9 @@
 "use client";
 
+import { X } from "lucide-react";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { Button } from "@/components/ui/button";
 import type { ActiveSponsor } from "@/lib/types";
 
 const listeners = new Set<() => void>();
@@ -42,14 +44,16 @@ export function SponsorBar({ sponsor }: { sponsor: ActiveSponsor | null }) {
             {label}
           </Link>
         )}
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           aria-label="Close sponsor bar"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-text-secondary hover:bg-bg-hover hover:text-text"
+          className="shrink-0 text-text-secondary hover:bg-bg-hover hover:text-text"
           onClick={closeBar}
         >
-          ×
-        </button>
+          <X aria-hidden="true" />
+        </Button>
       </div>
     </div>
   );

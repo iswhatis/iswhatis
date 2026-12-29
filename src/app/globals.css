@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
   --bg: #07090d;
@@ -34,6 +38,35 @@
   --space-7: 48px;
   --header-h: 64px;
   --tap: 44px;
+  --background: #07090d;
+  --foreground: #f3f6fb;
+  --card: #121722;
+  --card-foreground: #f3f6fb;
+  --popover: #121722;
+  --popover-foreground: #f3f6fb;
+  --primary: #3dff9a;
+  --primary-foreground: #04140c;
+  --secondary: #1a2130;
+  --secondary-foreground: #f3f6fb;
+  --muted-foreground: #a8b4c6;
+  --accent-foreground: #04140c;
+  --destructive: #ff8a9a;
+  --border: #2c3548;
+  --input: #2c3548;
+  --ring: #3dff9a;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
 @theme inline {
@@ -61,6 +94,40 @@
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius);
   --radius-lg: var(--radius-lg);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 * {
@@ -89,7 +156,7 @@ main,
 
 body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
+  font-size: var(--step-body);
   line-height: 1.6;
   min-height: 100%;
 }
@@ -104,7 +171,7 @@ body {
   outline-offset: 3px;
 }
 
-a {
+a:not([data-slot="button"]) {
   color: inherit;
 }
 
@@ -134,9 +201,33 @@ a {
   margin-inline: auto;
 }
 
+/*
+  Type scale
+  1. label  12px  mono kickers, table heads, badges
+  2. body   16px  default copy, 16px minimum on mobile
+  3. lede   18px  section intros
+  4. title  20px  card titles
+  5. section 28px page section headings
+  6. display 36px / 48px page titles
+*/
+:root {
+  --step-label: 0.75rem;
+  --step-body: 1rem;
+  --step-lede: 1.125rem;
+  --step-title: 1.25rem;
+  --step-section: 1.75rem;
+  --step-display: 2.25rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --step-display: 3rem;
+  }
+}
+
 .kicker {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-size: var(--step-label);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -152,9 +243,30 @@ h3 {
 
 .lede {
   color: var(--text-secondary);
-  font-size: 1.0625rem;
+  font-size: var(--step-lede);
   line-height: 1.65;
   max-width: 42rem;
+}
+
+.display {
+  font-size: var(--step-display);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.section-title {
+  font-size: var(--step-section);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.card-title {
+  font-size: var(--step-title);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 
 .muted {
@@ -462,9 +574,11 @@ h3 {
 }
 
 .header-bar {
-  display: grid;
-  gap: 4px;
-  padding: 8px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
 }
 
 .brand {
@@ -505,10 +619,11 @@ h3 {
 }
 
 .site-nav {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  padding-bottom: 4px;
+  display: none;
+}
+
+.menu-button {
+  display: inline-flex;
 }
 
 .nav-link {
@@ -527,6 +642,7 @@ h3 {
 
 @media (min-width: 760px) {
   .header-bar {
+    display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
     gap: 16px;
@@ -537,6 +653,10 @@ h3 {
     display: flex;
     justify-content: flex-end;
     padding-bottom: 0;
+  }
+
+  .menu-button {
+    display: none;
   }
 
   .nav-link {
@@ -604,4 +724,38 @@ h3 {
   background: var(--bg-elevated);
   padding: 24px;
   color: var(--text-secondary);
+}
+
+.dark {
+  --background: #07090d;
+  --foreground: #f3f6fb;
+  --card: #121722;
+  --card-foreground: #f3f6fb;
+  --popover: #121722;
+  --popover-foreground: #f3f6fb;
+  --primary: #3dff9a;
+  --primary-foreground: #04140c;
+  --secondary: #1a2130;
+  --secondary-foreground: #f3f6fb;
+  --muted: #a8b4c6;
+  --muted-foreground: #a8b4c6;
+  --accent: #3dff9a;
+  --accent-foreground: #04140c;
+  --destructive: #ff8a9a;
+  --border: #2c3548;
+  --input: #2c3548;
+  --ring: #3dff9a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+  html {
+    @apply font-sans;
+  }
 }

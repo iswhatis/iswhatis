@@ -2,7 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { ComparisonChart } from "@/components/ComparisonChart";
+import { SourceLink } from "@/components/SourceLink";
 import { VariantBadge } from "@/components/VariantBadge";
+import { WinnerBadge } from "@/components/WinnerBadge";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { chartsForMatchup, sectionForCategory } from "@/lib/matchup-charts";
 import { verdictForMatchup } from "@/lib/matchup-verdict";
 import type { EvalModel, MatchupRecord } from "@/lib/types";
@@ -50,20 +55,21 @@ export function MatchupBoard({
   );
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap gap-2">
+    <div className="space-y-6">
+      <Tabs value={section} onValueChange={(value) => setSection(value as typeof section)}>
+        <TabsList aria-label="Matchup filters">
+          {SECTIONS.map((item) => (
+            <TabsTrigger key={item.id} value={item.id}>
+              {item.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
         {SECTIONS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setSection(item.id)}
-            className={`chip ${section === item.id ? "is-active" : ""}`}
-            aria-pressed={section === item.id}
-          >
+          <TabsContent key={item.id} value={item.id} className="sr-only">
             {item.label}
-          </button>
+          </TabsContent>
         ))}
-      </div>
+      </Tabs>
 
       {visible.length === 0 ? (
         <div className="empty-state">No verified matchups in this section yet.</div>
@@ -74,10 +80,10 @@ export function MatchupBoard({
             const notes = typeof matchup.metrics.notes === "string" ? matchup.metrics.notes : null;
             const verdict = verdictForMatchup(matchup);
             return (
-              <article key={matchup.id} className="card overflow-hidden">
+              <Card key={matchup.id} className="gap-0 py-0">
                 <div className="border-b border-line px-4 py-4 sm:px-5">
                   <p className="kicker">{matchup.category.replaceAll("_", " ")}</p>
-                  <h2 className="mt-2 text-2xl font-semibold tracking-tight">{verdict.headline}</h2>
+                  <h2 className="mt-2 section-title">{verdict.headline}</h2>
                   <p className="mt-1 text-sm text-muted">{matchup.title}</p>
                   {matchup.subtitle ? (
                     <p className="mt-1 text-sm text-text-secondary">{matchup.subtitle}</p>
@@ -87,7 +93,7 @@ export function MatchupBoard({
                       <div className={`fighter ${verdict.tied ? "" : "is-winner"}`}>
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-sm text-muted">{verdict.tied ? "Tied" : "Winner"}</p>
-                          {!verdict.tied ? <span className="badge badge-win">Winner</span> : null}
+                          {!verdict.tied ? <WinnerBadge /> : null}
                         </div>
                         <p className="mt-1 font-semibold">{verdict.winner.name}</p>
                         <p className="mt-1 font-mono text-xl tabular text-accent">
@@ -100,7 +106,7 @@ export function MatchupBoard({
                       <div className={`fighter ${verdict.tied ? "" : "is-loser"}`}>
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-sm text-muted">{verdict.tied ? "Tied" : "Loser"}</p>
-                          {!verdict.tied ? <span className="badge badge-lose">Loser</span> : null}
+                          {!verdict.tied ? <Badge className="border-[#6d3340] bg-lose-dim text-lose">Loser</Badge> : null}
                         </div>
                         <p className="mt-1 font-semibold">{verdict.loser.name}</p>
                         <p className="mt-1 font-mono text-xl tabular text-lose">
@@ -120,29 +126,24 @@ export function MatchupBoard({
                   ))}
                   <div className="flex flex-wrap gap-3 text-sm">
                     {sourceLinks(matchup).map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline"
-                      >
+                      <SourceLink key={link.href} href={link.href}>
                         {link.label}
-                      </a>
+                      </SourceLink>
                     ))}
                   </div>
                 </div>
-              </article>
+              </Card>
             );
           })}
         </div>
       )}
 
-      <section className="card p-4 sm:p-5">
+      <Card className="gap-3 py-5">
+        <div className="px-5">
         <p className="kicker">Eval-only records</p>
         <h2 className="mt-2 text-xl font-semibold tracking-tight">Published scores without a verified tok/s</h2>
-        <p className="mt-2 text-sm leading-6 text-text-secondary">
-          These 17 records stay on this comparison view. They are not mixed into the hardware speed table.
+        <p className="mt-2 text-base leading-7 text-text-secondary">
+          These {evalModels.length} records stay on this comparison view. They are not mixed into the hardware speed table.
         </p>
         <div className="mt-4 grid gap-3">
           {evalModels.map((model) => (
@@ -165,18 +166,12 @@ export function MatchupBoard({
                 ))}
                 {model.notes ? <li>{model.notes}</li> : null}
               </ul>
-              <a
-                href={model.source_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline"
-              >
-                Source
-              </a>
+              <SourceLink href={model.source_url}>Source</SourceLink>
             </article>
           ))}
         </div>
-      </section>
+        </div>
+      </Card>
     </div>
   );
 }

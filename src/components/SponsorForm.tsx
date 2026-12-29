@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const initial = {
   name: "",
@@ -68,9 +69,9 @@ export function SponsorForm() {
           className="textarea"
         />
       </label>
-      <button type="submit" disabled={status === "loading"} className="btn btn-secondary">
+      <Button type="submit" variant="secondary" disabled={status === "loading"}>
         {status === "loading" ? "Sending…" : "Send a note"}
-      </button>
+      </Button>
       {message ? (
         <p className={`text-sm ${status === "error" ? "text-lose" : "text-text-secondary"}`}>{message}</p>
       ) : null}

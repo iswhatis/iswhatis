@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { DEVICE_CATEGORIES, VARIANT_TYPES } from "@/lib/types";
 import { variantLabel } from "@/lib/variants";
 
@@ -149,9 +150,9 @@ export function SubmitForm() {
         onChange={(v) => set("submitter_email", v)}
         type="email"
       />
-      <button type="submit" disabled={status === "loading"} className="btn btn-primary">
+      <Button type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Sending…" : "Share this run"}
-      </button>
+      </Button>
       {message ? (
         <p className={`text-sm ${status === "error" ? "text-lose" : "text-text-secondary"}`}>{message}</p>
       ) : null}

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/",
+    "violations": 0,
+    "ids": []
+  },
+  {
+    "path": "/matchups",
+    "violations": 0,
+    "ids": []
+  },
+  {
+    "path": "/andrews-tests",
+    "violations": 0,
+    "ids": []
+  },
+  {
+    "path": "/andrews-tests/mac-mini-2018",
+    "violations": 0,
+    "ids": []
+  },
+  {
+    "path": "/submit",
+    "violations": 0,
+    "ids": []
+  },
+  {
+    "path": "/sponsor",
+    "violations": 0,
+    "ids": []
+  }
+]

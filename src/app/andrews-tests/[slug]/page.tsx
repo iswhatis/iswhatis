@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
+import { ChevronRight, Cpu } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MiniBar } from "@/components/MiniBar";
 import { OwnerTestBars } from "@/components/OwnerTestCharts";
 import { VariantBadge } from "@/components/VariantBadge";
+import { WinnerBadge } from "@/components/WinnerBadge";
+import { Card } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { formatNum } from "@/lib/format";
 import { loadOwnerTest, loadOwnerTests, type OwnerTestRun } from "@/lib/owner-tests";
 
@@ -35,59 +46,59 @@ function ResultsTable({ runs }: { runs: OwnerTestRun[] }) {
     <>
     <p className="table-hint">Swipe the table sideways to see every column.</p>
     <div className="table-wrap hidden md:block">
-      <table className="leaderboard">
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th>Decode tok/s</th>
-            <th>Speed</th>
-            <th>Prompt tok/s</th>
-            <th>Peak RAM</th>
-            <th>Load s</th>
-            <th>Quiz /5</th>
-            <th>Practical /5</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Model</TableHead>
+            <TableHead>Decode tok/s</TableHead>
+            <TableHead>Speed</TableHead>
+            <TableHead>Prompt tok/s</TableHead>
+            <TableHead>Peak RAM</TableHead>
+            <TableHead>Load s</TableHead>
+            <TableHead>Quiz /5</TableHead>
+            <TableHead>Practical /5</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {runs.map((run) => (
-            <tr key={run.id} className={winner?.id === run.id ? "is-winner" : undefined}>
-              <td>
+            <TableRow key={run.id} className={winner?.id === run.id ? "is-winner" : undefined}>
+              <TableCell>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{run.model_name}</span>
-                  {winner?.id === run.id ? <span className="badge badge-win">Winner</span> : null}
+                  {winner?.id === run.id ? <WinnerBadge /> : null}
                   <VariantBadge variant={run.variant_type} />
                 </div>
                 <div className="mt-1 font-mono text-xs text-muted">
                   {formatNum(run.params_b)}B · {run.quantization}
                 </div>
-              </td>
-              <td className="num text-accent">{formatNum(run.tokens_per_sec)}</td>
-              <td className="min-w-28">
+              </TableCell>
+              <TableCell className="num text-accent">{formatNum(run.tokens_per_sec)}</TableCell>
+              <TableCell className="min-w-28">
                 <MiniBar
                   value={run.tokens_per_sec}
                   max={maxSpeed}
                   tone={winner?.id === run.id ? "win" : "runner"}
                 />
-              </td>
-              <td className="num">{formatNum(run.prompt_tok_s)}</td>
-              <td className="num">{formatNum(run.peak_ram_gb ?? 0)} GB</td>
-              <td className="num">{formatNum(run.load_time_seconds)}</td>
-              <td className="num">{formatNum(run.quality_score)}/5</td>
-              <td className="num">{formatNum(run.practical_score)}/5</td>
-            </tr>
+              </TableCell>
+              <TableCell className="num">{formatNum(run.prompt_tok_s)}</TableCell>
+              <TableCell className="num">{formatNum(run.peak_ram_gb ?? 0)} GB</TableCell>
+              <TableCell className="num">{formatNum(run.load_time_seconds)}</TableCell>
+              <TableCell className="num">{formatNum(run.quality_score)}/5</TableCell>
+              <TableCell className="num">{formatNum(run.practical_score)}/5</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
     <div className="mt-3 grid gap-3 md:hidden">
       {runs.map((run) => (
-        <article key={`${run.id}-card`} className={`card p-4 ${winner?.id === run.id ? "ring-1 ring-accent" : ""}`}>
-          <div className="flex flex-wrap items-center gap-2">
+        <Card key={`${run.id}-card`} className={`gap-3 py-4 ${winner?.id === run.id ? "ring-1 ring-accent" : ""}`}>
+          <div className="flex flex-wrap items-center gap-2 px-4">
             <h3 className="font-semibold">{run.model_name}</h3>
-            {winner?.id === run.id ? <span className="badge badge-win">Winner</span> : null}
+            {winner?.id === run.id ? <WinnerBadge /> : null}
             <VariantBadge variant={run.variant_type} />
           </div>
-          <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+          <dl className="mt-1 grid grid-cols-2 gap-2 px-4 text-base">
             <div>
               <dt className="text-muted">Decode tok/s</dt>
               <dd className="font-mono tabular text-accent">{formatNum(run.tokens_per_sec)}</dd>
@@ -113,7 +124,7 @@ function ResultsTable({ runs }: { runs: OwnerTestRun[] }) {
               <dd className="font-mono tabular">{formatNum(run.load_time_seconds)}</dd>
             </div>
           </dl>
-        </article>
+        </Card>
       ))}
     </div>
     </>
@@ -128,22 +139,50 @@ export default async function OwnerTestPage({
   const { slug } = await params;
   const test = loadOwnerTest(slug);
   if (!test) notFound();
+  const nine = test.runs.filter((run) => run.comparison_group === "original-nine");
+  const winner = [...nine].sort(
+    (a, b) => b.practical_score - a.practical_score || b.tokens_per_sec - a.tokens_per_sec,
+  )[0];
+  const runnerUp = [...nine].sort(
+    (a, b) => b.practical_score - a.practical_score || b.tokens_per_sec - a.tokens_per_sec,
+  )[1];
 
   return (
-    <main id="main" className="wrap flex flex-1 flex-col gap-8 py-8">
-      <p>
-        <Link href="/andrews-tests" className="inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline">
-          Andrew&apos;s own tests
+    <main id="main" className="wrap flex flex-1 flex-col gap-12 py-12">
+      <nav aria-label="Breadcrumb" className="flex min-h-11 items-center gap-2 text-base text-muted">
+        <Link href="/andrews-tests" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline">
+          My tests
         </Link>
-      </p>
+        <ChevronRight className="size-4" aria-hidden="true" />
+        <span className="text-text-secondary">{test.hardware.device}</span>
+      </nav>
       <section>
         <p className="kicker">Andrew&apos;s own tests</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        <h1 className="mt-3 max-w-3xl display">
           {test.writeup.heading}
         </h1>
-        <p className="mt-3 font-mono text-sm tabular text-muted">
+        <p className="mt-3 inline-flex items-center gap-2 font-mono text-base tabular text-muted">
+          <Cpu className="size-4" aria-hidden="true" />
           Tested {test.tested_on} · {test.hardware.device} · {test.software.os} · {test.software.runtime}
         </p>
+        {winner ? (
+          <Card className="mt-6 gap-2 py-5">
+            <div className="flex flex-wrap items-center gap-2 px-5">
+              <WinnerBadge />
+              <p className="text-base text-text-secondary">
+                Highest practical score in the original nine, on {test.hardware.cpu}, CPU only
+              </p>
+            </div>
+            <p className="px-5 text-xl font-semibold tracking-tight">{winner.model_name}</p>
+            <p className="px-5 font-mono text-base tabular text-text-secondary">
+              {formatNum(winner.practical_score)}/5 practical · {formatNum(winner.tokens_per_sec)} tok/s · quiz{" "}
+              {formatNum(winner.quality_score)}/5
+              {runnerUp
+                ? ` · ahead of ${runnerUp.model_name} at ${formatNum(runnerUp.practical_score)}/5`
+                : ""}
+            </p>
+          </Card>
+        ) : null}
       </section>
 
       <article className="max-w-3xl space-y-4 text-base leading-7 text-text-secondary sm:text-lg">
@@ -153,23 +192,23 @@ export default async function OwnerTestPage({
       </article>
 
       <section className="grid gap-3 sm:grid-cols-2">
-        <div className="card p-4">
-          <h2 className="text-base font-semibold tracking-tight">Hardware</h2>
-          <ul className="mt-2 space-y-1 text-sm text-text-secondary">
+        <Card className="gap-2 py-5">
+          <h2 className="px-5 text-base font-semibold tracking-tight">Hardware</h2>
+          <ul className="space-y-1 px-5 text-base text-text-secondary">
             <li>{test.hardware.device} ({test.hardware.model_identifier})</li>
             <li>{test.hardware.cpu}, {test.hardware.cores}</li>
             <li>{test.hardware.ram}</li>
             <li>{test.hardware.processor}</li>
           </ul>
-        </div>
-        <div className="card p-4">
-          <h2 className="text-base font-semibold tracking-tight">Software</h2>
-          <ul className="mt-2 space-y-1 text-sm text-text-secondary">
+        </Card>
+        <Card className="gap-2 py-5">
+          <h2 className="px-5 text-base font-semibold tracking-tight">Software</h2>
+          <ul className="space-y-1 px-5 text-base text-text-secondary">
             <li>{test.software.os}</li>
             <li>{test.software.runtime}</li>
             <li>All {test.software.quantization}</li>
           </ul>
-        </div>
+        </Card>
       </section>
 
       {test.comparison_groups.map((group) => {
@@ -177,7 +216,7 @@ export default async function OwnerTestPage({
         return (
           <section key={group.id} className="space-y-3">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight">{group.label}</h2>
+              <h2 className="section-title">{group.label}</h2>
               <p className="mt-2 max-w-3xl text-base leading-7 text-text-secondary">{group.note}</p>
             </div>
             <ResultsTable runs={runs} />
@@ -198,7 +237,7 @@ export default async function OwnerTestPage({
       })}
 
       <section className="max-w-3xl space-y-3">
-        <h2 className="text-2xl font-semibold tracking-tight">Method</h2>
+        <h2 className="section-title">Method</h2>
         <p className="text-base leading-7 text-text-secondary">{test.method.summary}</p>
         <p className="text-base leading-7 text-text-secondary">{test.method.prompt_note}</p>
         <p className="text-base leading-7 text-text-secondary">{test.method.cache_handling}</p>

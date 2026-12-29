@@ -1,9 +1,15 @@
+import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+
 export function AboutNote() {
   return (
-    <section className="card p-4 sm:p-6">
-      <p className="kicker">About / why I do this</p>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight">A hobby notebook, not a content farm.</h2>
-      <div className="mt-3 max-w-3xl space-y-3 text-base leading-7 text-text-secondary">
+    <Card className="gap-4 py-6">
+      <div className="px-5 sm:px-6">
+        <p className="kicker">About / why I do this</p>
+        <h2 className="mt-2 section-title">A hobby notebook, not a content farm.</h2>
+      </div>
+      <Separator />
+      <div className="max-w-3xl space-y-3 px-5 text-base leading-7 text-text-secondary sm:px-6">
         <p>
           I work in tech and I like running small local models on ordinary hardware. I started
           IsWhatIs because I kept wanting a straight answer: what actually runs on the machine
@@ -15,6 +21,6 @@ export function AboutNote() {
           what I saw, with the device and method written down.
         </p>
       </div>
-    </section>
+    </Card>
   );
 }

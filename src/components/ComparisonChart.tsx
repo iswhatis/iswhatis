@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { MiniBar } from "@/components/MiniBar";
+import { WinnerBadge } from "@/components/WinnerBadge";
 import type { MatchupChart } from "@/lib/matchup-charts";
 
 function displayLabel(label: string): string {
@@ -85,7 +86,7 @@ export function ComparisonChart({ chart }: { chart: MatchupChart }) {
               <div className="mb-1 flex items-baseline justify-between gap-3">
                 <span className={`text-sm ${dimmed ? "text-muted" : "text-text"}`}>
                   {displayLabel(series.label)}
-                  {winner ? <span className="badge badge-win ml-2">Winner</span> : null}
+                  {winner ? <span className="ml-2 inline-flex"><WinnerBadge /></span> : null}
                 </span>
                 <span className={`font-mono text-sm tabular ${value < 0 ? "text-lose" : "text-accent"}`}>
                   {formatValue(value, group.unit)}

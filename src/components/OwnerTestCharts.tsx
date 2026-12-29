@@ -1,4 +1,6 @@
 import { MiniBar } from "@/components/MiniBar";
+import { WinnerBadge } from "@/components/WinnerBadge";
+import { Card } from "@/components/ui/card";
 import { formatNum } from "@/lib/format";
 
 export function OwnerTestBars({
@@ -16,7 +18,8 @@ export function OwnerTestBars({
   const scale = Math.max(...rows.map((row) => Math.abs(row.value)), 0.0001);
   const winner = ranked[0]?.label;
   return (
-    <div className="card p-4">
+    <Card className="gap-3 py-4">
+      <div className="px-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-base font-semibold tracking-tight">{title}</h3>
         <p className="font-mono text-xs uppercase tracking-wider text-muted">
@@ -29,7 +32,7 @@ export function OwnerTestBars({
             <div className="mb-1 flex items-baseline justify-between gap-3">
               <span className="text-sm">
                 {row.label}
-                {row.label === winner ? <span className="badge badge-win ml-2">Winner</span> : null}
+                {row.label === winner ? <span className="ml-2 inline-flex"><WinnerBadge /></span> : null}
               </span>
               <span className="font-mono text-sm tabular text-accent">
                 {formatNum(row.value)}
@@ -40,6 +43,7 @@ export function OwnerTestBars({
           </div>
         ))}
       </div>
-    </div>
+      </div>
+    </Card>
   );
 }
