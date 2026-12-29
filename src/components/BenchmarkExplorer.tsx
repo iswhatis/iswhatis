@@ -1,21 +1,9 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { BenchmarkCard } from "@/components/BenchmarkCard";
 import { MiniBar } from "@/components/MiniBar";
-import { VariantBadge } from "@/components/VariantBadge";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { formatNum } from "@/lib/format";
-import { OWNER_TEST_SOURCE_LABEL } from "@/lib/owner-tests";
 import { VARIANT_FILTERS, type Entry, type SortKey, type VariantFilter } from "@/lib/types";
 import { variantFilterToType, variantLabel } from "@/lib/variants";
 
@@ -37,6 +25,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
   const [runtime, setRuntime] = useState("All");
   const [useCase, setUseCase] = useState("All");
   const [sort, setSort] = useState<SortKey>("fastest");
+  const [visibleCount, setVisibleCount] = useState(12);
 
   const runtimes = useMemo(
     () => ["All", ...Array.from(new Set(entries.map((entry) => entry.runtime))).sort()],
@@ -80,6 +69,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
   }, [entries, device, variant, runtime, useCase, query, submittedQuery, sort]);
 
   const maxSpeed = Math.max(...filtered.map((entry) => entry.tokens_per_sec), 1);
+  const shown = filtered.slice(0, visibleCount);
 
   async function onSearch(event: FormEvent) {
     event.preventDefault();
@@ -222,56 +212,31 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
         </div>
       ) : (
         <>
-          <div className="table-wrap hidden md:block">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>#</TableHead>
-                  <TableHead>Model</TableHead>
-                  <TableHead>Device</TableHead>
-                  <TableHead>tok/s</TableHead>
-                  <TableHead>Speed</TableHead>
-                  <TableHead>RAM</TableHead>
-                  <TableHead>Runtime</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filtered.map((entry, index) => (
-                  <TableRow key={entry.id} className={index === 0 ? "is-winner" : undefined}>
-                    <TableCell className="num">{index + 1}</TableCell>
-                    <TableCell>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold">{entry.model_name}</span>
-                        <VariantBadge variant={entry.variant_type} />
-                        {entry.source_label === OWNER_TEST_SOURCE_LABEL ? (
-                          <Badge className="border-accent bg-accent text-accent-ink">{OWNER_TEST_SOURCE_LABEL}</Badge>
-                        ) : null}
-                      </div>
-                      <div className="mt-1 font-mono text-xs text-muted">
-                        {formatNum(entry.params_b)}B · {entry.quantization}
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-base text-text-secondary">{entry.device_name}</TableCell>
-                    <TableCell className="num text-accent">{formatNum(entry.tokens_per_sec)}</TableCell>
-                    <TableCell className="min-w-32">
-                      <MiniBar
-                        value={entry.tokens_per_sec}
-                        max={maxSpeed}
-                        tone={index === 0 ? "win" : "runner"}
-                      />
-                    </TableCell>
-                    <TableCell className="num">{formatNum(entry.ram_gb, 0)} GB</TableCell>
-                    <TableCell className="text-base text-text-secondary">{entry.runtime}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-          <div className="grid gap-3 md:hidden">
-            {filtered.map((entry, index) => (
-              <BenchmarkCard key={entry.id} entry={entry} maxSpeed={maxSpeed} rank={index + 1} />
+          <ol className="space-y-4">
+            {shown.map((entry, index) => (
+              <li key={entry.id} className="rounded-2xl border border-line bg-bg-card p-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="min-w-0 font-semibold">
+                    <span className="mr-2 font-mono text-sm text-muted">{index + 1}</span>
+                    {entry.model_name}
+                  </p>
+                  <p className="shrink-0 font-mono tabular text-accent">{formatNum(entry.tokens_per_sec)} tok/s</p>
+                </div>
+                <p className="mt-1 text-base text-text-secondary">{entry.device_name}</p>
+                <div className="mt-2">
+                  <MiniBar value={entry.tokens_per_sec} max={maxSpeed} tone={index === 0 ? "win" : "runner"} />
+                </div>
+                <p className="mt-2 font-mono text-sm text-muted">
+                  {formatNum(entry.params_b)}B · {entry.quantization} · {formatNum(entry.ram_gb, 0)} GB · {entry.runtime}
+                </p>
+              </li>
             ))}
-          </div>
+          </ol>
+          {visibleCount < filtered.length ? (
+            <Button type="button" variant="secondary" onClick={() => setVisibleCount((count) => count + 12)}>
+              Show more
+            </Button>
+          ) : null}
         </>
       )}
     </section>

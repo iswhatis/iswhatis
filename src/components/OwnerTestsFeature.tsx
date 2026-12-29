@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChartImage } from "@/components/ChartImage";
 import { MiniBar } from "@/components/MiniBar";
 import { VariantBadge } from "@/components/VariantBadge";
 import { WinnerBadge } from "@/components/WinnerBadge";
@@ -22,13 +23,16 @@ export function OwnerTestsFeature() {
       <div className="border-b border-line px-4 py-5 sm:px-6">
         <p className="kicker">Andrew&apos;s own tests</p>
         <h2 className="mt-2 max-w-3xl section-title">
-          The runs I did myself, on a machine I actually own.
+          My latest test: a 2018 Mac mini with no GPU
         </h2>
         <p className="lede mt-3">
           Most of this site collects sourced numbers from other people. This part is my lab
           notebook: I sat down with a 2018 Intel Mac mini, ran the models, and wrote down what
           happened.
         </p>
+      </div>
+      <div className="chart-bleed px-4 pt-4 sm:px-6">
+        <ChartImage slug="mac-mini" />
       </div>
       <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div>

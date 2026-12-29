@@ -28,6 +28,8 @@ export function OgCard({
   label,
   width,
   height,
+  bars,
+  legend,
 }: {
   eyebrow: string;
   title: string;
@@ -35,6 +37,8 @@ export function OgCard({
   label: string;
   width: number;
   height: number;
+  bars?: { label: string; value: string; width: number; tone: "win" | "lose" | "mid" }[];
+  legend?: string;
 }) {
   return (
     <div
@@ -80,12 +84,38 @@ export function OgCard({
           {eyebrow}
         </div>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.05, maxWidth: 980 }}>{title}</div>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
-          <div style={{ fontSize: 56, fontWeight: 700, color: "#3dff9a" }}>{stat}</div>
-          <div style={{ fontSize: 28, color: "#d5dce8" }}>{label}</div>
+      <div style={{ display: "flex", gap: 36 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20, width: bars?.length ? 680 : 980 }}>
+          <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.05 }}>{title}</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
+            <div style={{ fontSize: 48, fontWeight: 700, color: "#3dff9a" }}>{stat}</div>
+            <div style={{ fontSize: 26, color: "#d5dce8" }}>{label}</div>
+          </div>
         </div>
+        {bars?.length ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, width: 360, justifyContent: "center" }}>
+            {legend ? (
+              <div style={{ fontSize: 18, color: "#a8b4c6" }}>{legend}</div>
+            ) : null}
+            {bars.map((bar) => (
+              <div key={bar.label} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#d5dce8" }}>
+                  <span>{bar.label}</span>
+                  <span>{bar.value}</span>
+                </div>
+                <div style={{ display: "flex", height: 14, background: "#121722", borderRadius: 8 }}>
+                  <div
+                    style={{
+                      width: `${Math.max(bar.width, 8)}%`,
+                      background: bar.tone === "win" ? "#3dff9a" : bar.tone === "lose" ? "#ff8a9a" : "#a8b4c6",
+                      borderRadius: 8,
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
       <div style={{ fontFamily: "Geist Mono", fontSize: 22, color: "#a8b4c6" }}>iswhatis.org</div>
     </div>
@@ -99,6 +129,8 @@ export async function renderOgImage(input: {
   label: string;
   width?: number;
   height?: number;
+  bars?: { label: string; value: string; width: number; tone: "win" | "lose" | "mid" }[];
+  legend?: string;
 }) {
   const width = input.width ?? OG_SIZE.width;
   const height = input.height ?? OG_SIZE.height;

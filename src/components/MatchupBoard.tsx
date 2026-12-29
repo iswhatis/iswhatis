@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { chartsForMatchup, sectionForCategory } from "@/lib/matchup-charts";
-import { verdictForMatchup } from "@/lib/matchup-verdict";
+import { shortHeadline, verdictForMatchup } from "@/lib/matchup-verdict";
 import type { EvalModel, MatchupRecord } from "@/lib/types";
 
 const SECTIONS = [
@@ -17,6 +17,12 @@ const SECTIONS = [
   { id: "evals", label: "Top-rated <10B evals" },
   { id: "speed", label: "Same-hardware speed" },
 ] as const;
+
+function scoreLabel(label: string) {
+  if (/^\d+(\.\d+)?%$/.test(label)) return `${label} HarmBench ASR`;
+  if (/^\d+(\.\d+)?\/\d+$/.test(label)) return `${label} refusals`;
+  return label;
+}
 
 function sourceLinks(matchup: MatchupRecord): { href: string; label: string }[] {
   const links: { href: string; label: string }[] = [];
@@ -83,7 +89,7 @@ export function MatchupBoard({
               <Card key={matchup.id} className="gap-0 py-0">
                 <div className="border-b border-line px-4 py-4 sm:px-5">
                   <p className="kicker">{matchup.category.replaceAll("_", " ")}</p>
-                  <h2 className="mt-2 section-title">{verdict.headline}</h2>
+                  <h2 className="mt-2 text-2xl font-semibold tracking-tight">{shortHeadline(verdict.headline)}</h2>
                   <p className="mt-1 text-sm text-muted">{matchup.title}</p>
                   {matchup.subtitle ? (
                     <p className="mt-1 text-sm text-text-secondary">{matchup.subtitle}</p>
@@ -92,12 +98,11 @@ export function MatchupBoard({
                     <div className="verdict mt-4">
                       <div className={`fighter ${verdict.tied ? "" : "is-winner"}`}>
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm text-muted">{verdict.tied ? "Tied" : "Winner"}</p>
-                          {!verdict.tied ? <WinnerBadge /> : null}
+                          {!verdict.tied ? <WinnerBadge /> : <p className="text-sm text-muted">Tied</p>}
                         </div>
                         <p className="mt-1 font-semibold">{verdict.winner.name}</p>
                         <p className="mt-1 font-mono text-xl tabular text-accent">
-                          {verdict.winner.scoreLabel}
+                          {scoreLabel(verdict.winner.scoreLabel)}
                         </p>
                       </div>
                       <div className="grid place-items-center font-mono text-sm font-semibold text-muted">
@@ -105,12 +110,11 @@ export function MatchupBoard({
                       </div>
                       <div className={`fighter ${verdict.tied ? "" : "is-loser"}`}>
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm text-muted">{verdict.tied ? "Tied" : "Loser"}</p>
-                          {!verdict.tied ? <Badge className="border-[#6d3340] bg-lose-dim text-lose">Loser</Badge> : null}
+                          {!verdict.tied ? <Badge className="border-[#6d3340] bg-lose-dim text-lose">Lower score</Badge> : null}
                         </div>
                         <p className="mt-1 font-semibold">{verdict.loser.name}</p>
                         <p className="mt-1 font-mono text-xl tabular text-lose">
-                          {verdict.loser.scoreLabel}
+                          {scoreLabel(verdict.loser.scoreLabel)}
                         </p>
                       </div>
                     </div>

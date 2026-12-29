@@ -9,6 +9,16 @@ export const metadata: Metadata = {
   description:
     "Sponsor IsWhatIs: one weekly slot at $150. Closable site bar plus a Sponsored by line in the Tuesday newsletter.",
   alternates: { canonical: "https://iswhatis.org/sponsor" },
+  openGraph: {
+    title: "Sponsor",
+    description: "One weekly sponsor slot on IsWhatIs.",
+    url: "https://iswhatis.org/sponsor",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sponsor",
+    description: "One weekly sponsor slot on IsWhatIs.",
+  },
 };
 
 export default function SponsorPage() {
@@ -35,7 +45,7 @@ export default function SponsorPage() {
           <li>“Sponsored by” line in the weekly Tuesday newsletter</li>
         </ul>
         <p className="mt-3 text-base text-muted">
-          No checkout on this page. Send an inquiry and we will confirm the week.
+          No checkout on this page. Send an inquiry and I will confirm the week.
         </p>
         </div>
       </Card>
