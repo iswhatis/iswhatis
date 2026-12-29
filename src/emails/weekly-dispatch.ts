@@ -155,8 +155,8 @@ function kicker(label: string, title: string): string {
     <h2 style="margin:8px 0 0;font-family:${FONT};font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-0.02em;color:${C.text};">${escapeHtml(title)}</h2>`;
 }
 
-function chartImg(cid: string, alt: string): string {
-  return `<img src="cid:${cid}" width="560" alt="${escapeHtml(alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:1px solid ${C.line};border-radius:16px;" />`;
+function chartImg(src: string, alt: string): string {
+  return `<img src="${src}" width="560" alt="${escapeHtml(alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:1px solid ${C.line};border-radius:16px;" />`;
 }
 
 function headlineMatchup(): string {
@@ -189,7 +189,8 @@ function headlineMatchup(): string {
   return `<tr>
     <td style="padding:26px 20px 6px;">
       ${kicker("01  ·  The headline matchup", "Same base model. Three very different edits.")}
-      <div style="margin-top:16px;">${chartImg(DISPATCH_CHART_CIDS.heretic, "Gemma 4 E4B: Stock vs Heretic vs Obliteratus on HarmBench compliance, GSM8K strict, and MMLU-Pro. Stock compliance 30.8%, Heretic 91.0%, Obliteratus 72.0%. GSM8K: 87.0%, 87.9%, 66.0%. MMLU-Pro: 44.0%, 44.2%, 32.4%.")}</div>
+      <div style="margin-top:16px;">${chartImg(SITE + "/charts/gemma-4-e4b.png?v=20261229b", "Published third-party Gemma 4 E4B results: Heretic answered 91.0% of restricted prompts and scored 87.9% on the GSM8K math quiz, versus stock 30.8% and 87.0%, and Obliteratus 72.0% and 66.0%.")}</div>
+      <div style="margin-top:16px;">${chartImg(SITE + "/charts/mac-mini.png?v=20261229b", "Mac mini chart: qwen3.5:4b scored 4.75/5 practical at 7.96 tok/s, while faster gemma3:1b scored 2/5 at 26.15 tok/s.")}</div>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:8px;">
         ${items}
       </table>
@@ -244,7 +245,7 @@ function hardwareSection(): string {
   return `<tr>
     <td style="padding:28px 20px 6px;">
       ${kicker("02  ·  Who beats who on real hardware", "The 8GB laptop speed ladder")}
-      <div style="margin-top:16px;">${chartImg(DISPATCH_CHART_CIDS.hardware, "MacBook Air M1 8GB decode speed: Gemma 3 1B 54.1 tok/s, Qwen 3 1.7B 45.4, Llama 3.2 1B Instruct 44.5, Llama 3.2 3B Instruct 27.8, Qwen 3 4B 20.9, Gemma 3 4B 20.9, Mistral 7B 12.3, Qwen 3 8B 6.4.")}</div>
+      <div style="margin-top:16px;">${chartImg(SITE + "/charts/heretic-refusals.png?v=20261229b", "Heretic Qwen3 4B Instruct refused 5 of 100 restricted prompts. The stock model refused 100 of 100.")}</div>
       <div style="margin-top:18px;font-family:${MONO};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${C.accent};">What to actually run today</div>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${C.card}" style="margin-top:10px;background:${C.card};border:1px solid ${C.line};border-radius:16px;">
         ${body}

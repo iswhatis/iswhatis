@@ -7,6 +7,16 @@ export const metadata: Metadata = {
   description:
     "Submit a real local LLM device benchmark for IsWhatIs review. Models must be under 10B parameters.",
   alternates: { canonical: "https://iswhatis.org/submit" },
+  openGraph: {
+    title: "Share a run you measured",
+    description: "Send a local LLM speed you measured on a named device. Models under 10B.",
+    url: "https://iswhatis.org/submit",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Share a run you measured",
+    description: "Send a local LLM speed you measured on a named device. Models under 10B.",
+  },
 };
 
 export default function SubmitPage() {

@@ -678,8 +678,8 @@ h3 {
 
 @media (min-width: 900px) {
   .hero-grid {
-    grid-template-columns: 1.3fr 0.7fr;
-    align-items: end;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
   }
 }
 

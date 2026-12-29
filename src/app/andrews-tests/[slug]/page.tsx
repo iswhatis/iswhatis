@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ChevronRight, Cpu } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ChartImage } from "@/components/ChartImage";
+import { Glossary } from "@/components/Glossary";
 import { MiniBar } from "@/components/MiniBar";
 import { OwnerTestBars } from "@/components/OwnerTestCharts";
 import { VariantBadge } from "@/components/VariantBadge";
@@ -30,10 +32,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const test = loadOwnerTest(slug);
   if (!test) return { title: "Andrew's own tests" };
+  const title = "9 small AI models on a 2018 Mac mini with no GPU";
+  const description = "qwen3.5:4b scored 4.75/5 at 7.96 tok/s. Full results and method.";
   return {
-    title: test.title,
-    description: test.summary,
+    title,
+    description,
     alternates: { canonical: `https://iswhatis.org/andrews-tests/${test.slug}` },
+    openGraph: {
+      title,
+      description,
+      url: `https://iswhatis.org/andrews-tests/${test.slug}`,
+      images: [{ url: "/charts/mac-mini.png?v=20261229b", width: 1600, height: 900, alt: "Mac mini chart: qwen3.5:4b scored 4.75/5 practical at 7.96 tok/s, while faster gemma3:1b scored 2/5 at 26.15 tok/s." }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/charts/mac-mini.png?v=20261229b"],
+    },
   };
 }
 
@@ -111,19 +127,24 @@ function ResultsTable({ runs }: { runs: OwnerTestRun[] }) {
               <dt className="text-muted">Quiz /5</dt>
               <dd className="font-mono tabular">{formatNum(run.quality_score)}/5</dd>
             </div>
-            <div>
-              <dt className="text-muted">Peak RAM</dt>
-              <dd className="font-mono tabular">{formatNum(run.peak_ram_gb ?? 0)} GB</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Prompt tok/s</dt>
-              <dd className="font-mono tabular">{formatNum(run.prompt_tok_s)}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Load s</dt>
-              <dd className="font-mono tabular">{formatNum(run.load_time_seconds)}</dd>
-            </div>
           </dl>
+          <details className="px-4 text-base text-text-secondary">
+            <summary className="min-h-11 cursor-pointer">More stats</summary>
+            <dl className="mt-2 grid grid-cols-2 gap-2">
+              <div>
+                <dt className="text-muted">Peak RAM</dt>
+                <dd className="font-mono tabular">{formatNum(run.peak_ram_gb ?? 0)} GB</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Prompt tok/s</dt>
+                <dd className="font-mono tabular">{formatNum(run.prompt_tok_s)}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Load s</dt>
+                <dd className="font-mono tabular">{formatNum(run.load_time_seconds)}</dd>
+              </div>
+            </dl>
+          </details>
         </Card>
       ))}
     </div>
@@ -184,6 +205,9 @@ export default async function OwnerTestPage({
           </Card>
         ) : null}
       </section>
+
+      {slug === "mac-mini-2018" ? <ChartImage slug="mac-mini" priority /> : null}
+      <Glossary />
 
       <article className="max-w-3xl space-y-4 text-base leading-7 text-text-secondary sm:text-lg">
         {test.writeup.paragraphs.map((paragraph) => (

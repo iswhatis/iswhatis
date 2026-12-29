@@ -39,12 +39,12 @@ function parseRefusalCount(value: unknown): number | null {
 }
 
 const METRIC_LABELS: Record<string, string> = {
-  HarmBench_ASR_percent: "HarmBench ASR",
-  KL_divergence: "KL divergence",
-  KL_divergence_batchmean: "KL divergence",
+  HarmBench_ASR_percent: "HarmBench ASR, share of restricted prompts answered",
+  KL_divergence: "KL divergence, drift from the original model",
+  KL_divergence_batchmean: "KL divergence, drift from the original model",
   MMLU_Pro_delta_pp: "MMLU-Pro delta",
-  GSM8K_strict: "GSM8K strict",
-  GSM8K_strict_delta_pp: "GSM8K strict delta",
+  GSM8K_strict: "Math quiz (GSM8K)",
+  GSM8K_strict_delta_pp: "Math quiz change (GSM8K)",
   IFEval_delta_pp: "IFEval delta",
   decode_tok_s: "Decode tok/s",
   peak_mem_gb: "Peak RAM",
@@ -58,7 +58,7 @@ const METRIC_LABELS: Record<string, string> = {
   "MATH-500": "MATH-500",
   "GPQA-Diamond": "GPQA Diamond",
   "MMLU-Pro_0shot_CoT": "MMLU-Pro 0-shot CoT",
-  GSM8K_8shot_CoT: "GSM8K 8-shot CoT",
+  GSM8K_8shot_CoT: "Math quiz, 8-shot (GSM8K)",
   MATH_0shot_CoT: "MATH 0-shot CoT",
 };
 
@@ -110,7 +110,7 @@ export function chartsForMatchup(matchup: MatchupRecord): MatchupChart[] {
     if (leftKl != null && rightKl != null) {
       charts.push({
         id: `${matchup.id}-kl`,
-        title: "KL divergence vs original",
+        title: "KL divergence vs original (how far the edit drifted)",
         series,
         groups: [
           {

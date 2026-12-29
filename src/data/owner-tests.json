@@ -4,7 +4,7 @@
   "tests": [
     {
       "slug": "mac-mini-2018",
-      "title": "Andrew's own tests: 9 small AI models on a 2018 Intel Mac mini (no GPU)",
+      "title": "9 small AI models on a 2018 Intel Mac mini (no GPU)",
       "tested_on": "2026-12-28",
       "summary": "Owner-verified speed, quiz, and real-work scores for 11 Q4_K_M runs on a 2018 Intel Mac mini.",
       "hardware": {
@@ -28,11 +28,11 @@
         "thinking": "think=false was sent on every request to qwen3:1.7b, qwen3:4b, qwen3.5:4b, and both Gemma 4 models. qwen3:4b continued reasoning despite think=false because its default tag is thinking-only."
       },
       "writeup": {
-        "heading": "Andrew's own tests: 9 small AI models on a 2018 Intel Mac mini (no GPU)",
+        "heading": "9 small AI models on a 2018 Intel Mac mini (no GPU)",
         "paragraphs": [
           "Most benchmarks are run on expensive Apple Silicon or gaming GPUs. These were run on an ordinary 2018 Mac mini (Intel i7-8700B, 64 GB RAM, CPU only, Ollama, all Q4_K_M) on Dec 28, 2026. Each model got a speed test, a 5-question quiz, and a real-work round: sorting notes, summarizing an email without making anything up, pulling out dates and amounts, rewriting a message, and following multi-step instructions.",
           "The winner was Qwen 3.5 4B at 8 tok/s, with 5/5 on the quiz and 4.75/5 on real work. It beat the older Qwen 2.5 7B on both quality and speed. The tiny 1B to 1.5B models hit 21 to 26 tok/s but fell apart on real work. Speed isn't the same as usefulness.",
-          "We also tested abliterated vs stock Gemma 4 E4B. Quality was nearly identical (4/5 quiz each, 4.0 vs 4.25 real work), so a well-done abliteration didn't cost any smarts here."
+          "I also tested abliterated vs stock Gemma 4 E4B. Quality was nearly identical (4/5 quiz each, 4.0 vs 4.25 real work), so a well-done abliteration didn't cost any smarts here."
         ]
       },
       "comparison_groups": [

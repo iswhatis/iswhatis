@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { ChartImage } from "@/components/ChartImage";
 import { WinnerBadge } from "@/components/WinnerBadge";
 import { formatNum } from "@/lib/format";
 import { loadOwnerTests } from "@/lib/owner-tests";
@@ -11,6 +12,18 @@ export const metadata: Metadata = {
   description:
     "Owner-verified local LLM benchmarks run by Andrew on named hardware. First-party tests with method notes, speed, and quality scores.",
   alternates: { canonical: "https://iswhatis.org/andrews-tests" },
+  openGraph: {
+    title: "Andrew's own tests",
+    description: "First-party local LLM tests on named hardware, starting with a 2018 Mac mini and no GPU.",
+    url: "https://iswhatis.org/andrews-tests",
+    images: [{ url: "/charts/mac-mini.png?v=20261229b", width: 1600, height: 900, alt: "Mac mini chart: qwen3.5:4b scored 4.75/5 practical at 7.96 tok/s, while faster gemma3:1b scored 2/5 at 26.15 tok/s." }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Andrew's own tests",
+    description: "First-party local LLM tests on named hardware, starting with a 2018 Mac mini and no GPU.",
+    images: ["/charts/mac-mini.png?v=20261229b"],
+  },
 };
 
 export default function AndrewsTestsPage() {
@@ -36,6 +49,11 @@ export default function AndrewsTestsPage() {
           )[0];
           return (
             <Card key={test.slug} className="gap-3 py-5">
+              {test.slug === "mac-mini-2018" ? (
+                <div className="px-5">
+                  <ChartImage slug="mac-mini" />
+                </div>
+              ) : null}
               <p className="px-5 font-mono text-xs uppercase tracking-wider text-muted">
                 {test.tested_on} · {test.runs.length} runs
               </p>

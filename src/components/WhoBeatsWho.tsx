@@ -1,11 +1,19 @@
 import Link from "next/link";
 import { MiniBar } from "@/components/MiniBar";
 import { SourceLink } from "@/components/SourceLink";
+import { WinnerBadge } from "@/components/WinnerBadge";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatNum } from "@/lib/format";
-import { verdictForMatchup } from "@/lib/matchup-verdict";
+import { shortHeadline, verdictForMatchup } from "@/lib/matchup-verdict";
 import type { Entry, MatchupRecord } from "@/lib/types";
+
+function scoreLabel(label: string) {
+  if (/^\d+(\.\d+)?%$/.test(label)) return `${label} HarmBench ASR`;
+  if (/^\d+(\.\d+)?\/\d+$/.test(label)) return `${label} refusals`;
+  return label;
+}
 
 export function WhoBeatsWho({
   matchups,
@@ -43,20 +51,20 @@ export function WhoBeatsWho({
             <Card key={matchup.id} className="gap-2 py-5">
               <div className="px-5">
               <p className="kicker">{matchup.category.replaceAll("_", " ")}</p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">{verdict.headline}</h3>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight">{shortHeadline(verdict.headline)}</h3>
               <p className="mt-1 text-base text-muted">{matchup.title}</p>
               {verdict.winner && verdict.loser ? (
                 <div className="verdict mt-4">
                   <div className={`fighter ${verdict.tied ? "" : "is-winner"}`}>
-                    <p className="text-sm text-muted">{verdict.tied ? "Tied" : "Winner"}</p>
+                    {verdict.tied ? <p className="text-sm text-muted">Tied</p> : <WinnerBadge />}
                     <p className="mt-1 font-semibold">{verdict.winner.name}</p>
-                    <p className="mt-1 font-mono text-lg tabular text-accent">{verdict.winner.scoreLabel}</p>
+                    <p className="mt-1 font-mono text-lg tabular text-accent">{scoreLabel(verdict.winner.scoreLabel)}</p>
                   </div>
                   <div className="grid place-items-center font-mono text-sm font-semibold text-muted">VS</div>
                   <div className={`fighter ${verdict.tied ? "" : "is-loser"}`}>
-                    <p className="text-sm text-muted">{verdict.tied ? "Tied" : "Loser"}</p>
+                    {verdict.tied ? <p className="text-sm text-muted">Tied</p> : <Badge className="border-[#6d3340] bg-lose-dim text-lose">Lower score</Badge>}
                     <p className="mt-1 font-semibold">{verdict.loser.name}</p>
-                    <p className="mt-1 font-mono text-lg tabular text-lose">{verdict.loser.scoreLabel}</p>
+                    <p className="mt-1 font-mono text-lg tabular text-lose">{scoreLabel(verdict.loser.scoreLabel)}</p>
                   </div>
                 </div>
               ) : null}

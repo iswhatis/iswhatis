@@ -13,6 +13,14 @@ export type MatchupVerdict = {
   tied: boolean;
 };
 
+export function shortHeadline(headline: string) {
+  return headline
+    .replaceAll("Qwen3-4B-Instruct-2507-heretic", "Heretic Qwen3 4B")
+    .replaceAll("Qwen3-4B-Thinking-2507-heretic", "Heretic Qwen3 4B Thinking")
+    .replaceAll("Qwen3-4B-Instruct-2507", "stock Qwen3 4B")
+    .replaceAll("Qwen3-4B-Thinking-2507", "stock Qwen3 4B Thinking");
+}
+
 function asRecord(value: unknown): Record<string, unknown> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   return value as Record<string, unknown>;
