@@ -1,26 +1,41 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const LINKS = [
+  { href: "/andrews-tests", label: "My tests" },
+  { href: "/matchups", label: "Matchups" },
+  { href: "/submit", label: "Share a run" },
+  { href: "/sponsor", label: "Sponsor" },
+] as const;
 
 export function SiteHeader() {
+  const pathname = usePathname();
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto flex max-w-5xl items-end justify-between gap-4 px-4 py-4">
-        <Link href="/" className="block">
-          <div className="text-[11px] uppercase tracking-[0.22em] text-muted">iswhatis.org</div>
-          <div className="text-2xl font-semibold tracking-tight">IsWhatIs</div>
+    <header className="site-header">
+      <div className="wrap header-bar">
+        <Link href="/" className="brand">
+          <span className="brand-mark">IW</span>
+          <span>
+            <span className="brand-name">IsWhatIs</span>
+            <span className="brand-domain">iswhatis.org</span>
+          </span>
         </Link>
-        <nav className="flex flex-wrap items-center justify-end gap-4 text-sm">
-          <Link href="/andrews-tests" className="underline-offset-4 hover:underline">
-            Andrew&apos;s tests
-          </Link>
-          <Link href="/matchups" className="underline-offset-4 hover:underline">
-            Matchups
-          </Link>
-          <Link href="/submit" className="underline-offset-4 hover:underline">
-            Submit
-          </Link>
-          <Link href="/sponsor" className="underline-offset-4 hover:underline">
-            Sponsor
-          </Link>
+        <nav className="site-nav" aria-label="Primary">
+          {LINKS.map((link) => {
+            const current = pathname === link.href || pathname.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="nav-link"
+                aria-current={current ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>

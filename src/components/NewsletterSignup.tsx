@@ -32,11 +32,15 @@ export function NewsletterSignup() {
   }
 
   return (
-    <section className="border border-line bg-paper-2 p-4 sm:p-5">
-      <h2 className="text-lg font-semibold tracking-tight">
+    <section className="card p-4 sm:p-5">
+      <p className="kicker">If you want a note on Tuesdays</p>
+      <h2 className="mt-2 text-xl font-semibold tracking-tight">
         IsWhatIs Weekly Dispatch — 5 real local LLM picks every Tuesday
       </h2>
-      <form onSubmit={onSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
+      <p className="mt-2 text-sm leading-6 text-text-secondary">
+        Optional. No popups. Just a short list of runs worth a look.
+      </p>
+      <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row">
         <label className="sr-only" htmlFor="newsletter-email">
           Email
         </label>
@@ -47,18 +51,14 @@ export function NewsletterSignup() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@domain.com"
-          className="min-w-0 flex-1 border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink"
+          className="input min-w-0 flex-1"
         />
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper-2 disabled:opacity-60"
-        >
+        <button type="submit" disabled={status === "loading"} className="btn btn-primary">
           {status === "loading" ? "Saving…" : "Subscribe"}
         </button>
       </form>
       {message ? (
-        <p className={`mt-2 text-sm ${status === "error" ? "text-accent" : "text-muted"}`}>{message}</p>
+        <p className={`mt-2 text-sm ${status === "error" ? "text-lose" : "text-text-secondary"}`}>{message}</p>
       ) : null}
     </section>
   );

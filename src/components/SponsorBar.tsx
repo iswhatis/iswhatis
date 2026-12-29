@@ -28,24 +28,24 @@ export function SponsorBar({ sponsor }: { sponsor: ActiveSponsor | null }) {
   const href = sponsor ? `/go/${sponsor.slug}` : "/sponsor";
   const label = sponsor
     ? `${sponsor.sponsor_name}${sponsor.tagline ? ` — ${sponsor.tagline}` : ""}`
-    : "Sponsor IsWhatIs — reach local LLM builders ($150/wk) →";
+    : "One quiet sponsor slot is open if you want to support the notebook.";
 
   return (
-    <div className="border-b border-line bg-ink text-paper-2">
-      <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 text-sm">
+    <div className="border-b border-line bg-accent-dim text-text">
+      <div className="wrap flex items-center gap-3 py-1 text-sm">
         {sponsor ? (
-          <a href={href} className="min-w-0 flex-1 leading-snug underline-offset-2 hover:underline">
+          <a href={href} className="min-h-11 min-w-0 flex-1 content-center leading-snug text-accent hover:underline">
             Sponsored by {label}
           </a>
         ) : (
-          <Link href={href} className="min-w-0 flex-1 leading-snug underline-offset-2 hover:underline">
+          <Link href={href} className="min-h-11 min-w-0 flex-1 content-center leading-snug text-accent hover:underline">
             {label}
           </Link>
         )}
         <button
           type="button"
           aria-label="Close sponsor bar"
-          className="shrink-0 px-1 text-paper-2/80 hover:text-paper-2"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-text-secondary hover:bg-bg-hover hover:text-text"
           onClick={closeBar}
         >
           ×
