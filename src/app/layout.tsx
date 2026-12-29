@@ -4,8 +4,6 @@ import { Suspense } from "react";
 import { PageviewTracker } from "@/components/PageviewTracker";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SponsorBar } from "@/components/SponsorBar";
-import { getActiveSponsor } from "@/lib/data";
 import "./globals.css";
 
 const inter = Inter({
@@ -60,18 +58,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <PageviewTracker />
         </Suspense>
-        <Suspense fallback={<SponsorBar sponsor={null} />}>
-          <LiveSponsorBar />
-        </Suspense>
         <SiteHeader />
         {children}
         <SiteFooter />
       </body>
     </html>
   );
-}
-
-async function LiveSponsorBar() {
-  const sponsor = await getActiveSponsor();
-  return <SponsorBar sponsor={sponsor} />;
 }
