@@ -1,5 +1,8 @@
+import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
+import { ownerTestPathForEntry, OWNER_TEST_SOURCE_LABEL } from "@/lib/owner-tests";
 import type { Entry } from "@/lib/types";
+import { isHttpUrl } from "@/lib/validate";
 import { variantLabel } from "@/lib/variants";
 
 function formatNum(value: number, digits = 1): string {
@@ -7,6 +10,9 @@ function formatNum(value: number, digits = 1): string {
 }
 
 export function BenchmarkCard({ entry }: { entry: Entry }) {
+  const ownerVerified = entry.source_label === OWNER_TEST_SOURCE_LABEL;
+  const ownerPath = ownerVerified ? ownerTestPathForEntry(entry.id) : null;
+  const sourceHref = isHttpUrl(entry.source_url) ? entry.source_url : ownerPath;
   return (
     <article className="border border-line bg-paper-2 p-4">
       <div className="flex items-start justify-between gap-3">
@@ -16,6 +22,11 @@ export function BenchmarkCard({ entry }: { entry: Entry }) {
             <span className="border border-line px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted">
               {variantLabel(entry.variant_type)}
             </span>
+            {ownerVerified ? (
+              <span className="border border-accent px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent">
+                {OWNER_TEST_SOURCE_LABEL}
+              </span>
+            ) : null}
           </div>
           <p className="mt-1 text-sm text-muted">{entry.device_name}</p>
         </div>
@@ -53,14 +64,24 @@ export function BenchmarkCard({ entry }: { entry: Entry }) {
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <CopyButton value={entry.setup_command} />
-        <a
-          href={entry.source_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm underline underline-offset-4"
-        >
-          {entry.source_label}
-        </a>
+        {sourceHref ? (
+          sourceHref.startsWith("/") ? (
+            <Link href={sourceHref} className="text-sm underline underline-offset-4">
+              {entry.source_label}
+            </Link>
+          ) : (
+            <a
+              href={sourceHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm underline underline-offset-4"
+            >
+              {entry.source_label}
+            </a>
+          )
+        ) : (
+          <span className="text-sm">{entry.source_label}</span>
+        )}
       </div>
     </article>
   );

@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS entries (
   heat_notes TEXT,
   use_case TEXT NOT NULL,
   setup_command TEXT NOT NULL,
-  source_url TEXT NOT NULL,
+  source_url TEXT NOT NULL DEFAULT '',
   source_label TEXT NOT NULL,
   notes TEXT,
   variant_type TEXT NOT NULL DEFAULT 'stock',
@@ -113,6 +113,10 @@ CREATE TABLE IF NOT EXISTS errors (
 ALTER TABLE entries ADD COLUMN IF NOT EXISTS variant_type TEXT NOT NULL DEFAULT 'stock';
 
 ALTER TABLE submissions ADD COLUMN IF NOT EXISTS variant_type TEXT NOT NULL DEFAULT 'stock';
+
+ALTER TABLE entries ALTER COLUMN source_url DROP NOT NULL;
+
+ALTER TABLE entries ALTER COLUMN source_url SET DEFAULT '';
 
 CREATE INDEX IF NOT EXISTS entries_device_category_idx ON entries (device_category);
 CREATE INDEX IF NOT EXISTS entries_tokens_per_sec_idx ON entries (tokens_per_sec DESC);

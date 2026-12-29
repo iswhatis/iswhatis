@@ -60,6 +60,15 @@ export function isHttpUrl(value: string): boolean {
   }
 }
 
+export function isOwnerVerifiedSource(sourceLabel: string, sourceUrl = ""): boolean {
+  return sourceLabel === "Andrew's own tests" && sourceUrl.trim() === "";
+}
+
+export function hasAcceptableSource(sourceUrl: string, sourceLabel: string): boolean {
+  if (isHttpUrl(sourceUrl)) return true;
+  return isOwnerVerifiedSource(sourceLabel, sourceUrl);
+}
+
 export function isDeviceCategory(value: string): boolean {
   return (DEVICE_CATEGORIES as string[]).includes(value);
 }

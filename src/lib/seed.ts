@@ -1,5 +1,6 @@
 import expanded from "../data/expanded-entries.json";
 import seedEntries from "../data/seed-entries.json";
+import { loadOwnerTestEntries } from "./owner-tests";
 import type { Entry, EvalModel, MatchupRecord, VariantType } from "./types";
 import { normalizeVariantType } from "./variants";
 
@@ -51,8 +52,11 @@ function toEntry(row: SeedRow): Entry {
 export function loadSeedEntries(): Entry[] {
   const base = (seedEntries as SeedRow[]).map(toEntry);
   const extra = EXPANDED.entries.map(toEntry);
+  const owner = loadOwnerTestEntries();
   const seen = new Set(base.map((entry) => entry.id));
-  return [...base, ...extra.filter((entry) => !seen.has(entry.id))];
+  const merged = [...base, ...extra.filter((entry) => !seen.has(entry.id))];
+  for (const entry of merged) seen.add(entry.id);
+  return [...merged, ...owner.filter((entry) => !seen.has(entry.id))];
 }
 
 export function loadEvalModels(): EvalModel[] {

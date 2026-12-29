@@ -23,7 +23,10 @@ export default function HomePage() {
             Raspberry Pi. Filter by the machine you actually own, or by stock,
             barebones, abliterated, Heretic, and uncensored variants.
           </p>
-          <p className="mt-3 text-sm">
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <Link href="/andrews-tests" className="underline underline-offset-4">
+              Andrew&apos;s own tests
+            </Link>
             <Link href="/matchups" className="underline underline-offset-4">
               Who Beats Who matchups
             </Link>
