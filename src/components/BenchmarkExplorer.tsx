@@ -51,6 +51,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
         entry.notes ?? "",
         entry.quantization,
         entry.variant_type,
+        entry.source_label,
       ]
         .join(" ")
         .toLowerCase();
@@ -85,6 +86,7 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
         entry.notes ?? "",
         entry.quantization,
         entry.variant_type,
+        entry.source_label,
       ]
         .join(" ")
         .toLowerCase();

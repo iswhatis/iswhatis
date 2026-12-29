@@ -22,7 +22,7 @@ function mapEntry(row: Record<string, unknown>): Entry {
     heat_notes: row.heat_notes == null ? null : String(row.heat_notes),
     use_case: String(row.use_case),
     setup_command: String(row.setup_command),
-    source_url: String(row.source_url),
+    source_url: row.source_url == null ? "" : String(row.source_url),
     source_label: String(row.source_label),
     notes: row.notes == null ? null : String(row.notes),
     variant_type: normalizeVariantType(row.variant_type),
