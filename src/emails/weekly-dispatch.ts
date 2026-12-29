@@ -189,8 +189,8 @@ function headlineMatchup(): string {
   return `<tr>
     <td style="padding:26px 20px 6px;">
       ${kicker("01  ·  The headline matchup", "Same base model. Three very different edits.")}
-      <div style="margin-top:16px;">${chartImg(SITE + "/charts/gemma-4-e4b.png?v=20261229b", "Published third-party Gemma 4 E4B results: Heretic answered 91.0% of restricted prompts and scored 87.9% on the GSM8K math quiz, versus stock 30.8% and 87.0%, and Obliteratus 72.0% and 66.0%.")}</div>
-      <div style="margin-top:16px;">${chartImg(SITE + "/charts/mac-mini.png?v=20261229b", "Mac mini chart: qwen3.5:4b scored 4.75/5 practical at 7.96 tok/s, while faster gemma3:1b scored 2/5 at 26.15 tok/s.")}</div>
+      <div style="margin-top:16px;">${chartImg(SITE + "/charts/gemma-4-e4b.png?v=20261229d", "Published third-party Gemma 4 E4B results: Heretic answered 91.0% of restricted prompts and scored 87.9% on the GSM8K math quiz, versus stock 30.8% and 87.0%, and Obliteratus 72.0% and 66.0%.")}</div>
+      <div style="margin-top:16px;">${chartImg(SITE + "/charts/mac-mini.png?v=20261229d", "Mac mini chart: qwen3.5:4b scored 4.75/5 practical at 7.96 tok/s, while faster gemma3:1b scored 2/5 at 26.15 tok/s.")}</div>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:8px;">
         ${items}
       </table>
@@ -245,7 +245,7 @@ function hardwareSection(): string {
   return `<tr>
     <td style="padding:28px 20px 6px;">
       ${kicker("02  ·  Who beats who on real hardware", "The 8GB laptop speed ladder")}
-      <div style="margin-top:16px;">${chartImg(SITE + "/charts/heretic-refusals.png?v=20261229b", "Heretic Qwen3 4B Instruct refused 5 of 100 restricted prompts. The stock model refused 100 of 100.")}</div>
+      <div style="margin-top:16px;">${chartImg(SITE + "/charts/heretic-refusals.png?v=20261229d", "Heretic Qwen3 4B Instruct refused 5 of 100 restricted prompts. The stock model refused 100 of 100.")}</div>
       <div style="margin-top:18px;font-family:${MONO};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${C.accent};">What to actually run today</div>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${C.card}" style="margin-top:10px;background:${C.card};border:1px solid ${C.line};border-radius:16px;">
         ${body}

@@ -20,5 +20,6 @@ export default async function SubmitOpenGraphImage() {
       width: (run.practical_score / 5) * 100,
       tone: run.model_name === "qwen3.5:4b" ? "win" : "mid",
     })),
+    legend: "Practical score /5, scale 0 to 5",
   });
 }

@@ -1,4 +1,4 @@
-export const CHART_VERSION = "20261229b";
+export const CHART_VERSION = "20261229d";
 
 export const CHARTS = {
   "mac-mini": {
@@ -9,7 +9,7 @@ export const CHARTS = {
   "gemma-4-e4b": {
     title: "Heretic kept the math score. Obliteratus did not.",
     alt: "Published third-party Gemma 4 E4B results: Heretic answered 91.0% of restricted prompts and scored 87.9% on the GSM8K math quiz, versus stock 30.8% and 87.0%, and Obliteratus 72.0% and 66.0%.",
-    source: "DreamFast Abliterlitics, published third-party results",
+    source: "DreamFast Abliterlitics, Gemma 4 E4B 23-variant comparison",
   },
   "heretic-refusals": {
     title: "Heretic vs stock Qwen3 4B Instruct",

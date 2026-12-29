@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AboutNote } from "@/components/AboutNote";
 import { Glossary } from "@/components/Glossary";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { ResponsiveChart } from "@/components/ChartImage";
 import { HERO_IMAGE } from "@/lib/hero";
 import { BenchmarkExplorer } from "@/components/BenchmarkExplorer";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -57,21 +57,12 @@ export default function HomePage() {
           </p>
         </div>
         <div className="grid gap-3">
-          <Image
-            src={HERO_IMAGE.mobileSrc}
-            width={HERO_IMAGE.mobileWidth}
-            height={HERO_IMAGE.mobileHeight}
+          <ResponsiveChart
+            desktopSrc={HERO_IMAGE.src}
+            mobileSrc={HERO_IMAGE.mobileSrc}
             alt={HERO_IMAGE.alt}
-            className="h-auto w-full rounded-2xl border border-line md:hidden"
             priority
-          />
-          <Image
-            src={HERO_IMAGE.src}
-            width={HERO_IMAGE.width}
-            height={HERO_IMAGE.height}
-            alt={HERO_IMAGE.alt}
-            className="hidden h-auto w-full rounded-2xl border border-line md:block"
-            priority
+            className="overflow-hidden rounded-2xl border border-line"
           />
           <Card className="gap-1 py-4">
             <p className="px-5 text-base text-text-secondary">2018 Mac mini, no GPU</p>

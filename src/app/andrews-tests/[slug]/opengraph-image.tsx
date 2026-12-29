@@ -29,5 +29,6 @@ export default async function OwnerTestOpenGraphImage({
       width: (run.practical_score / 5) * 100,
       tone: run.model_name === winner?.model_name ? "win" : "mid",
     })),
+    legend: "Practical score /5, scale 0 to 5",
   });
 }

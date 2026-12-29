@@ -14,5 +14,6 @@ export default async function MatchupsOpenGraphImage() {
       { label: "Heretic", value: "5 of 100", width: 5, tone: "win" },
       { label: "Stock", value: "100 of 100", width: 100, tone: "lose" },
     ],
+    legend: "Refusals out of 100",
   });
 }

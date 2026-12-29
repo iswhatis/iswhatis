@@ -29,6 +29,7 @@ export function OgCard({
   width,
   height,
   bars,
+  legend,
 }: {
   eyebrow: string;
   title: string;
@@ -37,6 +38,7 @@ export function OgCard({
   width: number;
   height: number;
   bars?: { label: string; value: string; width: number; tone: "win" | "lose" | "mid" }[];
+  legend?: string;
 }) {
   return (
     <div
@@ -92,6 +94,9 @@ export function OgCard({
         </div>
         {bars?.length ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 14, width: 360, justifyContent: "center" }}>
+            {legend ? (
+              <div style={{ fontSize: 18, color: "#a8b4c6" }}>{legend}</div>
+            ) : null}
             {bars.map((bar) => (
               <div key={bar.label} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#d5dce8" }}>
@@ -125,6 +130,7 @@ export async function renderOgImage(input: {
   width?: number;
   height?: number;
   bars?: { label: string; value: string; width: number; tone: "win" | "lose" | "mid" }[];
+  legend?: string;
 }) {
   const width = input.width ?? OG_SIZE.width;
   const height = input.height ?? OG_SIZE.height;

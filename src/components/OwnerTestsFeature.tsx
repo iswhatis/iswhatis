@@ -31,7 +31,7 @@ export function OwnerTestsFeature() {
           happened.
         </p>
       </div>
-      <div className="px-4 pt-4 sm:px-6">
+      <div className="chart-bleed px-4 pt-4 sm:px-6">
         <ChartImage slug="mac-mini" />
       </div>
       <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[1.1fr_0.9fr]">

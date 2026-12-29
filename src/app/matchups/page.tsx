@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { MatchupBoard } from "@/components/MatchupBoard";
 import { ChartImage } from "@/components/ChartImage";
 import { Glossary } from "@/components/Glossary";
+import { SourceLink } from "@/components/SourceLink";
 import {
   getMatchups,
   seedFallbackEvalModels,
@@ -43,7 +44,20 @@ export default function MatchupsPage() {
         </p>
         <div className="mt-6 grid gap-4">
           <ChartImage slug="heretic-refusals" />
+          <p className="text-sm leading-6 text-muted">
+            Source:{" "}
+            <SourceLink href="https://huggingface.co/heretic-org/Qwen3-4B-Instruct-2507-heretic">
+              heretic-org model card, Heretic v1.2.0
+            </SourceLink>
+          </p>
           <ChartImage slug="gemma-4-e4b" />
+          <p className="text-sm leading-6 text-muted">
+            Source:{" "}
+            <SourceLink href="https://huggingface.co/DreamFast/Gemma4-e4b-abliterlitics">
+              DreamFast Abliterlitics, Gemma 4 E4B 23-variant comparison
+            </SourceLink>
+            . These are published third-party results.
+          </p>
         </div>
         <div className="mt-4">
           <Glossary />

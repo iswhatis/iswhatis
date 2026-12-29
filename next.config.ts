@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [
       { pathname: "/**", search: "" },
-      { pathname: "/charts/**", search: "?v=20261229b" },
-      { pathname: "/hero/**", search: "?v=20261229b" },
+      { pathname: "/charts/**", search: "?v=20261229d" },
+      { pathname: "/hero/**", search: "?v=20261229d" },
     ],
   },
   partialPrefetching: true,

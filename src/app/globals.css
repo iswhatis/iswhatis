@@ -201,6 +201,27 @@ a:not([data-slot="button"]) {
   margin-inline: auto;
 }
 
+.chart-frame,
+.chart-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-frame img {
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 767px) {
+  .chart-frame img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .chart-bleed {
+    margin-inline: -16px;
+  }
+}
+
 /*
   Type scale
   1. label  12px  mono kickers, table heads, badges
