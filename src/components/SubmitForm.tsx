@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { DEVICE_CATEGORIES, VARIANT_TYPES } from "@/lib/types";
 import { variantLabel } from "@/lib/variants";
 
@@ -62,14 +63,14 @@ export function SubmitForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3">
+    <form onSubmit={onSubmit} className="grid gap-4">
       <Field label="Model name" value={form.model_name} onChange={(v) => set("model_name", v)} required />
-      <label className="text-sm">
+      <label className="label">
         Variant type
         <select
           value={form.variant_type}
           onChange={(event) => set("variant_type", event.target.value)}
-          className="mt-1 w-full border border-line bg-paper-2 px-3 py-2"
+          className="select"
         >
           {VARIANT_TYPES.map((variant) => (
             <option key={variant} value={variant}>
@@ -78,7 +79,7 @@ export function SubmitForm() {
           ))}
         </select>
       </label>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label="Parameters (billions, under 10)"
           value={form.params_b}
@@ -94,12 +95,12 @@ export function SubmitForm() {
           required
         />
       </div>
-      <label className="text-sm">
+      <label className="label">
         Device category
         <select
           value={form.device_category}
           onChange={(event) => set("device_category", event.target.value)}
-          className="mt-1 w-full border border-line bg-paper-2 px-3 py-2"
+          className="select"
         >
           {DEVICE_CATEGORIES.map((category) => (
             <option key={category}>{category}</option>
@@ -107,11 +108,11 @@ export function SubmitForm() {
         </select>
       </label>
       <Field label="Exact device" value={form.device_name} onChange={(v) => set("device_name", v)} required />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Device RAM (GB)" value={form.ram_gb} onChange={(v) => set("ram_gb", v)} type="number" step="0.1" required />
         <Field label="Runtime" value={form.runtime} onChange={(v) => set("runtime", v)} required />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label="Tokens per second"
           value={form.tokens_per_sec}
@@ -149,15 +150,11 @@ export function SubmitForm() {
         onChange={(v) => set("submitter_email", v)}
         type="email"
       />
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className="border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper-2 disabled:opacity-60"
-      >
-        {status === "loading" ? "Sending…" : "Submit benchmark"}
-      </button>
+      <Button type="submit" disabled={status === "loading"}>
+        {status === "loading" ? "Sending…" : "Share this run"}
+      </Button>
       {message ? (
-        <p className={`text-sm ${status === "error" ? "text-accent" : "text-muted"}`}>{message}</p>
+        <p className={`text-sm ${status === "error" ? "text-lose" : "text-text-secondary"}`}>{message}</p>
       ) : null}
     </form>
   );
@@ -179,7 +176,7 @@ function Field({
   step?: string;
 }) {
   return (
-    <label className="text-sm">
+    <label className="label">
       {label}
       <input
         type={type}
@@ -187,7 +184,7 @@ function Field({
         required={required}
         step={step}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1 w-full border border-line bg-paper-2 px-3 py-2 outline-none focus:border-ink"
+        className="input"
       />
     </label>
   );

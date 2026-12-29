@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import { Suspense } from "react";
 import { PageviewTracker } from "@/components/PageviewTracker";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SponsorBar } from "@/components/SponsorBar";
-import { getActiveSponsor } from "@/lib/data";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -49,14 +49,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-paper text-ink">
+      <body className="flex min-h-full flex-col bg-bg text-text">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <Suspense fallback={null}>
           <PageviewTracker />
-        </Suspense>
-        <Suspense fallback={<SponsorBar sponsor={null} />}>
-          <LiveSponsorBar />
         </Suspense>
         <SiteHeader />
         {children}
@@ -64,9 +64,4 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </body>
     </html>
   );
-}
-
-async function LiveSponsorBar() {
-  const sponsor = await getActiveSponsor();
-  return <SponsorBar sponsor={sponsor} />;
 }

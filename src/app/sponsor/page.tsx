@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SponsorForm } from "@/components/SponsorForm";
+import { Card } from "@/components/ui/card";
 import { getPublicStats, seedFallbackEntries } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -12,36 +13,39 @@ export const metadata: Metadata = {
 
 export default function SponsorPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
-      <p className="text-[11px] uppercase tracking-[0.2em] text-muted">One slot a week</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">Sponsor IsWhatIs</h1>
-      <p className="mt-3 text-sm leading-6 text-muted">
-        Reach people who actually run local models on phones, 8GB laptops, mini PCs,
-        and a Pi. One weekly sponsor slot at <span className="font-mono tabular">$150/week</span>.
+    <main id="main" className="wrap max-w-3xl flex-1 py-12">
+      <p className="kicker">Optional, and low-key</p>
+      <h1 className="mt-3 display">If you want to support the notebook</h1>
+      <p className="lede mt-3">
+        This site is a hobby. There is one weekly sponsor slot at{" "}
+        <span className="font-mono tabular">$150/week</span> if a relevant tool wants to sit
+        quietly next to the notes. No checkout here — just a message.
       </p>
 
       <Suspense fallback={<StatsGrid entries={seedFallbackEntries().length} pageviews={0} subscribers={0} />}>
         <LiveStats />
       </Suspense>
 
-      <section className="mt-6 border border-line bg-paper-2 p-4 sm:p-5">
-        <h2 className="text-lg font-semibold">The offer</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
+      <Card className="mt-6 gap-3 py-5">
+        <h2 className="px-5 text-lg font-semibold">What a sponsor gets</h2>
+        <div className="px-5">
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-text-secondary">
           <li>1 weekly sponsor slot at $150/week</li>
           <li>Closable site-wide sponsor bar linking through /go/your-slug</li>
           <li>“Sponsored by” line in the weekly Tuesday newsletter</li>
         </ul>
-        <p className="mt-3 text-sm text-muted">
+        <p className="mt-3 text-base text-muted">
           No checkout on this page. Send an inquiry and we will confirm the week.
         </p>
-      </section>
+        </div>
+      </Card>
 
-      <section className="mt-6 border border-line bg-paper-2 p-4 sm:p-5">
-        <h2 className="text-lg font-semibold">Get in touch</h2>
-        <div className="mt-4">
+      <Card className="mt-6 gap-3 py-5">
+        <h2 className="px-5 text-lg font-semibold">Get in touch</h2>
+        <div className="px-5">
           <SponsorForm />
         </div>
-      </section>
+      </Card>
     </main>
   );
 }
@@ -77,9 +81,9 @@ function StatsGrid({
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="border border-line bg-paper-2 p-4">
+    <div className="stat-tile">
       <div className="font-mono text-3xl font-semibold tabular">{value.toLocaleString("en-US")}</div>
-      <div className="mt-1 text-xs uppercase tracking-wider text-muted">{label}</div>
+      <div className="mt-1 text-sm text-muted">{label}</div>
     </div>
   );
 }

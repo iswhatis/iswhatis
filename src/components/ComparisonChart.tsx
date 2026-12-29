@@ -1,7 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { MiniBar } from "@/components/MiniBar";
+import { WinnerBadge } from "@/components/WinnerBadge";
 import type { MatchupChart } from "@/lib/matchup-charts";
+
+function displayLabel(label: string): string {
+  const parts = label.split("/");
+  return parts[parts.length - 1] ?? label;
+}
 
 function formatValue(value: number, unit: string): string {
   const text = Number.isInteger(value)
@@ -20,12 +27,26 @@ export function ComparisonChart({ chart }: { chart: MatchupChart }) {
     return Math.max(...values, 0.0001);
   }, [group]);
 
+  const ranked = useMemo(() => {
+    if (!group) return [];
+    return chart.series
+      .filter((series) => group.values[series.key] != null)
+      .map((series) => ({ series, value: group.values[series.key] }))
+      .sort((a, b) =>
+        group.lowerIsBetter ? a.value - b.value : b.value - a.value,
+      );
+  }, [chart.series, group]);
+
   if (!group) return null;
 
+  const baselineZero =
+    group.lowerIsBetter && ranked.some((row) => row.value === 0) && /kl divergence vs original/i.test(chart.title);
+  const winnerKey = baselineZero ? undefined : ranked[0]?.series.key;
+
   return (
-    <div className="rounded-xl border border-[#242C3B] bg-[#11161F] p-4">
+    <div className="rounded-2xl border border-line bg-bg-elevated p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-[#F4F6FB]">{chart.title}</h3>
+        <h3 className="text-base font-semibold text-text">{chart.title}</h3>
         {chart.groups.length > 1 ? (
           <div className="flex flex-wrap gap-1.5">
             {chart.groups.map((item) => {
@@ -35,11 +56,8 @@ export function ComparisonChart({ chart }: { chart: MatchupChart }) {
                   key={item.label}
                   type="button"
                   onClick={() => setMetric(item.label)}
-                  className={`rounded-full border px-2.5 py-1 font-mono text-[11px] ${
-                    active
-                      ? "border-[#34D399] bg-[#34D399] text-[#06281C]"
-                      : "border-[#242C3B] text-[#C5CBD8]"
-                  }`}
+                  className={`chip ${active ? "is-active" : ""}`}
+                  aria-pressed={active}
                 >
                   {item.label}
                 </button>
@@ -48,51 +66,42 @@ export function ComparisonChart({ chart }: { chart: MatchupChart }) {
           </div>
         ) : null}
       </div>
-      <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[#8E97A8]">
+      <p className="mt-2 font-mono text-xs uppercase tracking-wider text-muted">
         {group.lowerIsBetter ? "Lower is better" : "Higher is better"}
       </p>
       <div className="mt-4 space-y-3">
-        {chart.series
-          .filter((series) => group.values[series.key] != null)
-          .map((series) => {
-            const value = group.values[series.key];
-            const width = value === 0 ? 0 : Math.max(4, (Math.abs(value) / scale) * 100);
-            const dimmed = activeSeries != null && activeSeries !== series.key;
-            return (
-              <button
-                key={series.key}
-                type="button"
-                onMouseEnter={() => setActiveSeries(series.key)}
-                onMouseLeave={() => setActiveSeries(null)}
-                onFocus={() => setActiveSeries(series.key)}
-                onBlur={() => setActiveSeries(null)}
-                className="block w-full text-left"
-              >
-                <div className="mb-1 flex items-baseline justify-between gap-3">
-                  <span className={`text-sm ${dimmed ? "text-[#6C7588]" : "text-[#F4F6FB]"}`}>
-                    {series.label}
-                  </span>
-                  <span
-                    className={`font-mono text-sm tabular ${
-                      value < 0 ? "text-[#FB7185]" : "text-[#34D399]"
-                    }`}
-                  >
-                    {formatValue(value, group.unit)}
-                  </span>
-                </div>
-                <div className="h-3 overflow-hidden rounded-full bg-[#161C27]">
-                  <div
-                    className="h-full rounded-full transition-[width] duration-300"
-                    style={{
-                      width: `${width}%`,
-                      background: value < 0 ? "#FB7185" : series.color,
-                      opacity: dimmed ? 0.35 : 1,
-                    }}
-                  />
-                </div>
-              </button>
-            );
-          })}
+        {ranked.map(({ series, value }) => {
+          const dimmed = activeSeries != null && activeSeries !== series.key;
+          const winner = series.key === winnerKey;
+          return (
+            <button
+              key={series.key}
+              type="button"
+              onMouseEnter={() => setActiveSeries(series.key)}
+              onMouseLeave={() => setActiveSeries(null)}
+              onFocus={() => setActiveSeries(series.key)}
+              onBlur={() => setActiveSeries(null)}
+              className="block min-h-11 w-full text-left"
+            >
+              <div className="mb-1 flex items-baseline justify-between gap-3">
+                <span className={`text-sm ${dimmed ? "text-muted" : "text-text"}`}>
+                  {displayLabel(series.label)}
+                  {winner ? <span className="ml-2 inline-flex"><WinnerBadge /></span> : null}
+                </span>
+                <span className={`font-mono text-sm tabular ${value < 0 ? "text-lose" : "text-accent"}`}>
+                  {formatValue(value, group.unit)}
+                </span>
+              </div>
+              <div className={dimmed ? "opacity-40" : undefined}>
+                <MiniBar
+                  value={value}
+                  max={scale}
+                  tone={value < 0 ? "lose" : winner ? "win" : "runner"}
+                />
+              </div>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const initial = {
   name: "",
@@ -45,8 +46,8 @@ export function SponsorForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="grid gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Name" value={form.name} onChange={(v) => set("name", v)} required />
         <Field label="Company" value={form.company} onChange={(v) => set("company", v)} required />
       </div>
@@ -58,25 +59,21 @@ export function SponsorForm() {
         onChange={(v) => set("preferred_week", v)}
         type="date"
       />
-      <label className="text-sm">
+      <label className="label">
         Message
         <textarea
           required
           value={form.message}
           onChange={(event) => set("message", event.target.value)}
           rows={5}
-          className="mt-1 w-full border border-line bg-paper-2 px-3 py-2 outline-none focus:border-ink"
+          className="textarea"
         />
       </label>
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className="border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper-2 disabled:opacity-60"
-      >
-        {status === "loading" ? "Sending…" : "Get in touch"}
-      </button>
+      <Button type="submit" variant="secondary" disabled={status === "loading"}>
+        {status === "loading" ? "Sending…" : "Send a note"}
+      </Button>
       {message ? (
-        <p className={`text-sm ${status === "error" ? "text-accent" : "text-muted"}`}>{message}</p>
+        <p className={`text-sm ${status === "error" ? "text-lose" : "text-text-secondary"}`}>{message}</p>
       ) : null}
     </form>
   );
@@ -96,14 +93,14 @@ function Field({
   required?: boolean;
 }) {
   return (
-    <label className="text-sm">
+    <label className="label">
       {label}
       <input
         type={type}
         value={value}
         required={required}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1 w-full border border-line bg-paper-2 px-3 py-2 outline-none focus:border-ink"
+        className="input"
       />
     </label>
   );

@@ -20,7 +20,7 @@ export type MatchupChart = {
   groups: ChartGroup[];
 };
 
-const COLORS = ["#94A3B8", "#34D399", "#FB7185", "#F5B942", "#60A5FA", "#C084FC"];
+const COLORS = ["#3dff9a", "#c4b5fd", "#ffd36a", "#7dd3fc", "#ff8a9a", "#a8b4c6"];
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
