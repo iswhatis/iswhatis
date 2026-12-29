@@ -1,2 +1,0 @@
-→ crawling http://127.0.0.1:3000
-✓ Successfully scanned 57 links in 1.393 seconds.
