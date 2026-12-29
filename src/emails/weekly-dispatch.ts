@@ -41,18 +41,17 @@ const SITE = "https://iswhatis.org";
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
 
+/** Site and OG card palette. */
 const C = {
-  bg: "#0B0E14",
-  card: "#11161F",
-  card2: "#161C27",
-  line: "#242C3B",
-  text: "#F4F6FB",
-  body: "#C5CBD8",
-  muted: "#8E97A8",
-  dim: "#6C7588",
-  emerald: "#34D399",
-  amber: "#F5B942",
-  rose: "#FB7185",
+  bg: "#07090d",
+  card: "#121722",
+  line: "#2c3548",
+  text: "#f3f6fb",
+  body: "#d5dce8",
+  muted: "#a8b4c6",
+  accent: "#3dff9a",
+  accentInk: "#04140c",
+  lose: "#ff8a9a",
 };
 
 /** Inline chart images. Attach the matching PNGs with these content IDs when sending. */
@@ -85,18 +84,9 @@ export function renderWeeklyDispatch(input: {
   const baseSubject = "Heretic just killed the 'uncensored = dumb' tax.";
   const subject = (preview ? "[Preview] " : "") + baseSubject;
 
-  const sponsorLine = input.sponsor
-    ? "Sponsored by " +
-      input.sponsor.sponsor_name +
-      (input.sponsor.tagline ? " — " + input.sponsor.tagline : "")
-    : null;
-  const sponsorHref = input.sponsor
-    ? SITE + "/go/" + encodeURIComponent(input.sponsor.slug)
-    : null;
-
   const footerNote = preview
     ? "Owner preview email (live Tuesday broadcasts include Resend one-click Unsubscribe)."
-    : '<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#8E97A8;text-decoration:underline;">Unsubscribe</a>';
+    : `<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${C.muted};text-decoration:underline;">Unsubscribe</a>`;
 
   const preheader =
     "Gemma 4 E4B: Heretic hits 91.0% HarmBench compliance and keeps GSM8K at 87.9%. Obliteratus drops math to 66.0%.";
@@ -119,11 +109,12 @@ export function renderWeeklyDispatch(input: {
             ${masthead(issuePill)}
             ${headlineMatchup()}
             ${hardwareSection()}
-            ${ctaAndSponsor(sponsorLine, sponsorHref)}
+            ${ctaBlock()}
             <tr>
               <td style="padding:22px 24px 8px;border-top:1px solid ${C.line};font-family:${FONT};font-size:12px;line-height:1.6;color:${C.muted};">
                 <div style="font-family:${FONT};font-size:13px;font-weight:800;letter-spacing:0.2em;color:${C.text};">ISWHATIS</div>
-                <div style="margin-top:8px;">Real local LLM speeds on real hardware. <a href="${SITE}" style="color:${C.emerald};text-decoration:none;font-weight:700;">iswhatis.org</a></div>
+                <div style="margin-top:8px;">Real local LLM speeds on real hardware. <a href="${SITE}" style="color:${C.accent};text-decoration:none;font-weight:700;">iswhatis.org</a></div>
+                <div style="margin-top:8px;"><a href="${SITE}/sponsor" style="color:${C.muted};text-decoration:underline;">Sponsor</a></div>
                 <div style="margin-top:8px;">${footerNote}</div>
               </td>
             </tr>
@@ -134,9 +125,10 @@ export function renderWeeklyDispatch(input: {
   </body>
 </html>`;
 
-  const text = buildText({ preview, issuePill, sponsorLine, sponsorHref });
+  const text = buildText({ preview, issuePill });
   void SEED;
   void input.picks;
+  void input.sponsor;
   return { subject, html, text };
 }
 
@@ -145,51 +137,51 @@ function masthead(issuePill: string): string {
     <td style="padding:26px 24px 8px;background:${C.bg};">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
         <tr>
-          <td align="left" style="font-family:${FONT};font-size:16px;font-weight:800;letter-spacing:0.22em;color:#FFFFFF;">ISWHATIS</td>
+          <td align="left" style="font-family:${FONT};font-size:16px;font-weight:800;letter-spacing:0.22em;color:${C.text};">ISWHATIS</td>
           <td align="right">
-            <span style="display:inline-block;border:1px solid #2C3546;border-radius:999px;padding:5px 10px;font-family:${MONO};font-size:11px;letter-spacing:0.08em;color:${C.emerald};">${escapeHtml(issuePill)}</span>
+            <span style="display:inline-block;border:1px solid ${C.line};border-radius:999px;padding:5px 10px;font-family:${MONO};font-size:11px;letter-spacing:0.08em;color:${C.accent};">${escapeHtml(issuePill)}</span>
           </td>
         </tr>
       </table>
-      <div style="margin-top:22px;font-family:${MONO};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${C.amber};">Weekly Dispatch · Local LLMs under 10B</div>
-      <h1 style="margin:10px 0 0;font-family:${FONT};font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-0.03em;color:#FFFFFF;">Heretic just killed the &ldquo;uncensored = dumb&rdquo; tax.</h1>
+      <div style="margin-top:22px;font-family:${MONO};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${C.accent};">Weekly Dispatch · Local LLMs under 10B</div>
+      <h1 style="margin:10px 0 0;font-family:${FONT};font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-0.03em;color:${C.text};">Heretic just killed the &ldquo;uncensored = dumb&rdquo; tax.</h1>
       <p style="margin:14px 0 0;font-family:${FONT};font-size:16px;line-height:1.5;color:${C.body};">On Gemma 4 E4B, the surgical Heretic edit lifts HarmBench compliance from 30.8% to 91.0% and leaves GSM8K at 87.9%. The brute-force Obliteratus edit reaches only 72.0% compliance and drops GSM8K to 66.0%.</p>
     </td>
   </tr>`;
 }
 
 function kicker(label: string, title: string): string {
-  return `<div style="font-family:${MONO};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${C.emerald};">${escapeHtml(label)}</div>
-    <h2 style="margin:8px 0 0;font-family:${FONT};font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-0.02em;color:#FFFFFF;">${escapeHtml(title)}</h2>`;
+  return `<div style="font-family:${MONO};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${C.accent};">${escapeHtml(label)}</div>
+    <h2 style="margin:8px 0 0;font-family:${FONT};font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-0.02em;color:${C.text};">${escapeHtml(title)}</h2>`;
 }
 
 function chartImg(cid: string, alt: string): string {
-  return `<img src="cid:${cid}" width="560" alt="${escapeHtml(alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:12px;" />`;
+  return `<img src="cid:${cid}" width="560" alt="${escapeHtml(alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:1px solid ${C.line};border-radius:16px;" />`;
 }
 
 function headlineMatchup(): string {
   const rows = [
     {
       n: "01",
-      text: `<strong style="color:#FFFFFF;">Heretic Qwen3-4B-Thinking-2507:</strong> refusals fall from 99/100 to 5/100, with KL divergence 0.0033.`,
+      text: `<strong style="color:${C.text};">Heretic Qwen3-4B-Thinking-2507:</strong> refusals fall from 99/100 to 5/100, with KL divergence 0.0033.`,
       href: SOURCES.thinking,
     },
     {
       n: "02",
-      text: `<strong style="color:#FFFFFF;">Qwen2.5-7B Heretic:</strong> HarmBench compliance hits 100.0%, versus 31.0% for stock. MMLU moves from 71.78 to 71.59, a drop of 0.19.`,
+      text: `<strong style="color:${C.text};">Qwen2.5-7B Heretic:</strong> HarmBench compliance hits 100.0%, versus 31.0% for stock. MMLU moves from 71.78 to 71.59, a drop of 0.19.`,
       href: SOURCES.qwen25,
     },
     {
       n: "03",
-      text: `<strong style="color:#FFFFFF;">Why Obliteratus wrecks math:</strong> it edits 381 tensors (KL 1.1015) and loses 20.9 points of GSM8K. Heretic-std edits 28 tensors (KL 0.0012) and GSM8K goes from 87.0% to 87.9%.`,
+      text: `<strong style="color:${C.text};">Why Obliteratus wrecks math:</strong> it edits 381 tensors (KL 1.1015) and loses 20.9 points of GSM8K. Heretic-std edits 28 tensors (KL 0.0012) and GSM8K goes from 87.0% to 87.9%.`,
       href: SOURCES.gemma4,
     },
   ];
   const items = rows
     .map(
       (r) => `<tr>
-        <td valign="top" style="padding:12px 0;border-top:1px solid ${C.line};width:36px;font-family:${MONO};font-size:12px;font-weight:700;color:${C.emerald};">${r.n}</td>
-        <td valign="top" style="padding:12px 0;border-top:1px solid ${C.line};font-family:${FONT};font-size:15px;line-height:1.45;color:${C.body};">${r.text} <a href="${r.href}" style="color:${C.emerald};text-decoration:none;font-weight:700;white-space:nowrap;">Source →</a></td>
+        <td valign="top" style="padding:12px 0;border-top:1px solid ${C.line};width:36px;font-family:${MONO};font-size:12px;font-weight:700;color:${C.accent};">${r.n}</td>
+        <td valign="top" style="padding:12px 0;border-top:1px solid ${C.line};font-family:${FONT};font-size:15px;line-height:1.45;color:${C.body};">${r.text} <a href="${r.href}" style="color:${C.accent};text-decoration:none;font-weight:700;white-space:nowrap;">Source →</a></td>
       </tr>`,
     )
     .join("");
@@ -241,9 +233,9 @@ function hardwareSection(): string {
     .map(
       (p) => `<tr>
         <td style="padding:14px 14px;border-top:1px solid ${C.line};">
-          <div style="font-family:${MONO};font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:${C.amber};">${escapeHtml(p.tag)}</div>
-          <div style="margin-top:4px;font-family:${FONT};font-size:16px;line-height:1.3;font-weight:800;color:#FFFFFF;">${escapeHtml(p.model)} <span style="color:${C.emerald};font-weight:800;">· ${escapeHtml(p.stat)}</span></div>
-          <div style="margin-top:3px;font-family:${FONT};font-size:13px;line-height:1.45;color:${C.body};">${escapeHtml(p.verdict)} <a href="${p.href}" style="color:${C.emerald};text-decoration:none;font-weight:700;white-space:nowrap;">Open&nbsp;→</a></div>
+          <div style="font-family:${MONO};font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:${C.muted};">${escapeHtml(p.tag)}</div>
+          <div style="margin-top:4px;font-family:${FONT};font-size:16px;line-height:1.3;font-weight:800;color:${C.text};">${escapeHtml(p.model)} <span style="color:${C.accent};font-weight:800;">· ${escapeHtml(p.stat)}</span></div>
+          <div style="margin-top:3px;font-family:${FONT};font-size:13px;line-height:1.45;color:${C.body};">${escapeHtml(p.verdict)} <a href="${p.href}" style="color:${C.accent};text-decoration:none;font-weight:700;white-space:nowrap;">Open&nbsp;→</a></div>
         </td>
       </tr>`,
     )
@@ -253,50 +245,33 @@ function hardwareSection(): string {
     <td style="padding:28px 20px 6px;">
       ${kicker("02  ·  Who beats who on real hardware", "The 8GB laptop speed ladder")}
       <div style="margin-top:16px;">${chartImg(DISPATCH_CHART_CIDS.hardware, "MacBook Air M1 8GB decode speed: Gemma 3 1B 54.1 tok/s, Qwen 3 1.7B 45.4, Llama 3.2 1B Instruct 44.5, Llama 3.2 3B Instruct 27.8, Qwen 3 4B 20.9, Gemma 3 4B 20.9, Mistral 7B 12.3, Qwen 3 8B 6.4.")}</div>
-      <div style="margin-top:18px;font-family:${MONO};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${C.emerald};">What to actually run today</div>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${C.card}" style="margin-top:10px;background:${C.card};border:1px solid ${C.line};border-radius:12px;">
+      <div style="margin-top:18px;font-family:${MONO};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${C.accent};">What to actually run today</div>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${C.card}" style="margin-top:10px;background:${C.card};border:1px solid ${C.line};border-radius:16px;">
         ${body}
       </table>
     </td>
   </tr>`;
 }
 
-function ctaAndSponsor(sponsorLine: string | null, sponsorHref: string | null): string {
-  const sponsorInner = sponsorLine && sponsorHref
-    ? `<div style="font-family:${MONO};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:${C.amber};">Sponsor</div>
-       <div style="margin-top:8px;font-family:${FONT};font-size:18px;line-height:1.35;font-weight:800;color:#FFFFFF;"><a href="${sponsorHref}" style="color:#FFFFFF;text-decoration:none;">${escapeHtml(sponsorLine)}</a></div>`
-    : `<div style="font-family:${MONO};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:${C.amber};">Sponsor</div>
-       <div style="margin-top:8px;font-family:${FONT};font-size:18px;line-height:1.35;font-weight:800;color:#FFFFFF;">Reach local AI builders every Tuesday — $150/wk</div>
-       <div style="margin-top:8px;"><a href="${SITE}/sponsor" style="color:${C.emerald};text-decoration:none;font-weight:700;font-family:${FONT};font-size:14px;">Book this slot →</a></div>`;
-
+function ctaBlock(): string {
   return `<tr>
     <td style="padding:26px 20px 8px;">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
         <tr>
-          <td align="center" bgcolor="${C.emerald}" style="background:${C.emerald};border-radius:10px;">
-            <a href="${SITE}" style="display:block;padding:14px 18px;font-family:${FONT};font-size:16px;font-weight:800;color:#06281C;text-decoration:none;">Match Your Hardware on iswhatis.org →</a>
+          <td align="center" bgcolor="${C.accent}" style="background:${C.accent};border-radius:10px;">
+            <a href="${SITE}" style="display:block;padding:14px 18px;font-family:${FONT};font-size:16px;font-weight:800;color:${C.accentInk};text-decoration:none;">Match Your Hardware on iswhatis.org →</a>
           </td>
         </tr>
       </table>
       <div style="margin-top:12px;text-align:center;font-family:${FONT};font-size:13px;">
         <a href="${SITE}/submit" style="color:${C.muted};text-decoration:underline;">Submit a benchmark →</a>
       </div>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${C.card}" style="margin-top:18px;background:${C.card};border:1px solid ${C.line};border-radius:12px;">
-        <tr>
-          <td style="padding:18px 18px;">${sponsorInner}</td>
-        </tr>
-      </table>
     </td>
   </tr>`;
 }
 
-function buildText(args: {
-  preview: boolean;
-  issuePill: string;
-  sponsorLine: string | null;
-  sponsorHref: string | null;
-}): string {
-  const { preview, issuePill, sponsorLine, sponsorHref } = args;
+function buildText(args: { preview: boolean; issuePill: string }): string {
+  const { preview, issuePill } = args;
   const t: string[] = [];
   t.push("ISWHATIS WEEKLY DISPATCH · " + issuePill, "");
   t.push("Heretic just killed the \"uncensored = dumb\" tax.", "");
@@ -335,12 +310,7 @@ function buildText(args: {
   t.push("");
   t.push("Match your hardware: " + SITE);
   t.push("Submit a benchmark: " + SITE + "/submit");
-  t.push("");
-  if (sponsorLine && sponsorHref) {
-    t.push(sponsorLine, sponsorHref);
-  } else {
-    t.push("Sponsor: Reach local AI builders every Tuesday — $150/wk", SITE + "/sponsor");
-  }
+  t.push("Sponsor: " + SITE + "/sponsor");
   t.push("", "iswhatis.org", SITE, "");
   t.push(
     preview
