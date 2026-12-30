@@ -265,6 +265,104 @@ def refusals(width: int, height: int) -> Image.Image:
     return image
 
 
+def load_quicklook():
+    return json.loads((ROOT / "src" / "data" / "quicklook-1.json").read_text())
+
+
+def quick_look_1(width: int, height: int) -> Image.Image:
+    data = load_quicklook()
+    image, draw = new_canvas(width, height)
+    square = width == height
+    title_size = 40 if square else 46
+    sub_size = 26 if square else 24
+    legend_size = 26 if square else 22
+    family_size = 22 if square else 20
+    name_size = 26 if square else 24
+    value_size = 24 if square else 22
+    note_size = 20 if square else 18
+
+    draw.text(
+        (36, 22),
+        "Do small models know when to use a calculator?",
+        font=font("Inter-Bold.ttf", title_size),
+        fill=TEXT,
+    )
+    draw.text(
+        (36, 22 + title_size + 8),
+        "Quick Look #1  ·  10 prompts, not a full benchmark",
+        font=font("Inter-Regular.ttf", sub_size),
+        fill=SECONDARY,
+    )
+    legend_y = 22 + title_size + sub_size + 22
+    legend_face = font("Inter-SemiBold.ttf", legend_size)
+    next_x = legend_item(draw, 36, legend_y, "No tool", BAR, 18, legend_face)
+    legend_item(draw, next_x, legend_y, "With calculator", ACCENT, 18, legend_face)
+
+    models = data["models"]
+    families = data["families"]
+    top = legend_y + legend_size + 28
+    footer_space = 70 if square else 62
+    family_h = 28
+    usable = height - top - footer_space - family_h * len(families)
+    row_h = usable / len(models)
+    name_face = font("Inter-SemiBold.ttf", name_size)
+    value_face = font("GeistMono-SemiBold.ttf", value_size)
+    family_face = font("Inter-SemiBold.ttf", family_size)
+    note_face = font("Inter-Regular.ttf", note_size)
+    longest = max(text_width(draw, row["id"], name_face) for row in models)
+    label_w = longest + 28
+    value_w = text_width(draw, "10/10  no tool support", value_face) + 16
+    chart_left = 36 + label_w
+    chart_right = width - 36 - value_w
+    bar_area = max(80, chart_right - chart_left)
+    bar_h = 20 if square else 18
+    gap = 8
+
+    y = top
+    by_id = {row["id"]: row for row in models}
+    for family in families:
+        draw.text((36, y), family["name"], font=family_face, fill=ACCENT_SOFT)
+        y += family_h
+        for model_id in family["models"]:
+            row = by_id[model_id]
+            no_score = row["no_tool"]["total"]
+            name_w = text_width(draw, model_id, name_face)
+            draw.text((36 + label_w - 16 - name_w, y + 10), model_id, font=name_face, fill=TEXT)
+            no_y = y + 4
+            draw.rounded_rectangle((chart_left, no_y, chart_left + bar_area, no_y + bar_h), 7, fill="#1a2130")
+            if no_score:
+                no_w = max(14, int(bar_area * (no_score / 10)))
+                draw.rounded_rectangle((chart_left, no_y, chart_left + no_w, no_y + bar_h), 7, fill=BAR)
+            if row["tool_support"] and row["with_tool"]:
+                with_score = row["with_tool"]["total"]
+                with_y = no_y + bar_h + gap
+                draw.rounded_rectangle((chart_left, with_y, chart_left + bar_area, with_y + bar_h), 7, fill="#1a2130")
+                if with_score:
+                    with_w = max(14, int(bar_area * (with_score / 10)))
+                    draw.rounded_rectangle(
+                        (chart_left, with_y, chart_left + with_w, with_y + bar_h),
+                        7,
+                        fill=ACCENT,
+                    )
+                value = f"{no_score}/10 → {with_score}/10"
+            else:
+                draw.text(
+                    (chart_left, no_y + bar_h + 6),
+                    "no tool support",
+                    font=note_face,
+                    fill=MUTED,
+                )
+                value = f"{no_score}/10"
+            draw.text((chart_right + 12, y + 12), value, font=value_face, fill=TEXT)
+            y += row_h
+
+    footer_face = font("Inter-Regular.ttf", 22 if square else 20)
+    footer_text = "10 prompts · 2018 Mac mini, CPU only · Andrew's own test · iswhatis.org"
+    footer_y = height - (22 if square else 20) - 28
+    draw.text((36, footer_y), footer_text, font=footer_face, fill=MUTED)
+    return image
+
+
 def main() -> None:
     charts = {
         "mac-mini": mac_mini,
@@ -275,6 +373,9 @@ def main() -> None:
         save(renderer(1600, 900), stem)
         save(renderer(1200, 1200), f"{stem}-square")
         print(stem, "rendered")
+    save(quick_look_1(1600, 900), "quick-look-1")
+    save(quick_look_1(1080, 1080), "quick-look-1-square")
+    print("quick-look-1 rendered")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ export function ResponsiveChart({
   priority = false,
   fetchPriority,
   className = "",
+  squareSize = 1200,
 }: {
   desktopSrc: string;
   mobileSrc: string;
@@ -15,6 +16,7 @@ export function ResponsiveChart({
   priority?: boolean;
   fetchPriority?: "high" | "low" | "auto";
   className?: string;
+  squareSize?: number;
 }) {
   const eager = priority || fetchPriority === "high";
   const common = {
@@ -29,8 +31,8 @@ export function ResponsiveChart({
   } = getImageProps({
     ...common,
     src: mobileSrc,
-    width: 1200,
-    height: 1200,
+    width: squareSize,
+    height: squareSize,
   });
   const {
     props: { srcSet: desktop, ...rest },
@@ -43,7 +45,7 @@ export function ResponsiveChart({
 
   return (
     <picture className={`chart-frame ${className}`.trim()}>
-      <source media="(max-width: 767px)" srcSet={mobile} width={1200} height={1200} />
+      <source media="(max-width: 767px)" srcSet={mobile} width={squareSize} height={squareSize} />
       <source media="(min-width: 768px)" srcSet={desktop} width={1600} height={900} />
       <img {...rest} alt={alt} width={1600} height={900} />
     </picture>
@@ -60,6 +62,7 @@ export function ChartImage({
   fetchPriority?: "high" | "low" | "auto";
 }) {
   const chart = CHARTS[slug];
+  const squareSize = "squareSize" in chart ? chart.squareSize : 1200;
   return (
     <figure className="overflow-hidden rounded-2xl border border-line bg-bg-card">
       <ResponsiveChart
@@ -68,6 +71,7 @@ export function ChartImage({
         alt={chart.alt}
         priority={priority}
         fetchPriority={fetchPriority}
+        squareSize={squareSize}
       />
     </figure>
   );

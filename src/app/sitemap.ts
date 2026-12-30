@@ -6,6 +6,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: "https://iswhatis.org", lastModified, changeFrequency: "daily", priority: 1 },
     { url: "https://iswhatis.org/andrews-tests", lastModified, changeFrequency: "weekly", priority: 0.8 },
+    {
+      url: "https://iswhatis.org/andrews-tests/quick-look-1",
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
     ...loadOwnerTests().map((test) => ({
       url: `https://iswhatis.org/andrews-tests/${test.slug}`,
       lastModified,
