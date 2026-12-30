@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     title: "Andrew's own tests",
     description: "First-party local LLM tests on named hardware, starting with a 2018 Mac mini and no GPU.",
     url: "https://iswhatis.org/andrews-tests",
-    images: [{ url: "/charts/mac-mini.png?v=20261229d", width: 1600, height: 900, alt: "Mac mini chart: qwen3.5:4b scored 4.75/5 practical at 7.96 tok/s, while faster gemma3:1b scored 2/5 at 26.15 tok/s." }],
+    images: [{ url: "/charts/mac-mini.png?v=20261230a", width: 1600, height: 900, alt: "Mac mini chart: qwen3.5:4b scored 4.75/5 practical at 7.96 tok/s, while faster gemma3:1b scored 2/5 at 26.15 tok/s." }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Andrew's own tests",
     description: "First-party local LLM tests on named hardware, starting with a 2018 Mac mini and no GPU.",
-    images: ["/charts/mac-mini.png?v=20261229d"],
+    images: ["/charts/mac-mini.png?v=20261230a"],
   },
 };
 

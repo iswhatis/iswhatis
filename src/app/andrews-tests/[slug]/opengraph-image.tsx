@@ -18,6 +18,7 @@ export default async function OwnerTestOpenGraphImage({
     .sort((a, b) => b.practical_score - a.practical_score || b.tokens_per_sec - a.tokens_per_sec)
     .slice(0, 5);
   const winner = top[0];
+  const maxTok = Math.max(...nine.map((run) => run.tokens_per_sec), 1);
   return renderOgImage({
     eyebrow: "Andrew's own tests",
     title: "9 small AI models on a 2018 Mac mini with no GPU",
@@ -28,7 +29,9 @@ export default async function OwnerTestOpenGraphImage({
       value: `${formatNum(run.practical_score)}/5`,
       width: (run.practical_score / 5) * 100,
       tone: run.model_name === winner?.model_name ? "win" : "mid",
+      speedWidth: (run.tokens_per_sec / maxTok) * 100,
+      speedValue: `${formatNum(run.tokens_per_sec)} tok/s`,
     })),
-    legend: "Practical score /5, scale 0 to 5",
+    legend: "Speed tok/s, then practical /5",
   });
 }
