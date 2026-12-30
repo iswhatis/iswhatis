@@ -36,6 +36,36 @@
       "relation": "The llama.cpp change that introduced k-quants such as Q4_K, the format family used for these runs."
     }
   ],
+  "smart-enough-calculator": [
+    {
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "outlet": "Schick et al., arXiv",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2302.04761",
+      "relation": "The paper that asked whether a language model can learn when to call a tool such as a calculator, which is the same question as this tiny run."
+    },
+    {
+      "title": "Ollama tool support",
+      "outlet": "Ollama blog",
+      "year": 2024,
+      "url": "https://ollama.com/blog/tool-support",
+      "relation": "Ollama's write-up of tool calling, the local runner and feature I used for the calculator arm."
+    },
+    {
+      "title": "Tool calling",
+      "outlet": "Ollama docs",
+      "year": 2026,
+      "url": "https://docs.ollama.com/capabilities/tool-calling",
+      "relation": "Current Ollama notes on which models can call tools, matching the Gemma arms that stayed N/A here."
+    },
+    {
+      "title": "Berkeley Function Calling Leaderboard",
+      "outlet": "UC Berkeley Gorilla",
+      "year": 2024,
+      "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+      "relation": "A public leaderboard for function calling. This 10-prompt notebook check is far smaller than that suite."
+    }
+  ],
   "matchups": [
     {
       "title": "Refusal in Language Models Is Mediated by a Single Direction",

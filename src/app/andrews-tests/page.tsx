@@ -8,6 +8,7 @@ import { WinnerBadge } from "@/components/WinnerBadge";
 import { SITE_PHOTOS } from "@/data/site-photos";
 import { formatNum } from "@/lib/format";
 import { loadOwnerTests } from "@/lib/owner-tests";
+import { loadQuickLook1 } from "@/lib/quicklook";
 
 export const metadata: Metadata = {
   title: "Andrew's own tests",
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
 
 export default function AndrewsTestsPage() {
   const tests = loadOwnerTests();
+  const quickLook = loadQuickLook1();
   return (
     <main id="main" className="wrap flex flex-1 flex-col gap-12 py-12">
       <section>
@@ -44,6 +46,33 @@ export default function AndrewsTestsPage() {
         </p>
       </section>
       <div className="grid gap-4">
+        <Card className="gap-3 py-5">
+          <div className="px-5 max-md:px-0">
+            <figure className="overflow-hidden rounded-2xl border border-line">
+              <SitePhoto
+                photo={SITE_PHOTOS.macMini}
+                sizes="(max-width: 767px) 100vw, 1080px"
+                className="feature-photo"
+              />
+            </figure>
+            <div className="mt-4">
+              <ChartImage slug="smart-enough-calculator" />
+            </div>
+          </div>
+          <p className="px-5 font-mono text-xs uppercase tracking-wider text-muted">
+            {quickLook.tested_on} · 10 prompts · {quickLook.subtitle}
+          </p>
+          <h2 className="px-5 section-title">{quickLook.title}</h2>
+          <p className="px-5 text-base leading-7 text-text-secondary">
+            Same 2018 Mac mini, CPU only. llama3.2:3b went from 1/10 to 5/10 with a calculator.
+            qwen3.5:4b went from 8/10 to 5/10. Gemma 3 had no tool support in Ollama.
+          </p>
+          <p className="px-5">
+            <Button asChild>
+              <Link href="/andrews-tests/smart-enough-calculator">Open the write-up</Link>
+            </Button>
+          </p>
+        </Card>
         {tests.map((test) => {
           const nine = test.runs.filter((run) => run.comparison_group === "original-nine");
           const winner = [...nine].sort(

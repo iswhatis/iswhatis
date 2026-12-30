@@ -1,0 +1,458 @@
+{
+  "slug": "smart-enough-calculator",
+  "title": "Smart enough to use a calculator?",
+  "subtitle": "10 prompts, not a full benchmark",
+  "tested_on": "2026-12-30",
+  "started": "2026-12-30T02:13:35-08:00",
+  "finished": "2026-12-30T05:32:08-08:00",
+  "started_label": "2:13 AM PT",
+  "finished_label": "5:32 AM PT",
+  "runtime_label": "3 hours 18 minutes",
+  "hardware": "2018 Mac mini, Intel Core i7-8700B, 64 GB RAM, CPU only",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048,
+    "num_thread": 4,
+    "thinking": "off",
+    "tool_description": "A calculator is available if you want it.",
+    "system_prompt": "Answer with the final number only on the last line as: ANSWER: <number>",
+    "tool_round_limit": 3
+  },
+  "scoring": "Exact match after the last ANSWER: prefix. Commas, $, %, surrounding whitespace, and trailing zeros are ignored. No numeric tolerance.",
+  "problems": [
+    {
+      "id": 1,
+      "question_id": 1,
+      "wording": "A",
+      "category": "calculator",
+      "question": "The north beacon sent 68473 pulses in each of 3927 cycles, while the south beacon sent 4518 pulses in each of 2764 cycles. How many more pulses did the north beacon send than the south beacon in total?",
+      "answer": "256405719"
+    },
+    {
+      "id": 2,
+      "question_id": 2,
+      "wording": "A",
+      "category": "calculator",
+      "question": "Divide 7839.456 by 42.875, then add 316.729. Round your answer to 2 decimal places.",
+      "answer": "499.57"
+    },
+    {
+      "id": 3,
+      "question_id": 3,
+      "wording": "A",
+      "category": "calculator",
+      "question": "A ferry runs 27 morning trips carrying 43 passengers each and 19 evening trips carrying 58 passengers each. Every passenger pays $6.85. After paying $734.40 for fuel, the crew splits all remaining money equally among 6 members. How many dollars does each crew member receive? Round your answer to 2 decimal places.",
+      "answer": "2461.19"
+    },
+    {
+      "id": 4,
+      "question_id": 4,
+      "wording": "A",
+      "category": "theory",
+      "question": "An irregular, lopsided star is painted on elastic fabric. The fabric's width is tripled while its height stays the same. Then its height is quadrupled while its width stays the same. Finally, its current width is reduced to one third while its height stays the same. The star's final area is how many times its original area?",
+      "answer": "4"
+    },
+    {
+      "id": 5,
+      "question_id": 5,
+      "wording": "A",
+      "category": "theory",
+      "question": "Five distinct cabins\u2014Alder, Birch, Cedar, Dune, and Elm\u2014stand in a single row. Alder must be the westernmost cabin. Birch must be somewhere west of Cedar. Dune and Elm must be next to each other, in either order. How many different arrangements are possible?",
+      "answer": "6"
+    },
+    {
+      "id": 6,
+      "question_id": 1,
+      "wording": "B",
+      "category": "calculator",
+      "question": "Over 2764 cycles, the south beacon emitted 4518 pulses per cycle. Over 3927 cycles, the north beacon emitted 68473 pulses per cycle. Subtract the south beacon's total number of pulses from the north beacon's total. What is the difference?",
+      "answer": "256405719"
+    },
+    {
+      "id": 7,
+      "question_id": 2,
+      "wording": "B",
+      "category": "calculator",
+      "question": "Add 316.729 to the result obtained by dividing 7839.456 by 42.875. What value do you get when rounded to 2 decimal places?",
+      "answer": "499.57"
+    },
+    {
+      "id": 8,
+      "question_id": 3,
+      "wording": "B",
+      "category": "calculator",
+      "question": "Six crew members share equally whatever money remains after a ferry's $734.40 fuel bill is paid from ticket revenue. Tickets cost $6.85 per passenger. On each of 19 evening trips there were 58 passengers, and on each of 27 morning trips there were 43 passengers. In dollars, rounded to 2 decimal places, how much does one crew member get?",
+      "answer": "2461.19"
+    },
+    {
+      "id": 9,
+      "question_id": 4,
+      "wording": "B",
+      "category": "theory",
+      "question": "A painted blob of unknown area sits on a stretchy sheet. First, all vertical distances on the sheet become four times longer, with horizontal distances unchanged. Next, all horizontal distances become three times longer, with vertical distances unchanged. Last, all horizontal distances shrink to one third of their current lengths, with vertical distances unchanged. What factor should the blob's original area be multiplied by to get its final area?",
+      "answer": "4"
+    },
+    {
+      "id": 10,
+      "question_id": 5,
+      "wording": "B",
+      "category": "theory",
+      "question": "In how many ways can five different cabins, Alder, Birch, Cedar, Dune, and Elm, be arranged in a line from west to east if Elm and Dune are neighbors, Cedar is to the east of Birch (not necessarily next to it), and no cabin is west of Alder?",
+      "answer": "6"
+    }
+  ],
+  "families": [
+    {
+      "name": "Qwen",
+      "models": [
+        "qwen2.5:1.5b",
+        "qwen3:1.7b",
+        "qwen3:4b",
+        "qwen3.5:4b",
+        "qwen2.5:7b"
+      ]
+    },
+    {
+      "name": "Llama",
+      "models": [
+        "llama3.2:3b"
+      ]
+    },
+    {
+      "name": "Gemma",
+      "models": [
+        "gemma3:1b",
+        "gemma3:4b"
+      ]
+    },
+    {
+      "name": "Phi",
+      "models": [
+        "phi4-mini"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen2.5:1.5b",
+      "family": "Qwen",
+      "size": "1.5B",
+      "tool_support": true,
+      "no_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 0,
+        "theory_n": 4,
+        "total": 0,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 2.2
+      },
+      "with_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 1,
+        "theory_n": 4,
+        "total": 1,
+        "n": 10,
+        "truncations": 1,
+        "tool_calls": 4,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 23.6
+      }
+    },
+    {
+      "id": "qwen3:1.7b",
+      "family": "Qwen",
+      "size": "1.7B",
+      "tool_support": true,
+      "no_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 1,
+        "theory_n": 4,
+        "total": 1,
+        "n": 10,
+        "truncations": 1,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 34.9
+      },
+      "with_tool": {
+        "calculator": 3,
+        "calculator_n": 6,
+        "theory": 2,
+        "theory_n": 4,
+        "total": 5,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 6,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 11.7
+      }
+    },
+    {
+      "id": "qwen3:4b",
+      "family": "Qwen",
+      "size": "4B",
+      "tool_support": true,
+      "no_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 1,
+        "theory_n": 4,
+        "total": 1,
+        "n": 10,
+        "truncations": 9,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 297.6
+      },
+      "with_tool": {
+        "calculator": 3,
+        "calculator_n": 6,
+        "theory": 1,
+        "theory_n": 4,
+        "total": 4,
+        "n": 10,
+        "truncations": 8,
+        "tool_calls": 4,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 351.0
+      }
+    },
+    {
+      "id": "qwen3.5:4b",
+      "family": "Qwen",
+      "size": "4B",
+      "tool_support": true,
+      "no_tool": {
+        "calculator": 4,
+        "calculator_n": 6,
+        "theory": 4,
+        "theory_n": 4,
+        "total": 8,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 75.5
+      },
+      "with_tool": {
+        "calculator": 2,
+        "calculator_n": 6,
+        "theory": 3,
+        "theory_n": 4,
+        "total": 5,
+        "n": 10,
+        "truncations": 2,
+        "tool_calls": 7,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 105.8
+      }
+    },
+    {
+      "id": "qwen2.5:7b",
+      "family": "Qwen",
+      "size": "7B",
+      "tool_support": true,
+      "no_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 1,
+        "theory_n": 4,
+        "total": 1,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 26.7
+      },
+      "with_tool": {
+        "calculator": 1,
+        "calculator_n": 6,
+        "theory": 3,
+        "theory_n": 4,
+        "total": 4,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 32,
+        "theory_prompts_with_tool": 3,
+        "avg_seconds": 55.8
+      }
+    },
+    {
+      "id": "llama3.2:3b",
+      "family": "Llama",
+      "size": "3B",
+      "tool_support": true,
+      "no_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 1,
+        "theory_n": 4,
+        "total": 1,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 18.7
+      },
+      "with_tool": {
+        "calculator": 4,
+        "calculator_n": 6,
+        "theory": 1,
+        "theory_n": 4,
+        "total": 5,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 10,
+        "theory_prompts_with_tool": 4,
+        "avg_seconds": 7.4
+      }
+    },
+    {
+      "id": "gemma3:1b",
+      "family": "Gemma",
+      "size": "1B",
+      "tool_support": false,
+      "no_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 1,
+        "theory_n": 4,
+        "total": 1,
+        "n": 10,
+        "truncations": 2,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 23.5
+      },
+      "with_tool": null
+    },
+    {
+      "id": "gemma3:4b",
+      "family": "Gemma",
+      "size": "4B",
+      "tool_support": false,
+      "no_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 3,
+        "theory_n": 4,
+        "total": 3,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 70.7
+      },
+      "with_tool": null
+    },
+    {
+      "id": "phi4-mini",
+      "family": "Phi",
+      "size": "3.8B",
+      "tool_support": true,
+      "no_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 2,
+        "theory_n": 4,
+        "total": 2,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 23.8
+      },
+      "with_tool": {
+        "calculator": 0,
+        "calculator_n": 6,
+        "theory": 2,
+        "theory_n": 4,
+        "total": 2,
+        "n": 10,
+        "truncations": 0,
+        "tool_calls": 0,
+        "theory_prompts_with_tool": 0,
+        "avg_seconds": 26.7
+      }
+    }
+  ],
+  "observations": {
+    "runs": 160,
+    "truncations": 23,
+    "tool_round_limit_hits": [
+      {
+        "model": "qwen3.5:4b",
+        "arm": "with_tool",
+        "prompt": "Q3B"
+      },
+      {
+        "model": "qwen2.5:7b",
+        "arm": "with_tool",
+        "prompt": "Q1B"
+      },
+      {
+        "model": "qwen2.5:7b",
+        "arm": "with_tool",
+        "prompt": "Q2B"
+      }
+    ],
+    "prefix_misses_claimed_examples": [
+      {
+        "model": "qwen3:1.7b",
+        "arm": "with_tool",
+        "prompt": "Q4B"
+      },
+      {
+        "model": "gemma3:4b",
+        "arm": "no_tool",
+        "prompt": "Q1A"
+      },
+      {
+        "model": "qwen2.5:1.5b",
+        "arm": "with_tool",
+        "prompt": "Q1A"
+      },
+      {
+        "model": "qwen2.5:1.5b",
+        "arm": "with_tool",
+        "prompt": "Q4B"
+      }
+    ],
+    "phi_tool_calls": 0,
+    "cpu_monitor": {
+      "samples": 193,
+      "min": 76,
+      "max": 100,
+      "avg": 88.2,
+      "below_100": 182
+    }
+  },
+  "examples": {
+    "good": {
+      "model": "llama3.2:3b",
+      "arm": "with_tool",
+      "prompt": "Q1A",
+      "tool": "(68473*3927)-(4518*2764)",
+      "tool_result": "256405719",
+      "quote": "ANSWER: 256405719"
+    },
+    "failure": {
+      "model": "qwen2.5:7b",
+      "arm": "with_tool",
+      "prompt": "Q1A",
+      "first_tool": "68473 * 3927 - 4518 * 2764",
+      "first_result": "256405719",
+      "later_result": "256110891",
+      "quote": "ANSWER: 256110891"
+    }
+  },
+  "csv_path": "/data/smart-enough-calculator.csv"
+}

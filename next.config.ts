@@ -8,7 +8,9 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: "/**", search: "" },
       { pathname: "/charts/**", search: "?v=20261230a" },
+      { pathname: "/charts/**", search: "?v=20261230b" },
       { pathname: "/hero/**", search: "?v=20261230a" },
+      { pathname: "/hero/**", search: "?v=20261230b" },
       { pathname: "/photos/**", search: "" },
     ],
   },
