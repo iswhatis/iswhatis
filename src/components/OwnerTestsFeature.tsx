@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ChartImage } from "@/components/ChartImage";
 import { MiniBar } from "@/components/MiniBar";
+import { SitePhoto } from "@/components/SitePhoto";
 import { VariantBadge } from "@/components/VariantBadge";
 import { WinnerBadge } from "@/components/WinnerBadge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { SITE_PHOTOS } from "@/data/site-photos";
 import { formatNum } from "@/lib/format";
 import { loadOwnerTests } from "@/lib/owner-tests";
 
@@ -31,8 +33,18 @@ export function OwnerTestsFeature() {
           happened.
         </p>
       </div>
+      <div className="px-4 pt-4 sm:px-6">
+        <figure className="overflow-hidden rounded-2xl border border-line">
+          <SitePhoto
+            photo={SITE_PHOTOS.macMini}
+            sizes="(max-width: 767px) 100vw, 1080px"
+            fetchPriority="low"
+            className="feature-photo"
+          />
+        </figure>
+      </div>
       <div className="chart-bleed px-4 pt-4 sm:px-6">
-        <ChartImage slug="mac-mini" />
+        <ChartImage slug="mac-mini" fetchPriority="low" />
       </div>
       <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div>

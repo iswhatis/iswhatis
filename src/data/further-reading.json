@@ -1,0 +1,76 @@
+{
+  "mac-mini-2018": [
+    {
+      "title": "llama.cpp",
+      "outlet": "ggml-org / GitHub",
+      "year": 2023,
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "relation": "The C/C++ inference runtime built to run models locally on a wide range of hardware, including machines like this one."
+    },
+    {
+      "title": "Ollama",
+      "outlet": "Ollama / GitHub",
+      "year": 2023,
+      "url": "https://github.com/ollama/ollama",
+      "relation": "The local runner named in this write-up; the project is built to run models on your own machine."
+    },
+    {
+      "title": "Quantize README: Q4_K_M sizes",
+      "outlet": "llama.cpp",
+      "year": 2023,
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+      "relation": "Shows Q4_K_M shrinking a Llama 3.1 8B file from 32.1 GB to 4.9 GB, which is why these compact files fit older machines."
+    },
+    {
+      "title": "GGUF quantization types",
+      "outlet": "Hugging Face Hub docs",
+      "year": 2024,
+      "url": "https://huggingface.co/docs/hub/gguf",
+      "relation": "Lists Q4_K as a 4-bit k-quant, the family behind the Q4_K_M files used in these runs."
+    },
+    {
+      "title": "k-quants",
+      "outlet": "llama.cpp pull request #1684",
+      "year": 2023,
+      "url": "https://github.com/ggml-org/llama.cpp/pull/1684",
+      "relation": "The llama.cpp change that introduced k-quants such as Q4_K, the format family used for these runs."
+    }
+  ],
+  "matchups": [
+    {
+      "title": "Refusal in Language Models Is Mediated by a Single Direction",
+      "outlet": "Arditi et al., arXiv",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2406.11717",
+      "relation": "The original paper behind refusal-direction edits: erasing one direction can stop a model from refusing."
+    },
+    {
+      "title": "Heretic",
+      "outlet": "p-e-w / GitHub",
+      "year": 2025,
+      "url": "https://github.com/p-e-w/heretic",
+      "relation": "The tool behind the Heretic models on this page; it applies directional ablation, also called abliteration."
+    },
+    {
+      "title": "Uncensor any LLM with abliteration",
+      "outlet": "Maxime Labonne, Hugging Face",
+      "year": 2024,
+      "url": "https://huggingface.co/blog/mlabonne/abliteration",
+      "relation": "A plain walkthrough of finding a refusal direction and editing weights so the model stops refusing."
+    },
+    {
+      "title": "abliterator",
+      "outlet": "FailSpy / GitHub",
+      "year": 2024,
+      "url": "https://github.com/FailSpy/abliterator",
+      "relation": "An early open library for picking, testing, and applying a refusal direction to a model."
+    },
+    {
+      "title": "Refusal in LLMs is mediated by a single direction",
+      "outlet": "LessWrong",
+      "year": 2024,
+      "url": "https://www.lesswrong.com/posts/jGuXSZgv6qfdhMCuJ/refusal-in-llms-is-mediated-by-a-single-direction",
+      "relation": "The authors' public write-up of the same refusal-direction finding, useful if the paper feels dense."
+    }
+  ]
+}

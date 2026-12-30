@@ -2,7 +2,9 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { MiniBar } from "@/components/MiniBar";
+import { SitePhoto } from "@/components/SitePhoto";
 import { Button } from "@/components/ui/button";
+import { DEVICE_TILES } from "@/data/site-photos";
 import { formatNum } from "@/lib/format";
 import { VARIANT_FILTERS, type Entry, type SortKey, type VariantFilter } from "@/lib/types";
 import { variantFilterToType, variantLabel } from "@/lib/variants";
@@ -122,6 +124,25 @@ export function BenchmarkExplorer({ entries }: { entries: Entry[] }) {
           Filter by device, or by stock, barebones, abliterated, Heretic, and uncensored
           variants. These are sourced measurements, not guesses.
         </p>
+      </div>
+
+      <div className="device-tiles">
+        {DEVICE_TILES.map((tile) => (
+          <button
+            key={tile.id}
+            type="button"
+            className={`device-tile ${device === tile.filter ? "is-active" : ""}`}
+            aria-pressed={device === tile.filter}
+            onClick={() => setDevice(tile.filter)}
+          >
+            <SitePhoto
+              photo={{ ...tile.photo, alt: "" }}
+              sizes="(max-width: 639px) 50vw, 240px"
+              className="device-tile-img"
+            />
+            <span>{tile.label}</span>
+          </button>
+        ))}
       </div>
 
       <div className="flex flex-wrap gap-2">

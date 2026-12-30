@@ -4,8 +4,9 @@ import { AboutNote } from "@/components/AboutNote";
 import { Glossary } from "@/components/Glossary";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ResponsiveChart } from "@/components/ChartImage";
-import { HERO_IMAGE } from "@/lib/hero";
+import { ChartImage } from "@/components/ChartImage";
+import { SitePhoto } from "@/components/SitePhoto";
+import { SITE_PHOTOS } from "@/data/site-photos";
 import { BenchmarkExplorer } from "@/components/BenchmarkExplorer";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { OwnerTestsFeature } from "@/components/OwnerTestsFeature";
@@ -56,21 +57,26 @@ export default function HomePage() {
             {fallbackEntries.length} verified runs
           </p>
         </div>
-        <div className="grid gap-3">
-          <ResponsiveChart
-            desktopSrc={HERO_IMAGE.src}
-            mobileSrc={HERO_IMAGE.mobileSrc}
-            alt={HERO_IMAGE.alt}
-            priority
-            className="overflow-hidden rounded-2xl border border-line"
+        <div className="hero-photo">
+          <SitePhoto
+            photo={SITE_PHOTOS.macMini}
+            preload
+            quality={60}
+            sizes="(max-width: 899px) calc(100vw - 32px), 560px"
+            className="hero-photo-img"
           />
-          <Card className="gap-1 py-4">
+          <Card className="hero-photo-card gap-1 py-4">
             <p className="px-5 text-base text-text-secondary">2018 Mac mini, no GPU</p>
-            <p className="px-5 font-mono text-base tabular whitespace-nowrap text-accent sm:text-lg">
+            <p className="px-5 font-mono text-base tabular text-accent sm:text-lg">
               qwen3.5:4b · 4.75/5 · 7.96 tok/s
             </p>
           </Card>
         </div>
+      </section>
+
+      <section className="space-y-3">
+        <p className="kicker">The short version</p>
+        <ChartImage slug="mac-mini" fetchPriority="low" />
       </section>
 
       <OwnerTestsFeature />

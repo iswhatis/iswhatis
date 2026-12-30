@@ -15,5 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://iswhatis.org/matchups", lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: "https://iswhatis.org/submit", lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: "https://iswhatis.org/sponsor", lastModified, changeFrequency: "weekly", priority: 0.5 },
+    { url: "https://iswhatis.org/credits", lastModified, changeFrequency: "monthly", priority: 0.3 },
   ];
 }

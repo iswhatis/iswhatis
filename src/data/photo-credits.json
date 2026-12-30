@@ -1,0 +1,71 @@
+{
+  "note": "Openly licensed photos used on IsWhatIs. Each file was resized to about 1200px wide, converted to WebP and AVIF, and stripped of EXIF and location data.",
+  "photos": [
+    {
+      "id": "mac-mini-2018",
+      "title": "2018 Mac mini on a wooden table",
+      "file": "/photos/mac-mini-2018.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mac_Mini_(2018).jpg",
+      "author": "Derorgmas",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Derorgmas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized, converted to WebP and AVIF, and stripped of metadata."
+    },
+    {
+      "id": "iphone",
+      "title": "A white iPhone 13 held in one hand",
+      "file": "/photos/iphone.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:IPhone_13.jpg",
+      "author": "Kskhh",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Kskhh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized, converted to WebP and AVIF, and stripped of metadata."
+    },
+    {
+      "id": "raspberry-pi-5",
+      "title": "Raspberry Pi 5 board, top view",
+      "file": "/photos/raspberry-pi-5.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_SBC.jpg",
+      "author": "SimonWaldherr",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:SimonWaldherr",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Resized, converted to WebP and AVIF, and stripped of metadata."
+    },
+    {
+      "id": "macbook-air",
+      "title": "A 13-inch MacBook Air open on a wooden desk",
+      "file": "/photos/macbook-air.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg",
+      "author": "AzureSaturn",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:AzureSaturn",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Resized, converted to WebP and AVIF, and stripped of metadata."
+    },
+    {
+      "id": "mini-pc",
+      "title": "Intel NUC mini PC, front three-quarter view",
+      "file": "/photos/mini-pc.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel_NUC8.jpg",
+      "author": "Laserlicht",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Laserlicht",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized, converted to WebP and AVIF, and stripped of metadata."
+    },
+    {
+      "id": "desk-setup",
+      "title": "A laptop, phone, notebook, and coffee on a wooden desk",
+      "file": "/photos/desk-setup.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Late_2010_MacBook_Air.jpg",
+      "author": "Alejandro Escamilla",
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Late_2010_MacBook_Air.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Resized, converted to WebP and AVIF, and stripped of metadata."
+    }
+  ]
+}

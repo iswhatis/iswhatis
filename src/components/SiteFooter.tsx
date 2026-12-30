@@ -25,6 +25,9 @@ export function SiteFooter() {
           <Link href="/sponsor" className="nav-link">
             Sponsor
           </Link>
+          <Link href="/credits" className="nav-link">
+            Photo credits
+          </Link>
         </nav>
         <p className="font-mono text-xs tabular text-muted">{count} verified runs · under 10B</p>
       </div>
