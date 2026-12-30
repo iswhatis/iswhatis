@@ -19,7 +19,7 @@ SECONDARY = "#d5dce8"
 MUTED = "#a8b4c6"
 ACCENT = "#3dff9a"
 ACCENT_SOFT = "#9dffd0"
-SPEED = "#6d7c94"
+SPEED = "#c5d6cc"
 SCORE = "#d5dce8"
 BAR = "#3a465c"
 LOSE = "#ff8a9a"
@@ -127,8 +127,8 @@ def mac_mini(width: int, height: int) -> Image.Image:
     )
     legend_y = 24 + title_size + sub_size + 22
     legend_face = font("Inter-SemiBold.ttf", legend_size)
-    next_x = legend_item(draw, 36, legend_y, "Speed (tok/s)", SPEED, 10, legend_face)
-    legend_item(draw, next_x, legend_y - 4, "Practical score (/5)", SCORE, 22, legend_face)
+    next_x = legend_item(draw, 36, legend_y, "Speed (tok/s)", SPEED, 16, legend_face)
+    legend_item(draw, next_x, legend_y - 2, "Practical score (/5)", SCORE, 20, legend_face)
     max_tok = max(row["tokens_per_sec"] for row in runs)
     note = f"Speed bars: 0 to {fmt(max_tok)} tok/s. Practical bars: 0 to 5. Each bar uses its own scale."
     note_y = legend_y + legend_size + 16
@@ -145,8 +145,8 @@ def mac_mini(width: int, height: int) -> Image.Image:
     chart_left = 36 + label_w
     chart_right = width - 36 - value_w
     bar_area = max(80, chart_right - chart_left)
-    speed_h = 10 if square else 10
-    score_h = 22 if square else 20
+    speed_h = 16
+    score_h = 20
 
     for index, row in enumerate(runs):
         y = top + index * row_h
@@ -158,9 +158,9 @@ def mac_mini(width: int, height: int) -> Image.Image:
         prac_w = max(12, int(bar_area * (row["practical_score"] / 5)))
         speed_fill = ACCENT_SOFT if highlight else SPEED
         score_fill = ACCENT if highlight else SCORE
-        speed_y = y + 10
-        score_y = speed_y + speed_h + 8
-        draw.rounded_rectangle((chart_left, speed_y, chart_left + tok_w, speed_y + speed_h), 5, fill=speed_fill)
+        speed_y = y + 8
+        score_y = speed_y + speed_h + 6
+        draw.rounded_rectangle((chart_left, speed_y, chart_left + tok_w, speed_y + speed_h), 6, fill=speed_fill)
         draw.rounded_rectangle((chart_left, score_y, chart_left + prac_w, score_y + score_h), 7, fill=score_fill)
         value = f"{fmt(row['tokens_per_sec'])} tok/s · {fmt(row['practical_score'])}/5"
         draw.text((chart_right + 12, y + 14), value, font=value_face, fill=TEXT)

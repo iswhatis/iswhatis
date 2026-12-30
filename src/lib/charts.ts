@@ -1,4 +1,4 @@
-export const CHART_VERSION = "20261229d";
+export const CHART_VERSION = "20261230a";
 
 export const CHARTS = {
   "mac-mini": {

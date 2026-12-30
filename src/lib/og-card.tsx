@@ -37,7 +37,14 @@ export function OgCard({
   label: string;
   width: number;
   height: number;
-  bars?: { label: string; value: string; width: number; tone: "win" | "lose" | "mid" }[];
+  bars?: {
+    label: string;
+    value: string;
+    width: number;
+    tone: "win" | "lose" | "mid";
+    speedWidth?: number;
+    speedValue?: string;
+  }[];
   legend?: string;
 }) {
   return (
@@ -98,16 +105,27 @@ export function OgCard({
               <div style={{ fontSize: 18, color: "#a8b4c6" }}>{legend}</div>
             ) : null}
             {bars.map((bar) => (
-              <div key={bar.label} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <div key={bar.label} style={{ display: "flex", flexDirection: "column", gap: 5 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#d5dce8" }}>
                   <span>{bar.label}</span>
-                  <span>{bar.value}</span>
+                  <span>{bar.speedValue ? `${bar.speedValue} · ${bar.value}` : bar.value}</span>
                 </div>
-                <div style={{ display: "flex", height: 14, background: "#121722", borderRadius: 8 }}>
+                {bar.speedWidth != null ? (
+                  <div style={{ display: "flex", height: 12, background: "#121722", borderRadius: 8 }}>
+                    <div
+                      style={{
+                        width: `${Math.max(bar.speedWidth, 8)}%`,
+                        background: bar.tone === "win" ? "#9dffd0" : "#c5d6cc",
+                        borderRadius: 8,
+                      }}
+                    />
+                  </div>
+                ) : null}
+                <div style={{ display: "flex", height: bar.speedWidth != null ? 16 : 14, background: "#121722", borderRadius: 8 }}>
                   <div
                     style={{
                       width: `${Math.max(bar.width, 8)}%`,
-                      background: bar.tone === "win" ? "#3dff9a" : bar.tone === "lose" ? "#ff8a9a" : "#a8b4c6",
+                      background: bar.tone === "win" ? "#3dff9a" : bar.tone === "lose" ? "#ff8a9a" : "#d5dce8",
                       borderRadius: 8,
                     }}
                   />
@@ -129,7 +147,14 @@ export async function renderOgImage(input: {
   label: string;
   width?: number;
   height?: number;
-  bars?: { label: string; value: string; width: number; tone: "win" | "lose" | "mid" }[];
+  bars?: {
+    label: string;
+    value: string;
+    width: number;
+    tone: "win" | "lose" | "mid";
+    speedWidth?: number;
+    speedValue?: string;
+  }[];
   legend?: string;
 }) {
   const width = input.width ?? OG_SIZE.width;
