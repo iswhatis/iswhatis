@@ -5,7 +5,7 @@
       "outlet": "ggml-org / GitHub",
       "year": 2023,
       "url": "https://github.com/ggml-org/llama.cpp",
-      "relation": "The C/C++ runtime behind a lot of local CPU runs, including the kind of machine in this write-up."
+      "relation": "The C/C++ inference runtime built to run models locally on a wide range of hardware, including machines like this one."
     },
     {
       "title": "Ollama",

@@ -44,7 +44,7 @@ export default function MatchupsPage() {
           on this page and never enter the hardware speed table.
         </p>
         <div className="mt-6 grid gap-4">
-          <ChartImage slug="heretic-refusals" />
+          <ChartImage slug="heretic-refusals" fetchPriority="high" />
           <p className="text-sm leading-6 text-muted">
             Source:{" "}
             <SourceLink href="https://huggingface.co/heretic-org/Qwen3-4B-Instruct-2507-heretic">

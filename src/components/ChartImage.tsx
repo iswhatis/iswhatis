@@ -6,15 +6,24 @@ export function ResponsiveChart({
   mobileSrc,
   alt,
   priority = false,
+  fetchPriority,
   className = "",
 }: {
   desktopSrc: string;
   mobileSrc: string;
   alt: string;
   priority?: boolean;
+  fetchPriority?: "high" | "low" | "auto";
   className?: string;
 }) {
-  const common = { alt, sizes: "(max-width: 767px) 100vw, 1120px", priority };
+  const eager = priority || fetchPriority === "high";
+  const common = {
+    alt,
+    sizes: "(max-width: 767px) 100vw, 1120px",
+    priority,
+    fetchPriority,
+    loading: eager ? ("eager" as const) : undefined,
+  };
   const {
     props: { srcSet: mobile },
   } = getImageProps({
@@ -44,9 +53,11 @@ export function ResponsiveChart({
 export function ChartImage({
   slug,
   priority = false,
+  fetchPriority,
 }: {
   slug: ChartSlug;
   priority?: boolean;
+  fetchPriority?: "high" | "low" | "auto";
 }) {
   const chart = CHARTS[slug];
   return (
@@ -56,6 +67,7 @@ export function ChartImage({
         mobileSrc={chartSrc(slug, true)}
         alt={chart.alt}
         priority={priority}
+        fetchPriority={fetchPriority}
       />
     </figure>
   );

@@ -193,6 +193,7 @@ export default async function OwnerTestPage({
           <figure className="mt-6 overflow-hidden rounded-2xl border border-line">
             <SitePhoto
               photo={SITE_PHOTOS.macMini}
+              preload
               sizes="(max-width: 767px) 100vw, 1120px"
               className="writeup-photo"
             />
