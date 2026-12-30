@@ -785,6 +785,18 @@ h3 {
   height: auto;
 }
 
+.source-link-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.source-link-url {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
 .about-photo {
   min-height: 280px;
   height: 100%;

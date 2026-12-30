@@ -38,12 +38,13 @@ export function OwnerTestsFeature() {
           <SitePhoto
             photo={SITE_PHOTOS.macMini}
             sizes="(max-width: 767px) 100vw, 1080px"
+            fetchPriority="low"
             className="feature-photo"
           />
         </figure>
       </div>
       <div className="chart-bleed px-4 pt-4 sm:px-6">
-        <ChartImage slug="mac-mini" />
+        <ChartImage slug="mac-mini" fetchPriority="low" />
       </div>
       <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div>

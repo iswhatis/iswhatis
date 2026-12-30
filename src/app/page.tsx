@@ -61,7 +61,8 @@ export default function HomePage() {
           <SitePhoto
             photo={SITE_PHOTOS.macMini}
             preload
-            sizes="(max-width: 899px) 100vw, 560px"
+            quality={60}
+            sizes="(max-width: 899px) calc(100vw - 32px), 560px"
             className="hero-photo-img"
           />
           <Card className="hero-photo-card gap-1 py-4">
@@ -75,7 +76,7 @@ export default function HomePage() {
 
       <section className="space-y-3">
         <p className="kicker">The short version</p>
-        <ChartImage slug="mac-mini" />
+        <ChartImage slug="mac-mini" fetchPriority="low" />
       </section>
 
       <OwnerTestsFeature />

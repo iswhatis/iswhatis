@@ -5,11 +5,15 @@ export function SitePhoto({
   photo,
   preload = false,
   sizes,
+  quality,
+  fetchPriority,
   className = "",
 }: {
   photo: SitePhotoData;
   preload?: boolean;
   sizes: string;
+  quality?: number;
+  fetchPriority?: "high" | "low" | "auto";
   className?: string;
 }) {
   return (
@@ -19,8 +23,9 @@ export function SitePhoto({
       width={photo.width}
       height={photo.height}
       sizes={sizes}
+      quality={quality}
       preload={preload}
-      fetchPriority={preload ? "high" : undefined}
+      fetchPriority={preload ? "high" : fetchPriority}
       className={className}
     />
   );
