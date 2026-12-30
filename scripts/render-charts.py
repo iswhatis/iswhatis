@@ -283,13 +283,13 @@ def quick_look_1(width: int, height: int) -> Image.Image:
 
     draw.text(
         (36, 22),
-        "Do small models know when to use a calculator?",
+        "Smart enough to use a calculator?",
         font=font("Inter-Bold.ttf", title_size),
         fill=TEXT,
     )
     draw.text(
         (36, 22 + title_size + 8),
-        "Quick Look #1  ·  10 prompts, not a full benchmark",
+        "10 prompts, not a full benchmark",
         font=font("Inter-Regular.ttf", sub_size),
         fill=SECONDARY,
     )
@@ -373,9 +373,9 @@ def main() -> None:
         save(renderer(1600, 900), stem)
         save(renderer(1200, 1200), f"{stem}-square")
         print(stem, "rendered")
-    save(quick_look_1(1600, 900), "quick-look-1")
-    save(quick_look_1(1080, 1080), "quick-look-1-square")
-    print("quick-look-1 rendered")
+    save(quick_look_1(1600, 900), "smart-enough-calculator")
+    save(quick_look_1(1080, 1080), "smart-enough-calculator-square")
+    print("smart-enough-calculator rendered")
 
 
 if __name__ == "__main__":

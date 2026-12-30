@@ -36,7 +36,7 @@
       "relation": "The llama.cpp change that introduced k-quants such as Q4_K, the format family used for these runs."
     }
   ],
-  "quick-look-1": [
+  "smart-enough-calculator": [
     {
       "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
       "outlet": "Schick et al., arXiv",
@@ -63,7 +63,7 @@
       "outlet": "UC Berkeley Gorilla",
       "year": 2024,
       "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
-      "relation": "A public leaderboard for function calling. This Quick Look is a 10-prompt notebook check, far smaller than that suite."
+      "relation": "A public leaderboard for function calling. This 10-prompt notebook check is far smaller than that suite."
     }
   ],
   "matchups": [

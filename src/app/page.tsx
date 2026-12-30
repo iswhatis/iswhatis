@@ -47,7 +47,7 @@ export default function HomePage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild>
-              <Link href="/andrews-tests/quick-look-1">See my latest Quick Look</Link>
+              <Link href="/andrews-tests/smart-enough-calculator">See my latest test</Link>
             </Button>
             <Button asChild variant="secondary">
               <a href="#matcher">Find a run for my device</a>

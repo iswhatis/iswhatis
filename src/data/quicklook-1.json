@@ -1,6 +1,6 @@
 {
-  "slug": "quick-look-1",
-  "title": "IsWhatIs Quick Look #1: Do small LLMs know when to use a calculator?",
+  "slug": "smart-enough-calculator",
+  "title": "Smart enough to use a calculator?",
   "subtitle": "10 prompts, not a full benchmark",
   "tested_on": "2026-12-30",
   "started": "2026-12-30T02:13:35-08:00",
@@ -454,5 +454,5 @@
       "quote": "ANSWER: 256110891"
     }
   },
-  "csv_path": "/data/quick-look-1.csv"
+  "csv_path": "/data/smart-enough-calculator.csv"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Quick Look #1 page data from the M.I.N.D. raw run.
+"""Build calculator-test page data from the M.I.N.D. raw run.
 
 Scoring: last 'ANSWER:' occurrence, rest of that line. Normalize commas, $, %,
 surrounding whitespace, and trailing zeros. Exact match. Prefix required.
@@ -23,7 +23,7 @@ PROBLEMS_CANDIDATES = [
     ROOT / "data-src" / "2026-12-30-problems.json",
 ]
 OUT_JSON = ROOT / "src" / "data" / "quicklook-1.json"
-OUT_CSV = ROOT / "public" / "data" / "quick-look-1.csv"
+OUT_CSV = ROOT / "public" / "data" / "smart-enough-calculator.csv"
 
 FAMILIES = [
     ("Qwen", ["qwen2.5:1.5b", "qwen3:1.7b", "qwen3:4b", "qwen3.5:4b", "qwen2.5:7b"]),
@@ -150,8 +150,8 @@ def main() -> None:
     ]
 
     payload = {
-        "slug": "quick-look-1",
-        "title": "IsWhatIs Quick Look #1: Do small LLMs know when to use a calculator?",
+        "slug": "smart-enough-calculator",
+        "title": "Smart enough to use a calculator?",
         "subtitle": "10 prompts, not a full benchmark",
         "tested_on": "2026-12-30",
         "started": "2026-12-30T02:13:35-08:00",
@@ -215,7 +215,7 @@ def main() -> None:
                 "quote": "ANSWER: 256110891",
             },
         },
-        "csv_path": "/data/quick-look-1.csv",
+        "csv_path": "/data/smart-enough-calculator.csv",
     }
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)

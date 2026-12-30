@@ -16,28 +16,28 @@ import {
 import { SITE_PHOTOS } from "@/data/site-photos";
 import { loadQuickLook1, scoreLabel, type QuickLookModel } from "@/lib/quicklook";
 
-const PAGE_URL = "https://iswhatis.org/andrews-tests/quick-look-1";
-const TITLE = "IsWhatIs Quick Look #1: Do small LLMs know when to use a calculator?";
+const PAGE_URL = "https://iswhatis.org/andrews-tests/smart-enough-calculator";
+const TITLE = "Smart enough to use a calculator?";
 const DESCRIPTION =
   "10 prompts, not a full benchmark. llama3.2:3b went from 1/10 to 5/10 with a calculator. qwen3.5:4b went from 8/10 to 5/10.";
 const CHART_ALT =
-  "Quick Look #1 chart: paired bars out of 10. llama3.2:3b rose from 1/10 with no tool to 5/10 with a calculator. qwen3.5:4b fell from 8/10 to 5/10. Gemma models are marked no tool support.";
+  "Paired bars out of 10. llama3.2:3b rose from 1/10 with no tool to 5/10 with a calculator. qwen3.5:4b fell from 8/10 to 5/10. Gemma models are marked no tool support.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
-    images: [{ url: "/charts/quick-look-1.png?v=20261230a", width: 1600, height: 900, alt: CHART_ALT }],
+    images: [{ url: "/charts/smart-enough-calculator.png?v=20261230b", width: 1600, height: 900, alt: CHART_ALT }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/charts/quick-look-1.png?v=20261230a"],
+    images: ["/charts/smart-enough-calculator.png?v=20261230b"],
   },
 };
 
@@ -53,7 +53,7 @@ function FamilyTable({ family, models }: { family: string; models: QuickLookMode
       <h3 className="text-xl font-semibold tracking-tight">{family}</h3>
       <p className="table-hint">Swipe the table sideways to see every column.</p>
       <div className="table-wrap hidden md:block">
-        <Table containerLabel={`${family} Quick Look scores`}>
+        <Table containerLabel={`${family} calculator scores`}>
           <TableHeader>
             <TableRow>
               <TableHead>Model</TableHead>
@@ -116,12 +116,12 @@ export default function QuickLook1Page() {
           My tests
         </Link>
         <ChevronRight className="size-4" aria-hidden="true" />
-        <span className="text-text-secondary">Quick Look #1</span>
+        <span className="text-text-secondary">Smart enough to use a calculator?</span>
       </nav>
 
       <section>
         <p className="kicker">Andrew&apos;s own tests</p>
-        <h1 className="mt-3 max-w-3xl display">{data.title}</h1>
+        <h1 className="mt-3 max-w-3xl display">Smart enough to use a calculator?</h1>
         <p className="lede mt-3">{data.subtitle}</p>
         <p className="mt-3 inline-flex items-center gap-2 font-mono text-base tabular text-muted">
           <Cpu className="size-4" aria-hidden="true" />
@@ -137,7 +137,7 @@ export default function QuickLook1Page() {
         </figure>
       </section>
 
-      <ChartImage slug="quick-look-1" />
+      <ChartImage slug="smart-enough-calculator" />
 
       <article className="max-w-3xl space-y-4 text-base leading-7 text-text-secondary sm:text-lg">
         <h2 className="section-title text-text">The question</h2>
@@ -293,7 +293,7 @@ export default function QuickLook1Page() {
         </ul>
       </section>
 
-      <FurtherReading page="quick-look-1" />
+      <FurtherReading page="smart-enough-calculator" />
     </main>
   );
 }

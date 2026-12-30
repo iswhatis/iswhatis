@@ -20,10 +20,10 @@ export function OwnerTestsFeature() {
       <div className="border-b border-line px-4 py-5 sm:px-6">
         <p className="kicker">Andrew&apos;s own tests</p>
         <h2 className="mt-2 max-w-3xl section-title">
-          My latest test: do small models know when to use a calculator?
+          Smart enough to use a calculator?
         </h2>
         <p className="lede mt-3">
-          Quick Look #1 is a 10-prompt notebook check on the same 2018 Mac mini. I asked each
+          A 10-prompt notebook check on the same 2018 Mac mini. I asked each
           model the same questions with no tool, then with a calculator described in one plain
           sentence.
         </p>
@@ -39,7 +39,7 @@ export function OwnerTestsFeature() {
         </figure>
       </div>
       <div className="chart-bleed px-4 pt-4 sm:px-6">
-        <ChartImage slug="quick-look-1" fetchPriority="low" />
+        <ChartImage slug="smart-enough-calculator" fetchPriority="low" />
       </div>
       <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
@@ -60,7 +60,7 @@ export function OwnerTestsFeature() {
           </div>
           <p className="mt-5 flex flex-wrap gap-3">
             <Button asChild>
-              <Link href="/andrews-tests/quick-look-1">Read Quick Look #1</Link>
+              <Link href="/andrews-tests/smart-enough-calculator">Read the write-up</Link>
             </Button>
             {earlier ? (
               <Button asChild variant="secondary">

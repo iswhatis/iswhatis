@@ -56,7 +56,7 @@ export default function AndrewsTestsPage() {
               />
             </figure>
             <div className="mt-4">
-              <ChartImage slug="quick-look-1" />
+              <ChartImage slug="smart-enough-calculator" />
             </div>
           </div>
           <p className="px-5 font-mono text-xs uppercase tracking-wider text-muted">
@@ -69,7 +69,7 @@ export default function AndrewsTestsPage() {
           </p>
           <p className="px-5">
             <Button asChild>
-              <Link href="/andrews-tests/quick-look-1">Open Quick Look #1</Link>
+              <Link href="/andrews-tests/smart-enough-calculator">Open the write-up</Link>
             </Button>
           </p>
         </Card>

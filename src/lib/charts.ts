@@ -1,4 +1,4 @@
-export const CHART_VERSION = "20261230a";
+export const CHART_VERSION = "20261230b";
 
 export const CHARTS = {
   "mac-mini": {
@@ -16,9 +16,9 @@ export const CHARTS = {
     alt: "Heretic Qwen3 4B Instruct refused 5 of 100 restricted prompts. The stock model refused 100 of 100.",
     source: "heretic-org model card, Heretic v1.2.0",
   },
-  "quick-look-1": {
-    title: "Do small models know when to use a calculator?",
-    alt: "Quick Look #1 chart: paired bars out of 10. llama3.2:3b rose from 1/10 with no tool to 5/10 with a calculator. qwen3.5:4b fell from 8/10 to 5/10. Gemma models are marked no tool support.",
+  "smart-enough-calculator": {
+    title: "Smart enough to use a calculator?",
+    alt: "Paired bars out of 10. llama3.2:3b rose from 1/10 with no tool to 5/10 with a calculator. qwen3.5:4b fell from 8/10 to 5/10. Gemma models are marked no tool support.",
     source: "Andrew's own test, 30 Dec 2026",
     squareSize: 1080,
   },
