@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChartImage } from "@/components/ChartImage";
+import { SitePhoto } from "@/components/SitePhoto";
 import { WinnerBadge } from "@/components/WinnerBadge";
+import { SITE_PHOTOS } from "@/data/site-photos";
 import { formatNum } from "@/lib/format";
 import { loadOwnerTests } from "@/lib/owner-tests";
 
@@ -51,7 +53,16 @@ export default function AndrewsTestsPage() {
             <Card key={test.slug} className="gap-3 py-5">
               {test.slug === "mac-mini-2018" ? (
                 <div className="px-5 max-md:px-0">
-                  <ChartImage slug="mac-mini" />
+                  <figure className="overflow-hidden rounded-2xl border border-line">
+                    <SitePhoto
+                      photo={SITE_PHOTOS.macMini}
+                      sizes="(max-width: 767px) 100vw, 1080px"
+                      className="feature-photo"
+                    />
+                  </figure>
+                  <div className="mt-4">
+                    <ChartImage slug="mac-mini" />
+                  </div>
                 </div>
               ) : null}
               <p className="px-5 font-mono text-xs uppercase tracking-wider text-muted">

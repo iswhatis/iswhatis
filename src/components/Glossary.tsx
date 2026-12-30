@@ -8,7 +8,7 @@ const TERMS = [
 
 export function Glossary() {
   return (
-    <aside className="rounded-2xl border border-line bg-bg-card p-4 text-base leading-7 text-text-secondary">
+    <div className="rounded-2xl border border-line bg-bg-card p-4 text-base leading-7 text-text-secondary">
       <p className="font-semibold text-text">Plain-English notes</p>
       <dl className="mt-2 grid gap-2 sm:grid-cols-2">
         {TERMS.map(([term, meaning]) => (
@@ -18,6 +18,6 @@ export function Glossary() {
           </div>
         ))}
       </dl>
-    </aside>
+    </div>
   );
 }

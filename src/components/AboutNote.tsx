@@ -1,4 +1,6 @@
+import { SitePhoto } from "@/components/SitePhoto";
 import { Card } from "@/components/ui/card";
+import { SITE_PHOTOS } from "@/data/site-photos";
 
 export function AboutNote() {
   return (
@@ -19,17 +21,24 @@ export function AboutNote() {
               what I saw, with the device and method written down.
             </p>
           </div>
+          <div className="mt-4 rounded-2xl border border-line bg-bg-elevated p-4 text-base leading-7 text-text-secondary">
+            <p className="font-semibold text-text">What you will find here</p>
+            <ul className="mt-2 list-disc space-y-2 pl-5">
+              <li>My own runs, starting with a 2018 Mac mini and no GPU.</li>
+              <li>Sourced speeds from other people, with the device named.</li>
+              <li>Head-to-heads that say who won, and by how much.</li>
+              <li>Plain-English notes when a score or a file format needs a translation.</li>
+              <li>The method beside the numbers, so you can see how a run was done.</li>
+            </ul>
+          </div>
         </div>
-        <div className="rounded-2xl border border-line bg-bg-elevated p-4 text-base leading-7 text-text-secondary">
-          <p className="font-semibold text-text">What you will find here</p>
-          <ul className="mt-2 list-disc space-y-2 pl-5">
-            <li>My own runs, starting with a 2018 Mac mini and no GPU.</li>
-            <li>Sourced speeds from other people, with the device named.</li>
-            <li>Head-to-heads that say who won, and by how much.</li>
-            <li>Plain-English notes when a score or a file format needs a translation.</li>
-            <li>The method beside the numbers, so you can see how a run was done.</li>
-          </ul>
-        </div>
+        <figure className="overflow-hidden rounded-2xl border border-line">
+          <SitePhoto
+            photo={SITE_PHOTOS.deskSetup}
+            sizes="(max-width: 1023px) 100vw, 520px"
+            className="about-photo"
+          />
+        </figure>
       </div>
     </Card>
   );

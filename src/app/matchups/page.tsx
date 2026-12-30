@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MatchupBoard } from "@/components/MatchupBoard";
 import { ChartImage } from "@/components/ChartImage";
+import { FurtherReading } from "@/components/FurtherReading";
 import { Glossary } from "@/components/Glossary";
 import { SourceLink } from "@/components/SourceLink";
 import {
@@ -66,6 +67,7 @@ export default function MatchupsPage() {
       <Suspense fallback={<MatchupBoard matchups={fallbackMatchups} evalModels={evalModels} />}>
         <LiveMatchups />
       </Suspense>
+      <FurtherReading page="matchups" />
     </main>
   );
 }

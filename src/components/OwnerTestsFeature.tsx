@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ChartImage } from "@/components/ChartImage";
 import { MiniBar } from "@/components/MiniBar";
+import { SitePhoto } from "@/components/SitePhoto";
 import { VariantBadge } from "@/components/VariantBadge";
 import { WinnerBadge } from "@/components/WinnerBadge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { SITE_PHOTOS } from "@/data/site-photos";
 import { formatNum } from "@/lib/format";
 import { loadOwnerTests } from "@/lib/owner-tests";
 
@@ -30,6 +32,15 @@ export function OwnerTestsFeature() {
           notebook: I sat down with a 2018 Intel Mac mini, ran the models, and wrote down what
           happened.
         </p>
+      </div>
+      <div className="px-4 pt-4 sm:px-6">
+        <figure className="overflow-hidden rounded-2xl border border-line">
+          <SitePhoto
+            photo={SITE_PHOTOS.macMini}
+            sizes="(max-width: 767px) 100vw, 1080px"
+            className="feature-photo"
+          />
+        </figure>
       </div>
       <div className="chart-bleed px-4 pt-4 sm:px-6">
         <ChartImage slug="mac-mini" />

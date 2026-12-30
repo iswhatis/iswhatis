@@ -3,9 +3,12 @@ import { ChevronRight, Cpu } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChartImage } from "@/components/ChartImage";
+import { FurtherReading } from "@/components/FurtherReading";
 import { Glossary } from "@/components/Glossary";
 import { MiniBar } from "@/components/MiniBar";
 import { OwnerTestBars } from "@/components/OwnerTestCharts";
+import { SitePhoto } from "@/components/SitePhoto";
+import { SITE_PHOTOS } from "@/data/site-photos";
 import { VariantBadge } from "@/components/VariantBadge";
 import { WinnerBadge } from "@/components/WinnerBadge";
 import { Card } from "@/components/ui/card";
@@ -53,7 +56,7 @@ export async function generateMetadata({
   };
 }
 
-function ResultsTable({ runs }: { runs: OwnerTestRun[] }) {
+function ResultsTable({ runs, label }: { runs: OwnerTestRun[]; label: string }) {
   const winner = [...runs].sort(
     (a, b) => b.practical_score - a.practical_score || b.tokens_per_sec - a.tokens_per_sec,
   )[0];
@@ -62,7 +65,7 @@ function ResultsTable({ runs }: { runs: OwnerTestRun[] }) {
     <>
     <p className="table-hint">Swipe the table sideways to see every column.</p>
     <div className="table-wrap hidden md:block">
-      <Table>
+      <Table containerLabel={`${label} results`}>
         <TableHeader>
           <TableRow>
             <TableHead>Model</TableHead>
@@ -186,6 +189,15 @@ export default async function OwnerTestPage({
           <Cpu className="size-4" aria-hidden="true" />
           Tested {test.tested_on} · {test.hardware.device} · {test.software.os} · {test.software.runtime}
         </p>
+        {slug === "mac-mini-2018" ? (
+          <figure className="mt-6 overflow-hidden rounded-2xl border border-line">
+            <SitePhoto
+              photo={SITE_PHOTOS.macMini}
+              sizes="(max-width: 767px) 100vw, 1120px"
+              className="writeup-photo"
+            />
+          </figure>
+        ) : null}
         {winner ? (
           <Card className="mt-6 gap-2 py-5">
             <div className="flex flex-wrap items-center gap-2 px-5">
@@ -206,7 +218,7 @@ export default async function OwnerTestPage({
         ) : null}
       </section>
 
-      {slug === "mac-mini-2018" ? <ChartImage slug="mac-mini" priority /> : null}
+      {slug === "mac-mini-2018" ? <ChartImage slug="mac-mini" /> : null}
       <Glossary />
 
       <article className="max-w-3xl space-y-4 text-base leading-7 text-text-secondary sm:text-lg">
@@ -243,7 +255,7 @@ export default async function OwnerTestPage({
               <h2 className="section-title">{group.label}</h2>
               <p className="mt-2 max-w-3xl text-base leading-7 text-text-secondary">{group.note}</p>
             </div>
-            <ResultsTable runs={runs} />
+            <ResultsTable runs={runs} label={group.label} />
             <div className="grid gap-3 lg:grid-cols-2">
               <OwnerTestBars
                 title="Decode tok/s"
@@ -268,6 +280,8 @@ export default async function OwnerTestPage({
         <p className="text-base leading-7 text-text-secondary">{test.method.quality}</p>
         <p className="text-base leading-7 text-text-secondary">{test.method.thinking}</p>
       </section>
+
+      <FurtherReading page={slug} />
     </main>
   );
 }
